@@ -164,7 +164,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=t=>{$('msg').textContent=t||''};
 
-let sb=null,uid=null,T=null,me={camp:null,at:0,stance:null},pm={},C=[],S=[],shown={L:0,R:0},busy=false;
+let hasAct=false,sb=null,uid=null,T=null,me={camp:null,at:0,stance:null},pm={},C=[],S=[],shown={L:0,R:0},busy=false;
 const opened=new Map();
 
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);if(m<1)return '방금';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';return Math.floor(h/24)+'일 전'}
@@ -189,9 +189,9 @@ function renderMe(){
 function renderStep(){
   const s=$('stepIn');
   const sel=(k,l,arr)=>`<label>${l}<select id="p_${k}"><option value="">비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`;
-  const left=me.camp?Math.max(0,Math.ceil((me.at+LOCK_DAYS*864e5-Date.now())/864e5)):0;
+  const left=me.camp&&hasAct?Math.max(0,Math.ceil((me.at+LOCK_DAYS*864e5-Date.now())/864e5)):0;
   s.innerHTML=`<h2>1. 내 진영</h2>
-  <p class="small">${me.camp?`진영은 ${LOCK_DAYS}일마다 바꿀 수 있어요. ${left?left+'일 뒤 변경 가능':'지금 변경 가능'}.`:`한 번 고르면 ${LOCK_DAYS}일 동안 바꿀 수 없어요. 댓글 위에는 진영과 번호만 표시됩니다.`}</p>
+  <p class="small">${!me.camp?`첫 댓글이나 반응을 남기기 전까지는 자유롭게 바꿀 수 있고, 그 뒤로는 ${LOCK_DAYS}일마다 바꿀 수 있어요. 댓글 위에는 진영과 번호만 표시됩니다.`:!hasAct?`아직 댓글이나 반응을 남기지 않아서 지금은 자유롭게 바꿀 수 있어요. 첫 활동 뒤에는 ${LOCK_DAYS}일 동안 잠겨요.`:left?`활동을 시작해서 진영이 잠겼어요. ${left}일 뒤 변경 가능.`:'지금 변경 가능.'}</p>
   <div class="row"><button class="big bL ${me.camp==='L'?'on':''}" data-camp="L" ${me.camp&&left?'disabled':''}>진보</button><button class="big bR ${me.camp==='R'?'on':''}" data-camp="R" ${me.camp&&left?'disabled':''}>보수</button></div>
   <h2 style="margin-top:26px">2. 오늘 주제에 대한 내 입장</h2>
   <p class="small">진영과 별개로 고를 수 있어요. 진보인데 반대, 보수인데 찬성도 가능합니다.</p>
@@ -268,6 +268,8 @@ async function init(){
     sb.from('camps').select('*').maybeSingle(),
     sb.from('profiles').select('*').maybeSingle()]);
   T=t.data;if(k.data){me.camp=k.data.camp;me.at=new Date(k.data.changed_at).getTime()}if(p.data)pm=p.data;
+  const [ac,ar]=await Promise.all([sb.from('comments').select('id').limit(1),sb.from('reactions').select('comment_id').limit(1)]);
+  hasAct=!!((ac.data&&ac.data.length)||(ar.data&&ar.data.length));
   if(T){const v=await sb.from('votes').select('stance').eq('topic_id',T.id).maybeSingle();if(v.data)me.stance=v.data.stance}
   renderTopic();renderMe();renderStep();await loadFeed();
   setInterval(()=>{if(!document.hidden)loadFeed()},20000);
@@ -285,7 +287,7 @@ $('send').addEventListener('click',async()=>{
   const r=await sb.from('comments').insert({topic_id:T.id,camp:me.camp,stance:me.stance,body:text});
   busy=false;
   if(r.error){g.style.display='block';g.innerHTML='<b>등록하지 못했어요</b><span></span>';g.querySelector('span').textContent=errText(r.error)}
-  else{$('txt').value='';await loadFeed()}
+  else{$('txt').value='';if(!hasAct){hasAct=true;me.at=Date.now();renderStep()}await loadFeed()}
   upd();
 });
 
@@ -311,7 +313,7 @@ document.addEventListener('click',async e=>{
   }else if(b.dataset.re){
     const id=+b.dataset.re,c=C.find(x=>x.id===id);
     r=c.my_reaction?await sb.from('reactions').delete().eq('comment_id',id).eq('user_id',uid):await sb.from('reactions').insert({comment_id:id,camp:me.camp});
-    if(!r.error)loadFeed();
+    if(!r.error){if(!hasAct){hasAct=true;me.at=Date.now();renderStep()}loadFeed()}
   }else if(b.dataset.rp){
     r=await sb.from('reports').insert({comment_id:+b.dataset.rp});
     b.textContent='신고됨';b.disabled=true;if(r.error&&r.error.code==='23505')r={};
