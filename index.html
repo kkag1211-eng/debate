@@ -123,7 +123,14 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .acts button{min-height:34px;font-size:13px;padding:0 10px;border-radius:99px}
 .fight{font-weight:700;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.emo.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.emo{font-size:15px!important}.emo.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.addemo{border-style:dashed!important;font-size:14px!important}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;padding:8px;border-radius:14px;background:var(--bg);animation:pop .25s}
+.pe{min-height:64px!important;display:grid;place-items:center;gap:0;border-radius:12px!important;padding:4px!important}
+.pe span{font-size:30px;line-height:1.1;transition:transform .15s}.pe:hover span{transform:scale(1.25) rotate(-8deg)}
+.pe small{font-size:11px;font-weight:700;color:var(--mute)}.pe.on{background:var(--ink)}.pe.on small{color:var(--bg)}
+.burst{position:fixed;z-index:70;pointer-events:none;font-size:42px;animation:burst .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.4)}35%{transform:translate(-50%,-140%) scale(2.4) rotate(-12deg)}100%{transform:translate(-50%,-260%) scale(1.6) rotate(10deg);opacity:0}}
 .ilri{border-color:var(--acc);color:var(--acc);font-weight:700}.ilri.on{background:var(--acc);color:#fff}
 .agree.on{background:var(--ink);color:var(--bg)}
 .ghost{border:0!important;background:none!important;color:var(--mute);padding:0 4px!important}
@@ -173,7 +180,8 @@ const SUPABASE_KEY = 'sb_publishable_ZMLlHozsjnHY16BDKzFr-A_qChAtSHN';
 // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
 const POLL=5000,ST={Y:'찬성',N:'반대'};
-const EMO=[['fire','🔥'],['lol','ㅋㅋ'],['mad','😡'],['clap','👏']];
+const EMO=[['mad','🤬','극대노'],['fume','😤','부들부들'],['cry','😭','억울해'],['boom','🤯','뇌정지'],['clown','🤡','어이없네'],['salute','🫡','리스펙'],['moved','🥹','공감폭발'],['fire','🔥','불붙음']];
+let picker=null;
 const BAD=['씨발','시발','ㅅㅂ','ㅆㅂ','병신','개새','좆','니애미','느금','꺼져','닥쳐','좌좀','수꼴','틀딱','대깨','빨갱이','토착왜구','미친놈','미친년'];
 const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=['학생','회사원','공무원','자영업','전문직','프리랜서','주부','구직 중','은퇴','기타'],REGS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
 const TIERS=[[100,'명예 토론가','t4'],[30,'토론가','t3'],[10,'설득가','t2'],[3,'경청','t1']];
@@ -233,7 +241,9 @@ function acts(c,top){
   const cross=stance&&stance!==c.stance;
   const r=c.is_mine?`<span class="small">일리 ${c.cross_n} · 공감 ${c.same_n}</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}">일리 있음 ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}">공감 ${c.same_n}</button>`;
   const f=`<button class="fight" data-reply="${c.id}">${top?(c.reply_n?`💬 반박 ${c.reply_n}`:'💬 반박하기'):'↩ 받아치기'}</button>`;
-  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${EMO.map(([k,ic])=>`<button class="emo ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}">${ic}${emo[k]?' '+emo[k]:''}</button>`).join('')}${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':`<button class="ghost" data-rp="${c.id}">신고</button>`)}</div>`;
+  const chips=EMO.filter(([k])=>emo[k]||mine.includes(k)).map(([k,ic,nm])=>`<button class="emo ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}" title="${nm}">${ic} ${emo[k]||''}</button>`).join('');
+  const pk=picker===c.id?`<div class="pick">${EMO.map(([k,ic,nm])=>`<button class="pe ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}"><span>${ic}</span><small>${nm}</small></button>`).join('')}</div>`:'';
+  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${chips}<button class="addemo" data-pick="${c.id}" aria-label="표정 반응 고르기">＋😆</button>${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':`<button class="ghost" data-rp="${c.id}">신고</button>`)}</div>${pk}`;
 }
 const heat=c=>c.reply_n*3+c.cross_n*2+Object.values(c.emo||{}).reduce((a,b)=>a+b,0)-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
 function thread(c,fresh){
@@ -315,6 +325,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.jump){$('notif').hidden=true;const c=C.find(x=>x.id===+b.dataset.jump);c&&jump(c);return}
   if(b.dataset.tab){tab=b.dataset.tab;shownN=20;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));renderFeed();return}
   if(b.dataset.more){shownN+=20;renderFeed();return}
+  if(b.dataset.pick){const id=+b.dataset.pick;picker=picker===id?null:id;renderFeed();return}
   if(b.dataset.open){const id=+b.dataset.open;open.has(id)?open.delete(id):open.add(id);renderFeed();return}
   if(b.dataset.reply){setReply(C.find(x=>x.id===+b.dataset.reply));renderFeed();return}
   if(b.dataset.hist){const id=+b.dataset.hist;if(hist.has(id))hist.delete(id);else{const q=await sb.from('comment_feed').select('body,stance,created_at,id').eq('author_key',b.dataset.key).neq('id',id).order('created_at',{ascending:false}).limit(20);hist.set(id,q.data||[])}renderFeed();return}
@@ -334,6 +345,8 @@ document.addEventListener('click',async e=>{
     if(!r.error)load(true);
   }else if(b.dataset.emo){
     const id=+b.dataset.cid,k=b.dataset.emo,c=C.find(x=>x.id===id),on=(c.my_emo||[]).includes(k);
+    if(!on){const rc=b.getBoundingClientRect(),s=document.createElement('span');s.className='burst';s.textContent=(EMO.find(x=>x[0]===k)||[])[1]||'';s.style.left=(rc.left+rc.width/2)+'px';s.style.top=(rc.top+rc.height/2)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+    if(b.classList.contains('pe'))picker=null;
     r=on?await sb.from('emojis').delete().eq('comment_id',id).eq('user_id',uid).eq('kind',k):await sb.from('emojis').insert({comment_id:id,kind:k});
     if(!r.error)load(true);
   }else if(b.dataset.rp){
