@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오늘의 토론</title>
+<title>오늘의 토론 · 찬성 vs 반대</title>
+<!-- ▼ 카톡·SNS 미리보기 (사이트 주소가 바뀌면 아래 두 곳의 주소도 바꿔 주세요) -->
+<meta name="description" content="찬성이냐 반대냐, 익명으로 붙는 정치 토론 격투장. 상대를 설득하면 점수 2배!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 토론">
+<meta property="og:title" content="오늘의 토론 · 당신은 찬성? 반대?">
+<meta property="og:description" content="익명으로 붙는 정치 토론 격투장. 지금 대결 주제를 보고 참전하세요!">
+<meta property="og:url" content="https://debate-brown.vercel.app/">
+<meta property="og:image" content="https://debate-brown.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ▲ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -14,13 +26,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR"
 h1,h2,h3{line-height:1.12;margin:0}
 .disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
-button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 .small{font-size:13px;color:var(--mute)}
 .sp{display:inline-flex;align-items:center;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700}
 .sY{background:var(--Ybg);color:var(--Y)}.sN{background:var(--Nbg);color:var(--N)}
 [hidden]{display:none!important}
+@keyframes pop{0%{transform:scale(.94) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,25 +42,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <style>
 header{background:var(--stage);color:#f2efe9;position:sticky;top:0;z-index:30;border-bottom:1px solid #2a2725}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px}
-.logo{font-size:21px}
-.hr{display:flex;gap:8px;align-items:center}
-#bell{position:relative;background:none;border:0;color:inherit;font-size:20px;padding:0 8px}
-#bell b{position:absolute;top:4px;right:0;background:#e5342a;color:#fff;font:700 11px "Noto Sans KR";border-radius:99px;padding:1px 6px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px;position:relative}
+.logo{font-size:21px;white-space:nowrap}
+.hr{display:flex;gap:6px;align-items:center}
+#bell{position:relative;background:none;border:0;color:inherit;font-size:20px;padding:0 6px}
+#bell b{position:absolute;top:4px;right:-2px;background:#e5342a;color:#fff;font:700 11px "Noto Sans KR";border-radius:99px;padding:1px 6px}
 #notif{position:absolute;right:18px;top:56px;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -10px #000a;padding:8px}
 .ni{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;min-height:auto;font-size:14px}
 .ni:hover{background:var(--bg)}
 .scorep{min-height:32px;padding:0 10px;border-radius:99px;border:0;background:#f0b44c;color:#121110;font-weight:900;font-size:13px}
 .rbtn{min-height:30px;width:30px;padding:0;border-radius:50%;border:1.5px solid #6b6560;background:none;color:#f2efe9;font-weight:900}
 .modal{position:fixed;inset:0;background:#000b;z-index:80;display:grid;place-items:center;padding:20px}
-.rules{background:var(--card);border-radius:22px;max-width:420px;width:100%;padding:26px 24px;animation:pop .35s}
-.rules h2{font-size:28px;margin-bottom:14px}
-.rules ol{margin:0 0 18px;padding-left:20px;display:grid;gap:10px}
+.rules{background:var(--card);border-radius:22px;max-width:440px;width:100%;padding:24px 22px;animation:pop .35s;max-height:90vh;overflow:auto}
+.rules h2{font-size:28px;margin-bottom:12px}
+.rules ol{margin:0 0 14px;padding-left:20px;display:grid;gap:9px;font-size:15px}
 .rules li b{color:var(--acc)}
-.rules button{width:100%;background:var(--ink);color:var(--bg);border:0;font-weight:700;min-height:52px;font-size:17px}
-#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;max-width:calc(100vw - 32px)}
+.rules .ok{width:100%;background:var(--ink);color:var(--bg);border:0;font-weight:700;min-height:52px;font-size:17px}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;max-width:calc(100vw - 32px)}
 </style>
-<header><div class="wrap" style="position:relative">
+<header><div class="wrap">
   <div class="logo disp">오늘의 토론</div>
   <div class="hr"><span id="mySide"></span><button id="scoreBtn" class="scorep" hidden></button><button id="ruleBtn" class="rbtn" aria-label="규칙 보기">?</button><button id="bell" aria-label="알림">🔔<b id="badge" hidden></b></button></div>
   <div id="notif" hidden></div>
@@ -56,36 +70,40 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <h2 class="disp">이 판의 규칙</h2>
   <ol>
     <li><b>찬성</b>이나 <b>반대</b>로 참전하고 의견을 던져요. 첫 의견을 던지면 편이 고정돼요.</li>
-    <li>상대편이 내 의견에 <b>'일리 있음'</b>을 누르면 <b>+2점</b>, 같은 편의 <b>'공감'</b>은 <b>+1점</b>. 적을 설득할수록 점수가 2배예요.</li>
-    <li>반박은 <b>⚔️ 반박하기</b>, 같은 편 편들기는 <b>🛡️ 지원사격</b>. 내 의견에 반박이 달리면 🔔로 알려줘요.</li>
-    <li>한 주제로 <b>5일</b> 동안 싸우고, <b>다음 주제는 투표</b>로 정해요.</li>
+    <li>상대편이 내 의견에 <b>'일리 있음'</b>을 누르면 <b>+2점</b>, 같은 편의 <b>'공감'</b>은 <b>+1점</b>. 적을 설득할수록 2배예요.</li>
+    <li>나도 상대편 의견에 '일리 있음'을 누르면 <b>+1점</b>(하루 5명까지). 인정할 줄 아는 사람이 <b>🤝 쿨한 적수</b> 배지를 받아요. 줄다리기에는 영향이 없어요.</li>
+    <li>반박은 <b>⚔️ 반박하기</b>, 편들기는 <b>🛡️ 지원사격</b>. 내 의견에 반박이나 일리 있음이 오면 🔔로 알려줘요.</li>
+    <li>한 주제로 <b>5일</b> 싸워요. 1~3일차엔 <b>다음 주제 제안</b>, 4~5일차엔 <b>투표(1인 2표)</b>로 다음 대결을 정해요.</li>
+    <li>욕설·집단 비하·위협·개인 신상은 금지. 신고 3건이면 가려져요.</li>
   </ol>
-  <button id="ruleOk">알겠어, 참전!</button>
+  <button class="ok" id="ruleOk">알겠어, 참전!</button>
+  <p class="small" style="text-align:center;margin:10px 0 0"><a href="policy.html" style="color:inherit">이용규칙·개인정보 안내</a></p>
 </div></div>
 
 <style>
-.stage{background:radial-gradient(120% 90% at 50% 0%,#2b2622 0%,var(--stage) 60%);color:#f2efe9;padding:30px 0 0;overflow:hidden}
-.kick{font-size:14px;font-weight:700;color:#f0b44c;letter-spacing:.02em;animation:fade .6s both}
-.ttl{font-size:clamp(34px,7vw,60px);margin:10px 0 14px;animation:slam .7s .15s cubic-bezier(.2,.9,.2,1.15) both}
+.stage{background:radial-gradient(120% 90% at 50% 0%,#2b2622 0%,var(--stage) 60%);color:#f2efe9;padding:26px 0 0;overflow:hidden}
+.kick{font-size:14px;font-weight:700;color:#f0b44c;animation:fade .6s both}
+.ttl{font-size:clamp(32px,7vw,58px);margin:10px 0 14px;animation:slam .7s .15s cubic-bezier(.2,.9,.2,1.15) both}
 @keyframes slam{0%{transform:scale(1.9);opacity:0;filter:blur(8px)}70%{transform:scale(.97);opacity:1;filter:none}100%{transform:none}}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .live{font-size:14px;color:#cfc8be;animation:fade .6s .5s both}
 .live b{color:#fff}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4b3e;margin-right:6px;animation:pulse 1.3s infinite}
 @keyframes pulse{50%{opacity:.2}}
-.tug{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:20px 0 14px;animation:fade .6s .6s both}
+.tug{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:18px 0 12px;animation:fade .6s .6s both}
 .tug .lab{font-size:clamp(22px,4vw,30px)}
 .tug .lab small{display:block;font:700 13px "Noto Sans KR";opacity:.8;text-align:center}
 .bar{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#333}
 .bar i{display:block;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.alarm{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#e5342a;color:#fff;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;animation:shake 2.4s infinite}
+@keyframes shake{0%,90%,100%{transform:none}92%{transform:translateX(-3px)}94%{transform:translateX(3px)}96%{transform:translateX(-2px)}}
+.alarm button{min-height:36px;border:0;background:#fff;color:#e5342a;font-weight:900;font-size:14px;border-radius:99px;white-space:nowrap}
 .join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:fade .6s .8s both}
 .jb{min-height:58px;border:0;color:#fff;font-size:20px;border-radius:14px;transition:transform .12s}
 .jb:hover:not(:disabled){transform:translateY(-2px)}
 .jY{background:var(--Yd)}.jN{background:var(--Nd)}
-.jb.on{box-shadow:0 0 0 3px #fff inset}
-.jb.off{opacity:.35}
+.jb.on{box-shadow:0 0 0 3px #fff inset}.jb.off{opacity:.35}
 .lockn{font-size:13px;color:#cfc8be;text-align:center;margin:8px 0 0}
-.ticker{margin-top:22px;border-top:1px solid #2f2b28;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;font-size:14px;color:#d8d1c7}
+.ticker{margin-top:20px;border-top:1px solid #2f2b28;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;font-size:14px;color:#d8d1c7}
 .tk{display:flex;flex:none;gap:48px;padding-left:100%;animation:tick 40s linear infinite}
 .tk>span{flex:none;white-space:nowrap}
 .ticker:hover .tk{animation-play-state:paused}
@@ -93,13 +111,48 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .tk span b{margin-right:6px}
 </style>
 <section class="stage"><div class="wrap">
-  <div class="kick" id="kick">오늘의 대결</div>
-  <h1 class="ttl disp" id="ttl">불러오는 중…</h1>
+  <div class="kick" id="kick">불러오는 중…</div>
+  <h1 class="ttl disp" id="ttl">&nbsp;</h1>
   <div class="live" id="live"></div>
   <div class="tug"><div class="lab disp" style="color:#4fd1c0">찬성<small id="pY"></small></div><div class="bar"><i id="bY" style="width:50%;background:var(--Yd)"></i><i id="bN" style="width:50%;background:var(--Nd)"></i></div><div class="lab disp" style="color:#ff9a62">반대<small id="pN"></small></div></div>
+  <div class="alarm" id="alarm" hidden><span id="alarmT"></span><button data-share="site">친구 부르기</button></div>
   <div class="join"><button class="jb jY disp" data-st="Y">찬성으로 참전</button><button class="jb jN disp" data-st="N">반대로 참전</button></div>
   <p class="lockn" id="lockn"></p>
 </div><div class="ticker"><div class="tk" id="tk"></div></div></section>
+
+<style>
+.nextv{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:14px;border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
+.nextv h2{font-size:22px}
+.phase{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}
+.phase span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.phase span.on{background:var(--acc);color:#fff}
+.nlist{display:grid;gap:8px;margin-top:12px}
+.nc{text-align:left;display:block;width:100%;padding:12px 14px;border-radius:14px;position:relative;overflow:hidden;min-height:auto}
+.nc:disabled{opacity:1;cursor:default}
+.nc .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 16%,transparent);transition:width .8s}
+.nc .in{position:relative;display:grid;gap:2px;padding-right:52px}
+.nc b{font-size:16px}.nc small{color:var(--mute);font-size:13px}
+.nc .pct{position:absolute;right:14px;top:12px;font-weight:900;color:var(--acc)}
+.nc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.nc.on .in::before{content:"✔ 내 픽";color:var(--acc);font-size:12px;font-weight:900}
+.ubadge{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#7a4fd0;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.sugbox{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg)}
+.sugbox b{display:block;margin-bottom:6px}
+.srow{display:flex;gap:8px}.srow input{flex:1;min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.srow button{font-weight:700;background:var(--ink);color:var(--bg);border:0}
+</style>
+<section class="wrap"><div class="nextv" id="nextv" hidden>
+  <h2 class="disp">🗳️ 다음 대결 주제</h2>
+  <div class="phase"><span id="ph1">1~3일차 · 주제 제안</span><span id="ph2">4~5일차 · 투표 (1인 2표)</span></div>
+  <p class="small" id="nextSub" style="margin:8px 0 0"></p>
+  <div class="sugbox" id="sugbox" hidden>
+    <b>✍️ 후보가 다 별로? 원하는 주제를 제안하세요</b>
+    <div class="srow"><input id="sugIn" maxlength="80" placeholder="예: 국회의원 수, 줄여야 하나?"><button id="sugSend">제안</button></div>
+    <p class="small" style="margin:6px 0 0">찬반으로 딱 갈리는 질문이면 좋아요. 비슷한 제안이 많은 상위 3개가 투표 기간에 후보로 올라가요. 제안 내용은 운영자만 봐요.</p>
+  </div>
+  <div class="nlist" id="nlist"></div>
+  <p class="small" id="nextFoot" style="margin:10px 0 0"></p>
+</div></section>
 
 <style>
 .info{display:grid;gap:8px;margin-top:14px}
@@ -114,33 +167,24 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .pg select{font:16px "Noto Sans KR",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .ck{display:flex!important;gap:8px;align-items:center;min-height:44px;font-weight:500!important}
 .ck input{width:20px;height:20px}
+.hall{display:grid;gap:8px;margin:4px 0 12px}
+.hc{background:var(--bg);border-radius:12px;padding:10px 12px}
+.hc button{min-height:34px;font-size:13px;border-radius:99px;margin-top:6px}
+.hres{margin-top:8px;font-size:14px;display:grid;gap:6px}
+.hbar{display:flex;height:16px;border-radius:99px;overflow:hidden}
 </style>
-<style>
-.nextv{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:14px;border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
-.nextv h2{font-size:22px}
-.nlist{display:grid;gap:8px;margin-top:12px}
-.nc{text-align:left;display:block;width:100%;padding:12px 14px;border-radius:14px;position:relative;overflow:hidden;min-height:auto}
-.nc .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 16%,transparent);transition:width .8s}
-.nc .in{position:relative;display:grid;gap:2px;padding-right:52px}
-.nc b{font-size:16px}.nc small{color:var(--mute);font-size:13px}
-.nc .pct{position:absolute;right:14px;top:12px;font-weight:900;color:var(--acc)}
-.nc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.nc.on .in::before{content:"✔ 내 픽";color:var(--acc);font-size:12px;font-weight:900}
-</style>
-<section class="wrap"><div class="nextv" id="nextv" hidden>
-  <h2 class="disp">🗳️ 다음 대결 주제 투표</h2>
-  <p class="small" id="nextSub" style="margin:4px 0 0"></p>
-  <div class="nlist" id="nlist"></div>
-  <p class="small" id="nextFoot" style="margin:10px 0 0"></p>
-</div></section>
 <div class="wrap info">
   <details><summary>무슨 일이야? 3줄 요약</summary><p id="sum" style="margin:0 0 12px;color:var(--mute)"></p></details>
   <details><summary>양쪽 주장 한눈에</summary><div class="args"><div class="arg sY"><b>찬성 쪽</b><ul id="pro"></ul></div><div class="arg sN"><b>반대 쪽</b><ul id="con"></ul></div></div><p class="small" id="src" style="margin:0 0 10px"></p></details>
-  <details><summary>내 정보 공개 설정</summary><div id="prof"></div></details>
+  <details id="hallD" hidden><summary>🏛️ 지난 대결 명예의 전당</summary><div class="hall" id="hall"></div></details>
+  <details><summary>내 정보 · 공개 설정</summary><div id="prof"></div></details>
 </div>
 
 <style>
-.fbar{position:sticky;top:54px;z-index:20;background:var(--bg);padding:12px 0 8px;margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.duel{margin-top:14px;background:linear-gradient(90deg,var(--Ybg),var(--Nbg));border-radius:16px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.duel b{font-size:15px}.duel p{margin:2px 0 0;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duel button{min-height:38px;border-radius:99px;font-weight:700;background:var(--ink);color:var(--bg);border:0;white-space:nowrap}
+.fbar{position:sticky;top:54px;z-index:20;background:var(--bg);padding:12px 0 8px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tab{font-weight:700;border-radius:99px;min-height:40px;padding:0 14px}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #feed{display:grid;gap:14px;padding:4px 0 20px}
@@ -148,10 +192,11 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .th.Y{border-left-color:var(--Y)}.th.N{border-left-color:var(--N)}
 .th.hot{box-shadow:0 0 0 2px color-mix(in srgb,#ff4b3e 60%,transparent)}
 .th.new,.rp.new{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes pop{0%{transform:scale(.94) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-bottom:4px}
-.tg{font-weight:700;color:var(--ink)}
+.nk{font-weight:700;color:var(--ink);font-size:13px}
 .chip{padding:0 7px;border-radius:6px;border:1px solid var(--line);font-size:12px}
+.crown{font-weight:900;color:#fff;background:linear-gradient(90deg,#d79a00,#f0b44c);border-radius:6px;padding:0 6px}
+.cool{font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px}
 .hotb{color:#e5342a;font-weight:700}
 .body{white-space:pre-wrap;overflow-wrap:anywhere}
 .at{font-weight:700;color:var(--acc);margin-right:4px}
@@ -184,9 +229,10 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--acc)}}
 </style>
 <section class="wrap">
+  <div class="duel" id="duel" hidden><div style="min-width:0"><b>⚔️ 오늘의 명승부 · <span id="duelN"></span></b><p id="duelT"></p></div><button id="duelGo">관전하기</button></div>
   <div class="fbar"><button class="tab on" data-tab="hot">🔥 격전</button><button class="tab" data-tab="new">최신</button><button class="tab" data-tab="best">베스트</button><span class="small" id="cnt" style="margin-left:auto"></span></div>
   <div id="feed"><div class="empty">불러오는 중…</div></div>
-  <p class="small" id="bestNote" hidden>베스트: 상대편의 '일리 있음' ×2 + 같은 편 '공감' ×1. 찬성·반대를 번갈아 보여줘요. 받은 인정 등급: 경청 3+ · 설득가 10+ · 토론가 30+ · 명예 토론가 100+</p>
+  <p class="small" id="bestNote" hidden>베스트: 상대편의 '일리 있음' ×2 + 같은 편 '공감' ×1. 찬성·반대를 번갈아 보여줘요. 👑는 이번 대결에서 상대편 인정을 가장 많이 받은 편별 MVP예요.</p>
 </section>
 
 <style>
@@ -200,7 +246,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .dlock{text-align:center;font-weight:700}
 </style>
 <div class="dock" id="dock"><div class="wrap">
-  <div id="dlock" class="dlock"><span class="small" style="font-size:14px">위에서 <b style="color:var(--Y)">찬성</b>이나 <b style="color:var(--N)">반대</b>를 골라 참전하면 의견을 던질 수 있어요</span></div>
+  <div id="dlock" class="dlock"><span class="small" style="font-size:14px" id="dlockT">위에서 <b style="color:var(--Y)">찬성</b>이나 <b style="color:var(--N)">반대</b>를 골라 참전하면 의견을 던질 수 있어요</span></div>
   <div id="dwrite" hidden>
     <div class="rto" id="rto" hidden><span id="rtoT"></span><button id="rtoX">취소</button></div>
     <p id="gate" hidden></p>
@@ -216,82 +262,97 @@ const SUPABASE_URL = 'https://ievvdpyxduvuekhcrlhd.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ZMLlHozsjnHY16BDKzFr-A_qChAtSHN';
 // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
-const POLL=5000,ST={Y:'찬성',N:'반대'};
+const POLL=5000,MIN=20,MIN_NEXT=10,ST={Y:'찬성',N:'반대'};
 const EMO=[['mad','🤬','극대노'],['fume','😤','부들부들'],['cry','😭','억울해'],['boom','🤯','뇌정지'],['clown','🤡','어이없네'],['salute','🫡','리스펙'],['moved','🥹','공감폭발'],['fire','🔥','불붙음']];
-let picker=null;
 const BAD=['씨발','시발','ㅅㅂ','ㅆㅂ','병신','개새','좆','니애미','느금','꺼져','닥쳐','좌좀','수꼴','틀딱','대깨','빨갱이','토착왜구','미친놈','미친년'];
 const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=['학생','회사원','공무원','자영업','전문직','프리랜서','주부','구직 중','은퇴','기타'],REGS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
 const TIERS=[[100,'명예 토론가','t4'],[30,'토론가','t3'],[10,'설득가','t2'],[3,'경청','t1']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const MIN=10;let nextC=[],nextS=[],myNext=null,myScore=null;
-let booted=false,sb=null,uid=null,T=null,stance=null,pm={},C=[],S=[],tab='hot',busy=false,reply=null,lastSig='',seen=null,shownN=20,lastSeen=0;
-const open=new Set(),hist=new Map(),notified=new Set();
+const kstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
+const dOf=s=>new Date(s+'T00:00:00'),md=s=>{const d=dOf(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
+let sb=null,uid=null,T=null,stance=null,pm={},myNick='',C=[],S=[],A=[],tab='hot',busy=false,reply=null,lastSig='',seen=null,shownN=20,lastSeen=0,picker=null,booted=false;
+let nextC=[],nextS=[],myNext=new Set(),myScore=null,past=[],mvp={};
+const open=new Set(),hist=new Map(),notified=new Set(),hallRes=new Map();
 
 function toast(t,go){const b=$('toast');b.textContent=t;b.hidden=false;b.onclick=()=>{b.hidden=true;go&&go()};clearTimeout(toast.t);toast.t=setTimeout(()=>b.hidden=true,4500)}
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);if(m<1)return '방금';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';return Math.floor(h/24)+'일 전'}
 function tier(n){const t=TIERS.find(t=>n>=t[0]);return t?{name:t[1],cls:t[2]}:null}
-function errText(e){const m=(e&&e.message)||'';if(/[가-힣]/.test(m))return m;if(/row-level security/.test(m))return '먼저 찬성이나 반대로 참전해 주세요.';return '처리하지 못했어요. 잠시 후 다시 시도해 주세요.'}
+function errText(e){const m=(e&&e.message)||'';if(/[가-힣]/.test(m))return m;if(/row-level security/.test(m))return '지금은 할 수 없어요. 참전했는지, 기간이 맞는지 확인해 주세요.';return '처리하지 못했어요. 잠시 후 다시 시도해 주세요.'}
 const tops=()=>C.filter(c=>!c.parent_id),repsOf=id=>C.filter(c=>c.parent_id===id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
 const mineWritten=()=>C.some(c=>c.is_mine);
+const phase=()=>{if(!T)return 'none';const t=kstToday();if(T.ends_on&&t>T.ends_on)return 'closed';if(T.vote_from&&t<T.vote_from)return 'suggest';return 'vote'};
+async function share(hash,text){
+  const url=location.origin+location.pathname+(hash||'');
+  try{if(navigator.share){await navigator.share({title:'오늘의 토론',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('🔗 링크를 복사했어요. 카톡에 붙여넣기!')}catch(e){toast('주소: '+url)}
+}
 
 function renderStage(){
-  if(!T){$('ttl').textContent='오늘의 주제를 준비 중이에요';return}
-  const d=new Date(T.show_date+'T00:00:00');
-  const today=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())+'T00:00:00');
-  const dayN=Math.floor((today-d)/864e5)+1,left=T.ends_on?Math.round((new Date(T.ends_on+'T00:00:00')-today)/864e5):null;
-  $('kick').textContent=`🔥 ${dayN}일째 격전 중`+(left==null?'':left>0?` · 다음 대결까지 D-${left}`:left===0?' · 오늘 밤 다음 대결 발표':' · 다음 대결 준비 중');$('ttl').textContent=T.title;document.title=T.title+' · 오늘의 토론';
+  if(!T){$('kick').textContent='대결 준비 중';$('ttl').textContent='다음 대결을 준비하고 있어요';return}
+  const today=dOf(kstToday()),dayN=Math.floor((today-dOf(T.show_date))/864e5)+1,ph=phase();
+  const left=T.ends_on?Math.round((dOf(T.ends_on)-today)/864e5)+1:null;
+  $('kick').textContent=ph==='closed'?'🏁 대결 종료 · 다음 대결 준비 중':`🔥 ${dayN}일째 격전 중`+(left==null?'':left>1?` · 다음 대결까지 D-${left}`:' · 내일 다음 대결 시작');
+  $('ttl').textContent=T.title;document.title=T.title+' · 오늘의 토론';
   $('sum').textContent=T.summary;
   $('pro').innerHTML=(T.pro||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('con').innerHTML=(T.con||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   $('src').innerHTML=(T.sources||[]).length?'출처: '+T.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(s.name)}</a>`).join(' · '):'';
 }
 function renderScore(){
-  const y=(S.find(x=>x.stance==='Y')||{}).n||0,n=(S.find(x=>x.stance==='N')||{}).n||0,t=y+n,open_=t>=MIN,py=open_?Math.round(y/t*100):50;
-  $('bY').style.width=py+'%';$('bN').style.width=(100-py)+'%';$('bY').style.opacity=$('bN').style.opacity=open_?1:.35;
-  $('pY').textContent=open_?`${py}% · ${y}명`:'?';$('pN').textContent=open_?`${100-py}% · ${n}명`:'?';
+  const y=(S.find(x=>x.stance==='Y')||{}).n||0,n=(S.find(x=>x.stance==='N')||{}).n||0,t=y+n,op=t>=MIN,py=op?Math.round(y/t*100):50;
+  $('bY').style.width=py+'%';$('bN').style.width=(100-py)+'%';$('bY').style.opacity=$('bN').style.opacity=op?1:.35;
+  $('pY').textContent=op?`${py}% · ${y}명`:'?';$('pN').textContent=op?`${100-py}% · ${n}명`:'?';
   const recent=C.filter(c=>Date.now()-new Date(c.created_at)<600000).length;
-  $('live').innerHTML=open_?`<span class="dot"></span><b>${t}명</b> 참전 · 댓글 <b>${C.length}</b>${recent?` · 최근 10분 새 글 <b>${recent}</b> 🔥`:''}`:`<span class="dot"></span>판이 열리는 중 · 현재 <b>${t}명</b> 참전 · ${MIN}명이 모이면 줄다리기가 공개돼요`;
-  const locked=!!(stance&&mineWritten());
-  document.querySelectorAll('.jb').forEach(b=>{b.classList.toggle('on',b.dataset.st===stance);b.classList.toggle('off',!!stance&&b.dataset.st!==stance);b.disabled=locked&&b.dataset.st!==stance;b.textContent=stance===b.dataset.st?`${ST[b.dataset.st]} 편 참전 중`:`${ST[b.dataset.st]}으로 참전`.replace('반대으로','반대로')});
-  $('lockn').textContent=!stance?'집계는 의견을 하나 이상 던진 사람만 들어가요':locked?'첫 의견을 던져서 편이 고정됐어요':'첫 의견을 던지기 전까지는 편을 바꿀 수 있어요';
-  $('mySide').innerHTML=stance?`<span class="sp s${stance}">${ST[stance]} 편</span>`:'';
-  $('dlock').hidden=!!stance;$('dwrite').hidden=!stance;$('send').style.background=stance?`var(--${stance}d)`:'';
+  $('live').innerHTML=op?`<span class="dot"></span><b>${t}명</b> 참전 · 댓글 <b>${C.length}</b>${recent?` · 최근 10분 새 글 <b>${recent}</b> 🔥`:''}`:`<span class="dot"></span>판이 열리는 중 · 현재 <b>${t}명</b> 참전 · ${MIN}명이 모이면 줄다리기가 공개돼요`;
+  const weak=op&&Math.min(py,100-py)<40?(py<50?'Y':'N'):null;
+  $('alarm').hidden=!weak||phase()==='closed';
+  if(weak)$('alarmT').textContent=`🚨 ${ST[weak]} 진영 지원 요청! ${weak==='Y'?py:100-py}% 대 ${weak==='Y'?100-py:py}%로 밀리는 중`;
+  const closed=phase()==='closed',locked=!!(stance&&mineWritten());
+  document.querySelectorAll('.jb').forEach(b=>{const k=b.dataset.st;b.classList.toggle('on',k===stance);b.classList.toggle('off',!!stance&&k!==stance);b.disabled=closed||(locked&&k!==stance);b.textContent=stance===k?`${ST[k]} 편 참전 중`:(k==='Y'?'찬성으로 참전':'반대로 참전')});
+  $('lockn').textContent=closed?'이 대결은 끝났어요. 다음 대결에서 만나요!':!stance?'집계는 의견을 하나 이상 던진 사람만 들어가요':locked?'첫 의견을 던져서 편이 고정됐어요':'첫 의견을 던지기 전까지는 편을 바꿀 수 있어요';
+  $('mySide').innerHTML=stance?`<span class="sp s${stance}">${ST[stance]}</span>`:'';
+  $('dlock').hidden=!!stance&&!closed;$('dwrite').hidden=!stance||closed;$('send').style.background=stance?`var(--${stance}d)`:'';
+  if(closed)$('dlockT').textContent='끝난 대결이에요. 다음 대결이 곧 열려요!';
   $('cnt').textContent=`찬성 ${C.filter(c=>c.stance==='Y').length} · 반대 ${C.filter(c=>c.stance==='N').length}`;
 }
 function renderTicker(){
   const l=[...C].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).filter(c=>c.body).slice(0,10);
-  $('tk').innerHTML=l.length?l.map(c=>`<span><b style="color:${c.stance==='Y'?'#4fd1c0':'#ff9a62'}">${ST[c.stance]} #${esc(c.tag)}</b>${esc(c.body.length>40?c.body.slice(0,40)+'…':c.body)}</span>`).join(''):'<span>아직 조용해요. 첫 의견을 던져 판을 열어 보세요!</span>';
+  $('tk').innerHTML=l.length?l.map(c=>`<span><b style="color:${c.stance==='Y'?'#4fd1c0':'#ff9a62'}">${ST[c.stance]} ${esc(c.nick)}</b>${esc(c.body.length>40?c.body.slice(0,40)+'…':c.body)}</span>`).join(''):'<span>아직 조용해요. 첫 의견을 던져 판을 열어 보세요!</span>';
 }
 function renderProf(){
   const sel=(k,l,arr)=>`<label>${l}<select id="p_${k}"><option value="">비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`;
-  $('prof').innerHTML=`<div class="pg">${sel('age','나이대',AGES)}${sel('job','직업',JOBS)}${sel('region','거주 지역',REGS)}<label class="ck"><input type="checkbox" id="p_hist" ${pm.show_history?'checked':''}> 내 이전 댓글 공개</label></div><p class="small" style="margin:0 0 8px">공개한 항목은 내 댓글 위에 '본인 입력'으로 표시돼요. 점수와는 상관없어요.</p><button id="saveP" style="margin-bottom:12px">저장</button>`;
+  $('prof').innerHTML=`<p style="margin:2px 0 8px">내 닉네임: <b>${esc(myNick||'만드는 중…')}</b> <span class="small">· 이 브라우저에서 계속 유지돼요</span></p><div class="pg">${sel('age','나이대',AGES)}${sel('job','직업',JOBS)}${sel('region','거주 지역',REGS)}<label class="ck"><input type="checkbox" id="p_hist" ${pm.show_history?'checked':''}> 내 이전 댓글 공개</label></div><p class="small" style="margin:0 0 8px">공개한 항목은 내 댓글 위에 '본인 입력'으로 표시돼요. 점수와는 상관없어요.</p><button id="saveP" style="margin-bottom:12px">저장</button>`;
 }
+function calcMvp(){mvp={};for(const s of['Y','N']){const m={};for(const c of C)if(c.stance===s)m[c.nick]=(m[c.nick]||0)+c.cross_n;const top=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>0)mvp[s]=top[0]}}
 
 function head(c){
   const t=tier(c.author_recv),info=[c.age,c.job,c.region].filter(Boolean).map(v=>`<span class="chip">${esc(v)}</span>`).join('');
-  return `<div class="meta"><span class="sp s${c.stance}">${ST[c.stance]}</span><span class="tg">#${esc(c.tag)}</span>${t?`<span class="tb ${t.cls}">${t.name} ${c.author_recv}</span>`:''}${info}<span>${ago(c.created_at)}</span>${c.is_mine?'<span>· 나</span>':''}</div>`;
+  return `<div class="meta"><span class="sp s${c.stance}">${ST[c.stance]}</span><span class="nk">${esc(c.nick)}</span>${mvp[c.stance]===c.nick?`<span class="crown">👑 ${ST[c.stance]} MVP</span>`:''}${t?`<span class="tb ${t.cls}">${t.name} ${c.author_recv}</span>`:''}${c.author_given>=5?'<span class="cool">🤝 쿨한 적수</span>':''}${info}<span>${ago(c.created_at)}</span>${c.is_mine?'<span>· 나</span>':''}</div>`;
 }
 function bodyOf(c){
   const hide=c.hidden&&!c.is_mine,h=hist.get(c.id);
-  return `<div class="body ${hide?'blind':''}">${c.reply_tag&&!hide?`<span class="at">@#${esc(c.reply_tag)}</span>`:''}${hide?'신고가 쌓여 가려진 댓글이에요.':esc(c.body)}</div>${c.author_key?`<button class="ghost" style="font-size:12px;text-decoration:underline;min-height:26px" data-hist="${c.id}" data-key="${esc(c.author_key)}">${h?'이전 댓글 닫기':'이 사람 이전 댓글'}</button>${h?`<div class="hist">${h.length?h.map(x=>`<div><span class="small">${ST[x.stance]||''} · ${ago(x.created_at)}</span><div>${esc(x.body)}</div></div>`).join(''):'<span class="small">다른 댓글이 없어요</span>'}</div>`:''}`:''}`;
+  return `<div class="body ${hide?'blind':''}">${c.reply_nick&&!hide?`<span class="at">@${esc(c.reply_nick)}</span>`:''}${hide?'가려진 댓글이에요.':esc(c.body)}</div>${c.author_key?`<button class="ghost" style="font-size:12px;text-decoration:underline;min-height:26px" data-hist="${c.id}" data-key="${esc(c.author_key)}">${h?'이전 댓글 닫기':'이 사람 이전 댓글'}</button>${h?`<div class="hist">${h.length?h.map(x=>`<div><span class="small">${ST[x.stance]||''} · ${ago(x.created_at)}</span><div>${esc(x.body)}</div></div>`).join(''):'<span class="small">다른 댓글이 없어요</span>'}</div>`:''}`:''}`;
 }
 function acts(c,top){
-  const emo=c.emo||{},mine=c.my_emo||[];
-  const cross=stance&&stance!==c.stance;
-  const r=c.is_mine?`<span class="small">받은 점수 <b>${c.cross_n*2+c.same_n}</b> (일리 ${c.cross_n} · 공감 ${c.same_n})</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}" title="상대편 의견 인정: 작성자에게 +2점">일리 있음 +2 · ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}" title="같은 편 공감: 작성자에게 +1점">공감 +1 · ${c.same_n}</button>`;
+  const emo=c.emo||{},mine=c.my_emo||[],cross=stance&&stance!==c.stance;
+  const r=c.is_mine?`<span class="small">받은 점수 <b>${c.cross_n*2+c.same_n}</b> (일리 ${c.cross_n} · 공감 ${c.same_n})</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}" title="상대 의견 인정: 작성자 +2점, 나도 +1점 (줄다리기 영향 없음)">일리 있음 +2 · ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}" title="같은 편 공감: 작성자 +1점">공감 +1 · ${c.same_n}</button>`;
   const k=!stance||c.is_mine?['💬 답글','']:stance!==c.stance?['⚔️ 반박하기','vs']:['🛡️ 지원사격','al'];
-  const f=`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · 💬${c.reply_n}`:''}</button>`;
-  const chips=EMO.filter(([k])=>emo[k]||mine.includes(k)).map(([k,ic,nm])=>`<button class="emo ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}" title="${nm}">${ic} ${emo[k]||''}</button>`).join('');
-  const pk=picker===c.id?`<div class="pick">${EMO.map(([k,ic,nm])=>`<button class="pe ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}"><span>${ic}</span><small>${nm}</small></button>`).join('')}</div>`:'';
-  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${chips}<button class="addemo" data-pick="${c.id}" aria-label="표정 반응 고르기">＋😆</button>${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':`<button class="ghost" data-rp="${c.id}">신고</button>`)}</div>${pk}`;
+  const f=phase()==='closed'?'':`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · 💬${c.reply_n}`:''}</button>`;
+  const chips=EMO.filter(([x])=>emo[x]||mine.includes(x)).map(([x,ic,nm])=>`<button class="emo ${mine.includes(x)?'on':''}" data-emo="${x}" data-cid="${c.id}" title="${nm}">${ic} ${emo[x]||''}</button>`).join('');
+  const pk=picker===c.id?`<div class="pick">${EMO.map(([x,ic,nm])=>`<button class="pe ${mine.includes(x)?'on':''}" data-emo="${x}" data-cid="${c.id}"><span>${ic}</span><small>${nm}</small></button>`).join('')}</div>`:'';
+  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${chips}<button class="addemo" data-pick="${c.id}" aria-label="표정 반응 고르기">＋😆</button>${top?`<button class="ghost" data-share="c${c.id}" title="이 싸움판 공유">🔗 공유</button>`:''}${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':`<button class="ghost" data-rp="${c.id}">신고</button>`)}</div>${pk}`;
 }
 const heat=c=>c.reply_n*3+c.cross_n*2+Object.values(c.emo||{}).reduce((a,b)=>a+b,0)-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
 function thread(c,fresh){
   const rs=repsOf(c.id),all=open.has(c.id),show=all?rs:rs.slice(-2),hot=c.reply_n>=3&&Date.now()-new Date(c.last_reply_at||0)<36e5;
-  const t=tier(c.author_recv);
   return `<article class="th ${c.stance} ${hot?'hot':''} ${fresh.has(c.id)?'new':''}" id="c${c.id}">${hot?'<div class="hotb small">🔥 지금 격전 중</div>':''}${head(c)}${bodyOf(c)}${acts(c,true)}
-  ${rs.length?`<div class="reps">${rs.length>show.length?`<button class="ghost" style="text-align:left;font-weight:700;min-height:30px" data-open="${c.id}">이전 반박 ${rs.length-show.length}개 더 보기</button>`:''}${show.map(r=>`<div class="rp ${fresh.has(r.id)?'new':''}" id="c${r.id}"><div class="meta"><span class="rk ${r.stance!==c.stance?'vs':'al'}">${r.stance!==c.stance?'반박':'지원사격'}</span></div>${head(r).replace('<div class="meta">','<div class="meta" style="margin-top:-2px">')}${bodyOf(r)}${acts(r,false)}</div>`).join('')}${all&&rs.length>2?`<button class="ghost" style="text-align:left;min-height:30px" data-open="${c.id}">접기</button>`:''}</div>`:''}</article>`;
+  ${rs.length?`<div class="reps">${rs.length>show.length?`<button class="ghost" style="text-align:left;font-weight:700;min-height:30px" data-open="${c.id}">이전 답글 ${rs.length-show.length}개 더 보기</button>`:''}${show.map(r=>`<div class="rp ${fresh.has(r.id)?'new':''}" id="c${r.id}"><div class="meta"><span class="rk ${r.stance!==c.stance?'vs':'al'}">${r.stance!==c.stance?'반박':'지원사격'}</span></div>${head(r)}${bodyOf(r)}${acts(r,false)}</div>`).join('')}${all&&rs.length>2?`<button class="ghost" style="text-align:left;min-height:30px" data-open="${c.id}">접기</button>`:''}</div>`:''}</article>`;
+}
+function renderDuel(){
+  const cands=tops().filter(c=>c.reply_n>=2&&new Set([c.stance,...repsOf(c.id).map(r=>r.stance)]).size>1).sort((a,b)=>b.reply_n-a.reply_n);
+  const d=cands[0];$('duel').hidden=!d;if(!d)return;
+  $('duelN').textContent=`반박 ${d.reply_n}개 오가는 중`;$('duelT').textContent=`${ST[d.stance]} ${d.nick}: ${d.body||''}`;$('duelGo').dataset.jump=d.id;
 }
 function renderFeed(){
   const ids=new Set(C.map(c=>c.id)),fresh=new Set(seen?[...ids].filter(i=>!seen.has(i)):[]);seen=ids;
@@ -303,33 +364,52 @@ function renderFeed(){
   $('feed').innerHTML=l.length?l.slice(0,shownN).map(c=>thread(c,fresh)).join('')+(l.length>shownN?'<button class="more" data-more="1">더 보기</button>':''):'<div class="empty">아직 아무도 안 싸웠어요. 첫 의견을 던져 판을 열어 보세요!</div>';
 }
 function renderNotif(){
-  const list=C.filter(c=>c.to_me).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  const unread=list.filter(c=>new Date(c.created_at).getTime()>lastSeen);
+  const rep=C.filter(c=>c.to_me).map(c=>({k:'r'+c.id,at:c.created_at,id:c.id,html:`<span class="sp s${c.stance}">${ST[c.stance]}</span> <b>${esc(c.nick)}</b> ${c.stance!==stance?'반박':'지원사격'}`,body:c.body,msg:`🔔 ${c.nick}이(가) 내 의견에 ${c.stance!==stance?'반박':'지원사격'}했어요!`}));
+  const il=A.map(a=>({k:'i'+a.comment_id+a.giver_nick,at:a.created_at,id:a.comment_id,html:`🤝 <b>${esc(a.giver_nick)}</b> 상대편이 일리 있음! <b style="color:var(--acc)">+2점</b>`,body:a.body,msg:`🤝 상대편 ${a.giver_nick}이(가) 내 의견에 일리 있음! +2점`}));
+  const list=[...rep,...il].sort((a,b)=>new Date(b.at)-new Date(a.at));
+  const unread=list.filter(x=>new Date(x.at).getTime()>lastSeen);
   $('badge').hidden=!unread.length;$('badge').textContent=unread.length;
-  for(const c of unread)if(!notified.has(c.id)){notified.add(c.id);if(booted)toast(`🔔 #${c.tag}이(가) 내 의견에 ${c.stance!==stance?'반박':'지원사격'}했어요!`,()=>jump(c))}
-  $('notif').innerHTML=list.length?list.slice(0,30).map(c=>`<button class="ni" data-jump="${c.id}"><span class="sp s${c.stance}">${ST[c.stance]}</span> <b>#${esc(c.tag)}</b> ${c.stance!==stance?'반박':'지원사격'} · <span class="small">${ago(c.created_at)}</span><div class="small" style="color:var(--ink)">${esc((c.body||'').slice(0,60))}</div></button>`).join(''):'<div class="small" style="padding:14px">아직 내 의견에 달린 답글이 없어요. 의견을 던지면 반박이 올 때 여기로 알려드려요.</div>';
-  list.forEach(c=>notified.add(c.id));
+  for(const x of unread)if(!notified.has(x.k)){notified.add(x.k);if(booted){const c=C.find(z=>z.id===x.id);toast(x.msg,()=>c&&jump(c))}}
+  list.forEach(x=>notified.add(x.k));
+  $('notif').innerHTML=list.length?list.slice(0,40).map(x=>`<button class="ni" data-jump="${x.id}">${x.html} · <span class="small">${ago(x.at)}</span><div class="small" style="color:var(--ink)">${esc((x.body||'').slice(0,60))}</div></button>`).join(''):'<div class="small" style="padding:14px">아직 알림이 없어요. 의견을 던지면 반박이나 일리 있음이 올 때 여기로 알려드려요.</div>';
 }
-function jump(c){const top=c.parent_id||c.id;open.add(top);if(tab!=='new'){}renderFeed();const el=$('c'+c.id)||$('c'+top);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}}
 function renderNext(){
   if(!T||!nextC.length){$('nextv').hidden=true;return}
   $('nextv').hidden=false;
-  const tot=nextS.reduce((a,x)=>a+x.n,0),open_=tot>=MIN,closed=T.ends_on&&new Date(T.ends_on+'T23:59:59+09:00')<new Date();
-  const e=T.ends_on?new Date(T.ends_on+'T00:00:00'):null;
-  $('nextSub').textContent=(e?`마감 ${e.getMonth()+1}월 ${e.getDate()}일 · `:'')+'1위 주제가 다음 무대에 올라가요 · 여기선 의견을 쓸 수 없어요';
-  $('nlist').innerHTML=nextC.map(c=>{const n=(nextS.find(x=>x.candidate_id===c.id)||{}).n||0,p=tot?Math.round(n/tot*100):0;
-    return `<button class="nc ${myNext===c.id?'on':''}" data-next="${c.id}" ${closed?'disabled':''}>${open_?`<span class="fill" style="width:${p}%"></span><span class="pct">${p}%</span>`:''}<span class="in"><b>${esc(c.title)}</b><small>${esc(c.blurb)}</small></span></button>`}).join('');
-  $('nextFoot').textContent=closed?'투표가 마감됐어요. 다음 대결을 준비 중이에요!':open_?`${tot}명 투표 · 마감 전까지 바꿀 수 있어요`:`현재 ${tot}명 투표 · ${MIN}명이 모이면 순위가 공개돼요`+(myNext?' · 마감 전까지 바꿀 수 있어요':'');
+  const ph=phase(),tot=nextS.reduce((a,x)=>a+x.n,0),op=tot>=MIN_NEXT;
+  $('ph1').classList.toggle('on',ph==='suggest');$('ph2').classList.toggle('on',ph==='vote');
+  $('sugbox').hidden=ph!=='suggest';
+  $('nextSub').textContent=ph==='suggest'?`지금은 제안 기간 · 투표는 ${md(T.vote_from)}부터 ${md(T.ends_on)}까지 · 1위 주제가 다음 무대에 올라가요`:ph==='vote'?`투표 마감 ${md(T.ends_on)} · 1인 2표 · 1위 주제가 다음 무대에 올라가요 · 여기선 의견을 쓸 수 없어요`:'투표가 마감됐어요. 다음 대결을 준비 중이에요!';
+  const list=nextC.filter(c=>ph!=='suggest'||c.source!=='user');
+  $('nlist').innerHTML=list.map(c=>{const n=(nextS.find(x=>x.candidate_id===c.id)||{}).n||0,p=tot?Math.round(n/tot*100):0;
+    return `<button class="nc ${myNext.has(c.id)?'on':''}" data-next="${c.id}" ${ph!=='vote'?'disabled':''}>${op?`<span class="fill" style="width:${p}%"></span><span class="pct">${p}%</span>`:''}<span class="in"><b>${c.source==='user'?'<span class="ubadge">🆕 이용자 제안</span>':''}${esc(c.title)}</b><small>${esc(c.blurb)}</small></span></button>`}).join('');
+  $('nextFoot').textContent=ph==='suggest'?`후보 미리보기예요. 투표 기간에 이용자 제안 상위 3개가 더해져요.`:ph==='vote'?(op?`표 ${tot}개 · 내 표 ${myNext.size}/2 · 마감 전까지 바꿀 수 있어요`:`표 ${tot}개 · ${MIN_NEXT}표가 모이면 순위가 공개돼요 · 내 표 ${myNext.size}/2`):'';
 }
-function renderMyScore(){const b=$('scoreBtn');if(!myScore||(!myScore.score&&!mineWritten())){b.hidden=true;return}b.hidden=false;b.textContent=`⭐ ${myScore.score}점`;b.title=`상대편 일리 ${myScore.ilri}개(×2) + 같은 편 공감 ${myScore.gong}개(×1)`}
-function all(){renderScore();renderTicker();renderFeed();renderNotif();renderNext();renderMyScore()}
+function renderMyScore(){const b=$('scoreBtn');if(!myScore||(!myScore.score&&!mineWritten())){b.hidden=true;return}b.hidden=false;b.textContent=`⭐ ${myScore.score}점`;b.title=`받은 일리 ${myScore.ilri}(×2) + 받은 공감 ${myScore.gong}(×1) + 내가 인정한 상대 ${myScore.given}(×1)`}
+function renderHall(){
+  $('hallD').hidden=!past.length;
+  $('hall').innerHTML=past.map(p=>{const r=hallRes.get(p.id);
+    return `<div class="hc"><b>${esc(p.title)}</b><div class="small">${md(p.show_date)}${p.ends_on?' ~ '+md(p.ends_on):''}</div>${r?`<div class="hres">${r}</div>`:`<button data-hall="${esc(p.id)}">결과 보기</button>`}</div>`}).join('');
+}
+async function loadHall(id){
+  const [s,f]=await Promise.all([sb.from('stance_stats').select('*').eq('topic_id',id),sb.from('comment_feed').select('nick,stance,cross_n,reply_n,body,parent_id').eq('topic_id',id)]);
+  const y=((s.data||[]).find(x=>x.stance==='Y')||{}).n||0,n=((s.data||[]).find(x=>x.stance==='N')||{}).n||0,t=y+n,py=t?Math.round(y/t*100):50;
+  const m={};for(const c of f.data||[]){const k=c.stance+'|'+c.nick;m[k]=(m[k]||0)+c.cross_n}
+  const best=s2=>{const e=Object.entries(m).filter(([k])=>k.startsWith(s2+'|')).sort((a,b)=>b[1]-a[1])[0];return e&&e[1]>0?`${e[0].split('|')[1]} (일리 ${e[1]})`:'없음'};
+  const duel=(f.data||[]).filter(c=>!c.parent_id&&c.body).sort((a,b)=>b.reply_n-a.reply_n)[0];
+  hallRes.set(id,`<div class="hbar"><i style="width:${py}%;background:var(--Yd)"></i><i style="width:${100-py}%;background:var(--Nd)"></i></div><div>최종 <b style="color:var(--Y)">찬성 ${py}%</b> vs <b style="color:var(--N)">반대 ${100-py}%</b> · ${t}명 참전</div><div>👑 찬성 MVP ${esc(best('Y'))} · 반대 MVP ${esc(best('N'))}</div>${duel&&duel.reply_n?`<div>⚔️ 명승부: "${esc(duel.body.slice(0,50))}" (반박 ${duel.reply_n}개)</div>`:''}`);
+  renderHall();
+}
+function jump(c){const top=c.parent_id||c.id;open.add(top);renderFeed();const el=$('c'+c.id)||$('c'+top);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}}
+function all(){calcMvp();renderScore();renderTicker();renderDuel();renderFeed();renderNotif();renderNext();renderMyScore()}
 
 async function load(force){
   if(!T)return;
-  const [f,s,ns,ms]=await Promise.all([sb.from('comment_feed').select('*').eq('topic_id',T.id),sb.from('stance_stats').select('*').eq('topic_id',T.id),sb.from('next_stats').select('*').eq('round',T.id),sb.from('my_score').select('*').maybeSingle()]);
+  const [f,s,ns,ms,al]=await Promise.all([sb.from('comment_feed').select('*').eq('topic_id',T.id),sb.from('stance_stats').select('*').eq('topic_id',T.id),sb.from('next_stats').select('*').eq('round',T.id),sb.from('my_score').select('*').maybeSingle(),sb.from('my_alerts').select('*').eq('topic_id',T.id)]);
   if(f.error||s.error)return;
-  const sig=JSON.stringify([f.data,s.data,ns.data,ms.data,myNext]);if(!force&&sig===lastSig)return;
-  lastSig=sig;C=f.data;S=s.data;if(!ns.error)nextS=ns.data;if(!ms.error)myScore=ms.data;all();booted=true;
+  const sig=JSON.stringify([f.data,s.data,ns.data,ms.data,al.data,[...myNext]]);if(!force&&sig===lastSig)return;
+  lastSig=sig;C=f.data;S=s.data;if(!ns.error)nextS=ns.data;if(!ms.error)myScore=ms.data;if(!al.error)A=al.data;all();
+  if(!booted){booted=true;const m=location.hash.match(/^#c(\d+)$/);if(m){const c=C.find(x=>x.id===+m[1]);c&&setTimeout(()=>jump(c),300)}}
 }
 async function init(){
   if(!window.supabase){toast('연결 라이브러리를 불러오지 못했어요. 새로고침해 주세요.');return}
@@ -337,19 +417,23 @@ async function init(){
   let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error){toast('접속하지 못했어요. 잠시 후 다시 시도해 주세요.');return}session=r.data.session}
   uid=session.user.id;
-  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
-  const [t,p]=await Promise.all([sb.from('topics').select('*').lte('show_date',today).order('show_date',{ascending:false}).limit(1).maybeSingle(),sb.from('profiles').select('*').maybeSingle()]);
+  const nk=await sb.rpc('ensure_nick');if(!nk.error)myNick=nk.data||'';
+  const [t,p]=await Promise.all([sb.from('topics').select('*').lte('show_date',kstToday()).order('show_date',{ascending:false}).limit(1).maybeSingle(),sb.from('profiles').select('*').maybeSingle()]);
   T=t.data;if(p.data)pm=p.data;
-  if(T){const [v,nc,nv]=await Promise.all([sb.from('votes').select('stance').eq('topic_id',T.id).maybeSingle(),sb.from('next_topics').select('*').eq('round',T.id).order('sort'),sb.from('next_votes').select('candidate_id').eq('round',T.id).maybeSingle()]);if(v.data)stance=v.data.stance;if(nc.data)nextC=nc.data;if(nv.data)myNext=nv.data.candidate_id;lastSeen=+(ls.get('seen_'+T.id)||0)}
+  if(T){
+    const [v,nc,nv,pt]=await Promise.all([sb.from('votes').select('stance').eq('topic_id',T.id).maybeSingle(),sb.from('next_topics').select('*').eq('round',T.id).order('sort'),sb.from('next_votes').select('candidate_id').eq('round',T.id),sb.from('topics').select('id,title,show_date,ends_on').lt('show_date',T.show_date).order('show_date',{ascending:false}).limit(12)]);
+    if(v.data)stance=v.data.stance;if(nc.data)nextC=nc.data;if(nv.data)myNext=new Set(nv.data.map(x=>x.candidate_id));if(pt.data)past=pt.data;
+    lastSeen=+(ls.get('seen_'+T.id)||0);
+  }
   if(!ls.get('rules_seen'))$('rules').hidden=false;
-  renderStage();renderProf();await load(true);
+  renderStage();renderProf();renderHall();await load(true);
   setInterval(()=>{if(!document.hidden)load()},POLL);
 }
 
 function setReply(c){
   if(!stance){toast('먼저 위에서 찬성이나 반대로 참전해 주세요!');document.querySelector('.stage').scrollIntoView({behavior:'smooth'});return}
-  const top=c.parent_id||c.id;reply={parent:top,to:c.parent_id?c.id:null,tag:c.tag};
-  $('rto').hidden=false;$('rtoT').innerHTML=`↳ <span style="color:var(--acc)">#${esc(c.tag)}</span>에게 ${c.stance!==stance?'반박':'지원사격'} 중`;
+  const top=c.parent_id||c.id;reply={parent:top,to:c.parent_id?c.id:null};
+  $('rto').hidden=false;$('rtoT').innerHTML=`↳ <span style="color:var(--acc)">${esc(c.nick)}</span>에게 ${c.stance!==stance?'반박':'지원사격'} 중`;
   $('txt').placeholder='받아칠 말 (10자 이상)';$('txt').focus();open.add(top);
 }
 function clearReply(){reply=null;$('rto').hidden=true;$('txt').placeholder='내 의견 던지기 (10자 이상)'}
@@ -378,30 +462,37 @@ document.addEventListener('click',async e=>{
   if(b.id==='ruleOk'){$('rules').hidden=true;ls.set('rules_seen','1');return}
   if(b.id==='bell'){const n=$('notif');n.hidden=!n.hidden;if(!n.hidden&&T){lastSeen=Date.now();ls.set('seen_'+T.id,lastSeen);renderNotif()}return}
   if(b.dataset.jump){$('notif').hidden=true;const c=C.find(x=>x.id===+b.dataset.jump);c&&jump(c);return}
+  if(b.dataset.share){const h=b.dataset.share;if(h==='site')share('',`🚨 ${$('alarmT').textContent.replace('🚨 ','')} 지원군 와라!`);else{const c=C.find(x=>'c'+x.id===h);share('#'+h,`⚔️ "${(c&&c.body||'').slice(0,30)}…" 이 의견 이길 수 있어? ${T?T.title:''}`)}return}
   if(b.dataset.tab){tab=b.dataset.tab;shownN=20;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));renderFeed();return}
   if(b.dataset.more){shownN+=20;renderFeed();return}
-  if(b.dataset.pick){const id=+b.dataset.pick;picker=picker===id?null:id;renderFeed();return}
   if(b.dataset.open){const id=+b.dataset.open;open.has(id)?open.delete(id):open.add(id);renderFeed();return}
+  if(b.dataset.pick){const id=+b.dataset.pick;picker=picker===id?null:id;renderFeed();return}
   if(b.dataset.reply){setReply(C.find(x=>x.id===+b.dataset.reply));renderFeed();return}
   if(b.dataset.hist){const id=+b.dataset.hist;if(hist.has(id))hist.delete(id);else{const q=await sb.from('comment_feed').select('body,stance,created_at,id').eq('author_key',b.dataset.key).neq('id',id).order('created_at',{ascending:false}).limit(20);hist.set(id,q.data||[])}renderFeed();return}
+  if(b.dataset.hall){b.disabled=true;await loadHall(b.dataset.hall);return}
   if(!sb)return;
   let r={};
-  if(b.dataset.next){
-    const cid=+b.dataset.next;if(cid===myNext)return;
-    r=myNext?await sb.from('next_votes').update({candidate_id:cid}).eq('round',T.id).eq('user_id',uid):await sb.from('next_votes').insert({round:T.id,candidate_id:cid});
-    if(!r.error){myNext=cid;toast('🗳️ 투표 완료! 마감 전까지 바꿀 수 있어요');load(true)}
+  if(b.id==='sugSend'){
+    const v=$('sugIn').value.trim();if(v.length<5){toast('5자 이상 써 주세요');return}
+    r=await sb.from('topic_suggestions').insert({round:T.id,body:v});
+    if(!r.error){$('sugIn').value='';toast('✍️ 제안 접수! 비슷한 제안이 많으면 후보에 올라가요')}
+  }else if(b.dataset.next){
+    const cid=+b.dataset.next;
+    if(myNext.has(cid)){r=await sb.from('next_votes').delete().eq('round',T.id).eq('user_id',uid).eq('candidate_id',cid);if(!r.error){myNext.delete(cid);toast('표를 취소했어요');load(true)}}
+    else if(myNext.size>=2){toast('2표까지예요. 하나를 눌러 취소하고 골라 주세요');return}
+    else{r=await sb.from('next_votes').insert({round:T.id,candidate_id:cid});if(!r.error){myNext.add(cid);toast(`🗳️ 투표 완료! (${myNext.size}/2)`);load(true)}}
   }else if(b.dataset.st){
     if(b.dataset.st===stance)return;
     r=await sb.from('votes').upsert({topic_id:T.id,user_id:uid,stance:b.dataset.st});
     if(!r.error){stance=b.dataset.st;clearReply();renderScore();renderFeed();toast(`${ST[stance]} 편으로 참전! 아래에서 의견을 던져 보세요`);$('txt').focus({preventScroll:true})}
   }else if(b.id==='saveP'){
     const v={age:$('p_age').value||null,job:$('p_job').value||null,region:$('p_region').value||null,show_history:$('p_hist').checked};
-    r=await sb.from('profiles').upsert({user_id:uid,...v});if(!r.error){pm=v;toast('저장했어요');load(true)}
+    r=await sb.from('profiles').upsert({user_id:uid,...v});if(!r.error){pm={...pm,...v};toast('저장했어요');load(true)}
   }else if(b.dataset.re){
     if(!stance){toast('먼저 찬성이나 반대로 참전해 주세요!');return}
     const id=+b.dataset.re,c=C.find(x=>x.id===id);
     r=c.my_reaction?await sb.from('reactions').delete().eq('comment_id',id).eq('user_id',uid):await sb.from('reactions').insert({comment_id:id,side:stance});
-    if(!r.error)load(true);
+    if(!r.error){if(!c.my_reaction&&stance!==c.stance)toast('🤝 인정할 줄 아는 당신, +1점!');load(true)}
   }else if(b.dataset.emo){
     const id=+b.dataset.cid,k=b.dataset.emo,c=C.find(x=>x.id===id),on=(c.my_emo||[]).includes(k);
     if(!on){const rc=b.getBoundingClientRect(),s=document.createElement('span');s.className='burst';s.textContent=(EMO.find(x=>x[0]===k)||[])[1]||'';s.style.left=(rc.left+rc.width/2)+'px';s.style.top=(rc.top+rc.height/2)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}

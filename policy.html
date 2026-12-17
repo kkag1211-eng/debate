@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이용규칙·개인정보 안내 · 오늘의 토론</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141312);--ink:light-dark(#151413,#eeebe6);--mute:light-dark(#625d57,#a9a39b);--line:light-dark(#d9d4cc,#38332f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans KR",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:19px;margin:30px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+p,li{margin:6px 0}.small{font-size:14px;color:var(--mute)}
+a{color:inherit}
+</style>
+</head>
+<body><div class="wrap">
+<p><a href="./">← 오늘의 토론으로 돌아가기</a></p>
+<h1>이용규칙·개인정보 안내</h1>
+<p class="small">시행일 2026년 12월 18일</p>
+
+<h2>1. 이 사이트는</h2>
+<p>오늘의 토론은 정치·사회 이슈를 놓고 찬성과 반대로 나뉘어 익명으로 토론하는 커뮤니티예요. 화면에는 자동으로 만들어진 닉네임만 표시돼요.</p>
+
+<h2>2. 하면 안 되는 것</h2>
+<ul>
+  <li>욕설, 특정 집단(지역·성별·세대·종교·출신 등)에 대한 비하나 멸칭</li>
+  <li>폭력이나 위협, 범죄를 부추기는 내용</li>
+  <li>다른 사람의 실명·연락처·주소·직장 등 개인 신상 공개</li>
+  <li>확인되지 않은 사실로 특정인의 명예를 훼손하는 내용</li>
+  <li>광고·도배, 여러 계정으로 투표나 점수를 조작하는 행위</li>
+</ul>
+<p>공인의 공적인 행동에 대한 비판, 강한 반대 의견, 표정 반응으로 하는 조롱은 허용돼요.</p>
+
+<h2>3. 신고와 조치</h2>
+<ul>
+  <li>신고가 3건 쌓인 댓글은 자동으로 가려지고, 운영자가 확인해 숨기거나 복구해요.</li>
+  <li>규칙을 반복해서 어기면 글이 숨겨지거나 이용이 제한될 수 있어요.</li>
+  <li>내 글로 권리를 침해당했다면 아래 연락처로 알려주세요. 확인 후 빠르게 조치할게요.</li>
+</ul>
+
+<h2>4. 어떤 정보가 저장되나요</h2>
+<ul>
+  <li><b>자동 생성되는 익명 계정</b>: 가입 절차 없이 이 브라우저에 익명 계정이 만들어져요. 이름, 전화번호, 이메일은 받지 않아요.</li>
+  <li><b>내가 남긴 것</b>: 찬반 선택, 댓글, 일리 있음·공감·표정 반응, 신고, 다음 주제 투표와 제안</li>
+  <li><b>직접 공개를 고른 정보</b>: 나이대, 직업, 거주 지역(시·도). 고르지 않으면 저장되지 않아요.</li>
+  <li><b>접속 기록</b>: 서비스 운영 업체가 보안을 위해 접속 시각, IP 주소 같은 기술 정보를 일정 기간 남길 수 있어요.</li>
+</ul>
+
+<h2>5. 왜 쓰나요</h2>
+<p>토론 화면을 보여주고, 점수·알림을 계산하고, 도배와 조작을 막는 데에만 써요. 다른 곳에 팔거나 넘기지 않아요.</p>
+
+<h2>6. 어디에 보관되나요</h2>
+<ul>
+  <li>데이터베이스: Supabase (서울 지역 서버)</li>
+  <li>웹사이트 전송: Vercel</li>
+</ul>
+
+<h2>7. 지우고 싶다면</h2>
+<ul>
+  <li>내 댓글은 각 댓글의 '삭제' 버튼으로 언제든 지울 수 있어요.</li>
+  <li>계정과 남긴 기록 전체를 지우고 싶다면 아래 연락처로 요청해 주세요. 사이트의 '내 정보' 메뉴에 보이는 닉네임을 함께 알려주시면 돼요.</li>
+  <li>브라우저 기록을 지우면 이 브라우저의 익명 계정에 다시 접속할 수 없어요. 이전 기록은 남아 있다가 요청 시 삭제돼요.</li>
+</ul>
+
+<h2>8. 연락처</h2>
+<p id="contact"></p>
+</div>
+<script>
+// ▼ 운영자 연락처를 적어 주세요 (예: 'debate.admin@gmail.com')
+const CONTACT_EMAIL = '';
+document.getElementById('contact').textContent = CONTACT_EMAIL ? '운영자 이메일: ' + CONTACT_EMAIL : '운영자 연락처를 준비 중이에요.';
+</script>
+</body>
+</html>
