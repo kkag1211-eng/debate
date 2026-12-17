@@ -136,7 +136,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .nc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .nc.on .in::before{content:"✔ 내 픽";color:var(--acc);font-size:12px;font-weight:900}
 .ubadge{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#7a4fd0;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
-.sugbox{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg)}
+.sugbox{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1.5px dashed var(--line)}
 .sugbox b{display:block;margin-bottom:6px}
 .srow{display:flex;gap:8px}.srow input{flex:1;min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .srow button{font-weight:700;background:var(--ink);color:var(--bg);border:0}
@@ -145,12 +145,12 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <h2 class="disp">🗳️ 다음 대결 주제</h2>
   <div class="phase"><span id="ph1">1~3일차 · 주제 제안</span><span id="ph2">4~5일차 · 투표 (1인 2표)</span></div>
   <p class="small" id="nextSub" style="margin:8px 0 0"></p>
+  <div class="nlist" id="nlist"></div>
   <div class="sugbox" id="sugbox" hidden>
-    <b>✍️ 후보가 다 별로? 원하는 주제를 제안하세요</b>
+    <b>✍️ 기타 · 맘에 드는 후보가 없다면 직접 제안하세요</b>
     <div class="srow"><input id="sugIn" maxlength="80" placeholder="예: 국회의원 수, 줄여야 하나?"><button id="sugSend">제안</button></div>
     <p class="small" style="margin:6px 0 0">찬반으로 딱 갈리는 질문이면 좋아요. 비슷한 제안이 많은 상위 3개가 투표 기간에 후보로 올라가요. 제안 내용은 운영자만 봐요.</p>
   </div>
-  <div class="nlist" id="nlist"></div>
   <p class="small" id="nextFoot" style="margin:10px 0 0"></p>
 </div></section>
 
