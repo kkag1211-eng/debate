@@ -68,7 +68,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .jb.off{opacity:.35}
 .lockn{font-size:13px;color:#cfc8be;text-align:center;margin:8px 0 0}
 .ticker{margin-top:22px;border-top:1px solid #2f2b28;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;font-size:14px;color:#d8d1c7}
-.tk{display:inline-flex;gap:34px;padding-left:100%;animation:tick 40s linear infinite}
+.tk{display:flex;flex:none;gap:48px;padding-left:100%;animation:tick 40s linear infinite}
+.tk>span{flex:none;white-space:nowrap}
 .ticker:hover .tk{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-100%)}}
 .tk span b{margin-right:6px}
@@ -83,7 +84,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </div><div class="ticker"><div class="tk" id="tk"></div></div></section>
 
 <style>
-.info{display:grid;gap:8px;margin:14px 0 0}
+.info{display:grid;gap:8px;margin-top:14px}
 .info details{background:var(--card);border-radius:14px;padding:4px 16px}
 .info summary{cursor:pointer;font-weight:700;min-height:42px;display:flex;align-items:center}
 .args{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 12px}
