@@ -36,14 +36,32 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 #notif{position:absolute;right:18px;top:56px;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -10px #000a;padding:8px}
 .ni{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;min-height:auto;font-size:14px}
 .ni:hover{background:var(--bg)}
+.scorep{min-height:32px;padding:0 10px;border-radius:99px;border:0;background:#f0b44c;color:#121110;font-weight:900;font-size:13px}
+.rbtn{min-height:30px;width:30px;padding:0;border-radius:50%;border:1.5px solid #6b6560;background:none;color:#f2efe9;font-weight:900}
+.modal{position:fixed;inset:0;background:#000b;z-index:80;display:grid;place-items:center;padding:20px}
+.rules{background:var(--card);border-radius:22px;max-width:420px;width:100%;padding:26px 24px;animation:pop .35s}
+.rules h2{font-size:28px;margin-bottom:14px}
+.rules ol{margin:0 0 18px;padding-left:20px;display:grid;gap:10px}
+.rules li b{color:var(--acc)}
+.rules button{width:100%;background:var(--ink);color:var(--bg);border:0;font-weight:700;min-height:52px;font-size:17px}
 #toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;max-width:calc(100vw - 32px)}
 </style>
 <header><div class="wrap" style="position:relative">
   <div class="logo disp">오늘의 토론</div>
-  <div class="hr"><span id="mySide"></span><button id="bell" aria-label="알림">🔔<b id="badge" hidden></b></button></div>
+  <div class="hr"><span id="mySide"></span><button id="scoreBtn" class="scorep" hidden></button><button id="ruleBtn" class="rbtn" aria-label="규칙 보기">?</button><button id="bell" aria-label="알림">🔔<b id="badge" hidden></b></button></div>
   <div id="notif" hidden></div>
 </div></header>
 <button id="toast" hidden></button>
+<div class="modal" id="rules" hidden><div class="rules">
+  <h2 class="disp">이 판의 규칙</h2>
+  <ol>
+    <li><b>찬성</b>이나 <b>반대</b>로 참전하고 의견을 던져요. 첫 의견을 던지면 편이 고정돼요.</li>
+    <li>상대편이 내 의견에 <b>'일리 있음'</b>을 누르면 <b>+2점</b>, 같은 편의 <b>'공감'</b>은 <b>+1점</b>. 적을 설득할수록 점수가 2배예요.</li>
+    <li>반박은 <b>⚔️ 반박하기</b>, 같은 편 편들기는 <b>🛡️ 지원사격</b>. 내 의견에 반박이 달리면 🔔로 알려줘요.</li>
+    <li>한 주제로 <b>5일</b> 동안 싸우고, <b>다음 주제는 투표</b>로 정해요.</li>
+  </ol>
+  <button id="ruleOk">알겠어, 참전!</button>
+</div></div>
 
 <style>
 .stage{background:radial-gradient(120% 90% at 50% 0%,#2b2622 0%,var(--stage) 60%);color:#f2efe9;padding:30px 0 0;overflow:hidden}
@@ -97,6 +115,24 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .ck{display:flex!important;gap:8px;align-items:center;min-height:44px;font-weight:500!important}
 .ck input{width:20px;height:20px}
 </style>
+<style>
+.nextv{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:14px;border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
+.nextv h2{font-size:22px}
+.nlist{display:grid;gap:8px;margin-top:12px}
+.nc{text-align:left;display:block;width:100%;padding:12px 14px;border-radius:14px;position:relative;overflow:hidden;min-height:auto}
+.nc .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 16%,transparent);transition:width .8s}
+.nc .in{position:relative;display:grid;gap:2px;padding-right:52px}
+.nc b{font-size:16px}.nc small{color:var(--mute);font-size:13px}
+.nc .pct{position:absolute;right:14px;top:12px;font-weight:900;color:var(--acc)}
+.nc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.nc.on .in::before{content:"✔ 내 픽";color:var(--acc);font-size:12px;font-weight:900}
+</style>
+<section class="wrap"><div class="nextv" id="nextv" hidden>
+  <h2 class="disp">🗳️ 다음 대결 주제 투표</h2>
+  <p class="small" id="nextSub" style="margin:4px 0 0"></p>
+  <div class="nlist" id="nlist"></div>
+  <p class="small" id="nextFoot" style="margin:10px 0 0"></p>
+</div></section>
 <div class="wrap info">
   <details><summary>무슨 일이야? 3줄 요약</summary><p id="sum" style="margin:0 0 12px;color:var(--mute)"></p></details>
   <details><summary>양쪽 주장 한눈에</summary><div class="args"><div class="arg sY"><b>찬성 쪽</b><ul id="pro"></ul></div><div class="arg sN"><b>반대 쪽</b><ul id="con"></ul></div></div><p class="small" id="src" style="margin:0 0 10px"></p></details>
@@ -123,6 +159,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .acts button{min-height:34px;font-size:13px;padding:0 10px;border-radius:99px}
 .fight{font-weight:700;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fight.vs{background:#e5342a;border-color:#e5342a;color:#fff}.fight.al{background:var(--card);color:var(--ink);border-color:var(--ink)}
 .emo{font-size:15px!important}.emo.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .addemo{border-style:dashed!important;font-size:14px!important}
 .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;padding:8px;border-radius:14px;background:var(--bg);animation:pop .25s}
@@ -188,6 +225,7 @@ const TIERS=[[100,'명예 토론가','t4'],[30,'토론가','t3'],[10,'설득가'
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MIN=10;let nextC=[],nextS=[],myNext=null,myScore=null;
 let booted=false,sb=null,uid=null,T=null,stance=null,pm={},C=[],S=[],tab='hot',busy=false,reply=null,lastSig='',seen=null,shownN=20,lastSeen=0;
 const open=new Set(),hist=new Map(),notified=new Set();
 
@@ -201,17 +239,19 @@ const mineWritten=()=>C.some(c=>c.is_mine);
 function renderStage(){
   if(!T){$('ttl').textContent='오늘의 주제를 준비 중이에요';return}
   const d=new Date(T.show_date+'T00:00:00');
-  $('kick').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 · 오늘의 대결`;$('ttl').textContent=T.title;document.title=T.title+' · 오늘의 토론';
+  const today=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())+'T00:00:00');
+  const dayN=Math.floor((today-d)/864e5)+1,left=T.ends_on?Math.round((new Date(T.ends_on+'T00:00:00')-today)/864e5):null;
+  $('kick').textContent=`🔥 ${dayN}일째 격전 중`+(left==null?'':left>0?` · 다음 대결까지 D-${left}`:left===0?' · 오늘 밤 다음 대결 발표':' · 다음 대결 준비 중');$('ttl').textContent=T.title;document.title=T.title+' · 오늘의 토론';
   $('sum').textContent=T.summary;
   $('pro').innerHTML=(T.pro||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('con').innerHTML=(T.con||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   $('src').innerHTML=(T.sources||[]).length?'출처: '+T.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(s.name)}</a>`).join(' · '):'';
 }
 function renderScore(){
-  const y=(S.find(x=>x.stance==='Y')||{}).n||0,n=(S.find(x=>x.stance==='N')||{}).n||0,t=y+n,py=t?Math.round(y/t*100):50;
-  $('bY').style.width=py+'%';$('bN').style.width=(100-py)+'%';
-  $('pY').textContent=t?`${py}% · ${y}명`:'';$('pN').textContent=t?`${100-py}% · ${n}명`:'';
+  const y=(S.find(x=>x.stance==='Y')||{}).n||0,n=(S.find(x=>x.stance==='N')||{}).n||0,t=y+n,open_=t>=MIN,py=open_?Math.round(y/t*100):50;
+  $('bY').style.width=py+'%';$('bN').style.width=(100-py)+'%';$('bY').style.opacity=$('bN').style.opacity=open_?1:.35;
+  $('pY').textContent=open_?`${py}% · ${y}명`:'?';$('pN').textContent=open_?`${100-py}% · ${n}명`:'?';
   const recent=C.filter(c=>Date.now()-new Date(c.created_at)<600000).length;
-  $('live').innerHTML=`<span class="dot"></span><b>${t}명</b> 참전 · 댓글 <b>${C.length}</b>${recent?` · 최근 10분 새 글 <b>${recent}</b> 🔥`:''}`;
+  $('live').innerHTML=open_?`<span class="dot"></span><b>${t}명</b> 참전 · 댓글 <b>${C.length}</b>${recent?` · 최근 10분 새 글 <b>${recent}</b> 🔥`:''}`:`<span class="dot"></span>판이 열리는 중 · 현재 <b>${t}명</b> 참전 · ${MIN}명이 모이면 줄다리기가 공개돼요`;
   const locked=!!(stance&&mineWritten());
   document.querySelectorAll('.jb').forEach(b=>{b.classList.toggle('on',b.dataset.st===stance);b.classList.toggle('off',!!stance&&b.dataset.st!==stance);b.disabled=locked&&b.dataset.st!==stance;b.textContent=stance===b.dataset.st?`${ST[b.dataset.st]} 편 참전 중`:`${ST[b.dataset.st]}으로 참전`.replace('반대으로','반대로')});
   $('lockn').textContent=!stance?'집계는 의견을 하나 이상 던진 사람만 들어가요':locked?'첫 의견을 던져서 편이 고정됐어요':'첫 의견을 던지기 전까지는 편을 바꿀 수 있어요';
@@ -239,8 +279,9 @@ function bodyOf(c){
 function acts(c,top){
   const emo=c.emo||{},mine=c.my_emo||[];
   const cross=stance&&stance!==c.stance;
-  const r=c.is_mine?`<span class="small">일리 ${c.cross_n} · 공감 ${c.same_n}</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}">일리 있음 ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}">공감 ${c.same_n}</button>`;
-  const f=`<button class="fight" data-reply="${c.id}">${top?(c.reply_n?`💬 반박 ${c.reply_n}`:'💬 반박하기'):'↩ 받아치기'}</button>`;
+  const r=c.is_mine?`<span class="small">받은 점수 <b>${c.cross_n*2+c.same_n}</b> (일리 ${c.cross_n} · 공감 ${c.same_n})</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}" title="상대편 의견 인정: 작성자에게 +2점">일리 있음 +2 · ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}" title="같은 편 공감: 작성자에게 +1점">공감 +1 · ${c.same_n}</button>`;
+  const k=!stance||c.is_mine?['💬 답글','']:stance!==c.stance?['⚔️ 반박하기','vs']:['🛡️ 지원사격','al'];
+  const f=`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · 💬${c.reply_n}`:''}</button>`;
   const chips=EMO.filter(([k])=>emo[k]||mine.includes(k)).map(([k,ic,nm])=>`<button class="emo ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}" title="${nm}">${ic} ${emo[k]||''}</button>`).join('');
   const pk=picker===c.id?`<div class="pick">${EMO.map(([k,ic,nm])=>`<button class="pe ${mine.includes(k)?'on':''}" data-emo="${k}" data-cid="${c.id}"><span>${ic}</span><small>${nm}</small></button>`).join('')}</div>`:'';
   return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${chips}<button class="addemo" data-pick="${c.id}" aria-label="표정 반응 고르기">＋😆</button>${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':`<button class="ghost" data-rp="${c.id}">신고</button>`)}</div>${pk}`;
@@ -270,14 +311,25 @@ function renderNotif(){
   list.forEach(c=>notified.add(c.id));
 }
 function jump(c){const top=c.parent_id||c.id;open.add(top);if(tab!=='new'){}renderFeed();const el=$('c'+c.id)||$('c'+top);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}}
-function all(){renderScore();renderTicker();renderFeed();renderNotif()}
+function renderNext(){
+  if(!T||!nextC.length){$('nextv').hidden=true;return}
+  $('nextv').hidden=false;
+  const tot=nextS.reduce((a,x)=>a+x.n,0),open_=tot>=MIN,closed=T.ends_on&&new Date(T.ends_on+'T23:59:59+09:00')<new Date();
+  const e=T.ends_on?new Date(T.ends_on+'T00:00:00'):null;
+  $('nextSub').textContent=(e?`마감 ${e.getMonth()+1}월 ${e.getDate()}일 · `:'')+'1위 주제가 다음 무대에 올라가요 · 여기선 의견을 쓸 수 없어요';
+  $('nlist').innerHTML=nextC.map(c=>{const n=(nextS.find(x=>x.candidate_id===c.id)||{}).n||0,p=tot?Math.round(n/tot*100):0;
+    return `<button class="nc ${myNext===c.id?'on':''}" data-next="${c.id}" ${closed?'disabled':''}>${open_?`<span class="fill" style="width:${p}%"></span><span class="pct">${p}%</span>`:''}<span class="in"><b>${esc(c.title)}</b><small>${esc(c.blurb)}</small></span></button>`}).join('');
+  $('nextFoot').textContent=closed?'투표가 마감됐어요. 다음 대결을 준비 중이에요!':open_?`${tot}명 투표 · 마감 전까지 바꿀 수 있어요`:`현재 ${tot}명 투표 · ${MIN}명이 모이면 순위가 공개돼요`+(myNext?' · 마감 전까지 바꿀 수 있어요':'');
+}
+function renderMyScore(){const b=$('scoreBtn');if(!myScore||(!myScore.score&&!mineWritten())){b.hidden=true;return}b.hidden=false;b.textContent=`⭐ ${myScore.score}점`;b.title=`상대편 일리 ${myScore.ilri}개(×2) + 같은 편 공감 ${myScore.gong}개(×1)`}
+function all(){renderScore();renderTicker();renderFeed();renderNotif();renderNext();renderMyScore()}
 
 async function load(force){
   if(!T)return;
-  const [f,s]=await Promise.all([sb.from('comment_feed').select('*').eq('topic_id',T.id),sb.from('stance_stats').select('*').eq('topic_id',T.id)]);
+  const [f,s,ns,ms]=await Promise.all([sb.from('comment_feed').select('*').eq('topic_id',T.id),sb.from('stance_stats').select('*').eq('topic_id',T.id),sb.from('next_stats').select('*').eq('round',T.id),sb.from('my_score').select('*').maybeSingle()]);
   if(f.error||s.error)return;
-  const sig=JSON.stringify([f.data,s.data]);if(!force&&sig===lastSig)return;
-  lastSig=sig;C=f.data;S=s.data;all();booted=true;
+  const sig=JSON.stringify([f.data,s.data,ns.data,ms.data,myNext]);if(!force&&sig===lastSig)return;
+  lastSig=sig;C=f.data;S=s.data;if(!ns.error)nextS=ns.data;if(!ms.error)myScore=ms.data;all();booted=true;
 }
 async function init(){
   if(!window.supabase){toast('연결 라이브러리를 불러오지 못했어요. 새로고침해 주세요.');return}
@@ -288,7 +340,8 @@ async function init(){
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
   const [t,p]=await Promise.all([sb.from('topics').select('*').lte('show_date',today).order('show_date',{ascending:false}).limit(1).maybeSingle(),sb.from('profiles').select('*').maybeSingle()]);
   T=t.data;if(p.data)pm=p.data;
-  if(T){const v=await sb.from('votes').select('stance').eq('topic_id',T.id).maybeSingle();if(v.data)stance=v.data.stance;lastSeen=+(ls.get('seen_'+T.id)||0)}
+  if(T){const [v,nc,nv]=await Promise.all([sb.from('votes').select('stance').eq('topic_id',T.id).maybeSingle(),sb.from('next_topics').select('*').eq('round',T.id).order('sort'),sb.from('next_votes').select('candidate_id').eq('round',T.id).maybeSingle()]);if(v.data)stance=v.data.stance;if(nc.data)nextC=nc.data;if(nv.data)myNext=nv.data.candidate_id;lastSeen=+(ls.get('seen_'+T.id)||0)}
+  if(!ls.get('rules_seen'))$('rules').hidden=false;
   renderStage();renderProf();await load(true);
   setInterval(()=>{if(!document.hidden)load()},POLL);
 }
@@ -321,6 +374,8 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');
   if(!$('notif').hidden&&!e.target.closest('#notif')&&b?.id!=='bell')$('notif').hidden=true;
   if(!b)return;
+  if(b.id==='ruleBtn'||b.id==='scoreBtn'){$('rules').hidden=false;return}
+  if(b.id==='ruleOk'){$('rules').hidden=true;ls.set('rules_seen','1');return}
   if(b.id==='bell'){const n=$('notif');n.hidden=!n.hidden;if(!n.hidden&&T){lastSeen=Date.now();ls.set('seen_'+T.id,lastSeen);renderNotif()}return}
   if(b.dataset.jump){$('notif').hidden=true;const c=C.find(x=>x.id===+b.dataset.jump);c&&jump(c);return}
   if(b.dataset.tab){tab=b.dataset.tab;shownN=20;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));renderFeed();return}
@@ -331,7 +386,11 @@ document.addEventListener('click',async e=>{
   if(b.dataset.hist){const id=+b.dataset.hist;if(hist.has(id))hist.delete(id);else{const q=await sb.from('comment_feed').select('body,stance,created_at,id').eq('author_key',b.dataset.key).neq('id',id).order('created_at',{ascending:false}).limit(20);hist.set(id,q.data||[])}renderFeed();return}
   if(!sb)return;
   let r={};
-  if(b.dataset.st){
+  if(b.dataset.next){
+    const cid=+b.dataset.next;if(cid===myNext)return;
+    r=myNext?await sb.from('next_votes').update({candidate_id:cid}).eq('round',T.id).eq('user_id',uid):await sb.from('next_votes').insert({round:T.id,candidate_id:cid});
+    if(!r.error){myNext=cid;toast('🗳️ 투표 완료! 마감 전까지 바꿀 수 있어요');load(true)}
+  }else if(b.dataset.st){
     if(b.dataset.st===stance)return;
     r=await sb.from('votes').upsert({topic_id:T.id,user_id:uid,stance:b.dataset.st});
     if(!r.error){stance=b.dataset.st;clearReply();renderScore();renderFeed();toast(`${ST[stance]} 편으로 참전! 아래에서 의견을 던져 보세요`);$('txt').focus({preventScroll:true})}
