@@ -71,6 +71,13 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhe
   </div>
 
   <div class="card">
+    <h2>🔍 랭킹 점수 출처 점검</h2>
+    <p class="small">전체 랭킹 상위 10명의 점수가 누구에게서 왔는지 보여줘요. 한 사람이 준 점수가 절반을 넘으면 ⚠️가 붙어요. 다계정 몰아주기를 의심해 볼 만한 신호예요.</p>
+    <div class="row"><button id="srcLoad">불러오기</button></div>
+    <div id="srcs" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
     <h2>🔥 새 대결 올리기</h2>
     <p class="small">시작일이 되면 사이트가 자동으로 새 대결로 바뀌어요. 보통은 Claude가 만들어 준 SQL을 실행하는 게 더 편해요.</p>
     <label>주제 질문<input id="tTitle" maxlength="60" placeholder="예: 호르무즈 해협 파병, 찬성? 반대?"></label>
@@ -118,7 +125,7 @@ async function init(){
   const nextStart=cur&&cur.ends_on?addDays(cur.ends_on,1):kst();
   $('tStart').value=nextStart;$('tVote').value=addDays(nextStart,3);$('tEnd').value=addDays(nextStart,4);
   $('tStart').onchange=()=>{$('tVote').value=addDays($('tStart').value,3);$('tEnd').value=addDays($('tStart').value,4)};
-  loadReps();loadSugs();loadCands();
+  loadReps();loadSugs();loadCands();loadSrcs();
 }
 
 async function loadReps(){
@@ -133,6 +140,13 @@ async function loadSugs(){
   const l=s.data||[];sugText=l.map(x=>'- '+x.body).join('\n');
   $('sugs').innerHTML=l.length?`<p class="small">${l.length}개</p>`+l.map(x=>`<div class="item">${esc(x.body)} <span class="small">${new Date(x.created_at).toLocaleString('ko-KR')}</span></div>`).join(''):'<p class="small">아직 제안이 없어요.</p>';
 }
+async function loadSrcs(){
+  const [ra,src]=await Promise.all([sb.from('rank_all').select('*').order('rnk').limit(10),sb.from('admin_rank_sources').select('*')]);
+  const top=ra.data||[],S=src.data||[];
+  $('srcs').innerHTML=top.length?top.map(r=>{const from=S.filter(x=>x.receiver===r.nick).sort((a,b)=>b.pts-a.pts);const tot=from.reduce((a,x)=>a+x.pts,0)||1,lead=from[0];
+    const warn=lead&&lead.pts/tot>=.5&&lead.pts>=6;
+    return `<div class="item"><div><b>${r.rnk}위 ${esc(r.nick)}</b> · ${r.score}점 ${warn?'<span class="tag red">⚠️ 한 사람 비중 '+Math.round(lead.pts/tot*100)+'%</span>':''}</div><div class="small">${from.slice(0,6).map(x=>`${esc(x.giver)} ${x.kind==='ilri'?'일리':'공감'} ${x.n}번(${x.pts}점)`).join(' · ')||'받은 반응 없음'}</div></div>`}).join(''):'<p class="small">아직 랭킹이 없어요.</p>';
+}
 async function loadCands(){
   const c=await sb.from('next_topics').select('*').eq('round',$('candTopic').value).order('sort');
   $('cands').innerHTML=(c.data||[]).map(x=>`<div class="item"><div><b>${esc(x.title)}</b> ${x.source==='user'?'<span class="tag">🆕 이용자 제안</span>':''}</div><div class="small">${esc(x.blurb)}</div><div class="row"><button data-delc="${x.id}">삭제</button></div></div>`).join('')||'<p class="small">후보가 없어요.</p>';
@@ -145,6 +159,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='repLoad')return loadReps();
   if(b.id==='sugLoad')return loadSugs();
   if(b.id==='candLoad')return loadCands();
+  if(b.id==='srcLoad')return loadSrcs();
   if(b.id==='sugCopy'){try{await navigator.clipboard.writeText(sugText||'(제안 없음)');msg('복사했어요. Claude에게 붙여넣으세요')}catch(_){msg('복사하지 못했어요')}return}
   let r;
   if(b.dataset.hide){r=await sb.from('comments').update({admin_hidden:b.dataset.v==='1'}).eq('id',+b.dataset.hide);if(!r.error){msg('처리했어요');loadReps()}}
