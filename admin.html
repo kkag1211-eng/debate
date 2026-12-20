@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>오늘의 토론 · 관리</title>
+<title>탈판 · 관리</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efece7,#141312);--ink:light-dark(#151413,#eeebe6);--mute:light-dark(#625d57,#a9a39b);--card:light-dark(#fff,#211f1d);--line:light-dark(#d9d4cc,#38332f);--acc:light-dark(#a86b00,#f0b44c)}
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +30,7 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhe
 </style>
 </head>
 <body><div class="wrap">
-<h1>🛠️ 오늘의 토론 관리</h1>
+<h1>🛠️ 탈판 관리</h1>
 <p class="small">이 화면은 관리자 계정에서만 동작해요. 다른 사람이 주소를 알아도 아무것도 바꿀 수 없어요.</p>
 
 <div class="card" id="setup" hidden>
@@ -130,10 +130,10 @@ async function init(){
 
 async function loadReps(){
   const tid=$('repTopic').value;
-  const [c,r]=await Promise.all([sb.from('comments').select('id,body,stance,admin_hidden,created_at').eq('topic_id',tid),sb.from('reports').select('comment_id')]);
-  const cnt={};for(const x of r.data||[])cnt[x.comment_id]=(cnt[x.comment_id]||0)+1;
+  const [c,r]=await Promise.all([sb.from('comments').select('id,body,stance,admin_hidden,created_at').eq('topic_id',tid),sb.from('reports').select('comment_id,reason')]);
+  const cnt={},why={};for(const x of r.data||[]){cnt[x.comment_id]=(cnt[x.comment_id]||0)+1;const k=x.reason||'사유 없음';(why[x.comment_id]=why[x.comment_id]||{})[k]=(why[x.comment_id][k]||0)+1}
   const list=(c.data||[]).filter(x=>cnt[x.id]||x.admin_hidden).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
-  $('reps').innerHTML=list.length?list.map(x=>`<div class="item"><div><span class="tag">${x.stance==='Y'?'찬성':'반대'}</span> <span class="tag red">신고 ${cnt[x.id]||0}</span> ${x.admin_hidden?'<span class="tag">숨김 중</span>':''}</div><div>${esc(x.body)}</div><div class="row"><button data-hide="${x.id}" data-v="${x.admin_hidden?0:1}">${x.admin_hidden?'복구':'숨기기'}</button></div></div>`).join(''):'<p class="small">신고된 댓글이 없어요.</p>';
+  $('reps').innerHTML=list.length?list.map(x=>`<div class="item"><div><span class="tag">${x.stance==='Y'?'찬성':'반대'}</span> <span class="tag red">신고 ${cnt[x.id]||0}</span> ${x.admin_hidden?'<span class="tag">숨김 중</span>':''} ${Object.entries(why[x.id]||{}).map(([k,n])=>`<span class="tag">${esc(k)} ${n}</span>`).join(' ')}</div><div>${esc(x.body)}</div><div class="row"><button data-hide="${x.id}" data-v="${x.admin_hidden?0:1}">${x.admin_hidden?'복구':'숨기기'}</button></div></div>`).join(''):'<p class="small">신고된 댓글이 없어요.</p>';
 }
 async function loadSugs(){
   const s=await sb.from('topic_suggestions').select('body,created_at').eq('round',$('sugTopic').value).order('created_at');
