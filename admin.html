@@ -54,6 +54,13 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhe
   </div>
 
   <div class="card">
+    <h2>📷 사진 프로필 관리</h2>
+    <p class="small">100점 이상인 사람만 사진을 올릴 수 있어요. 문제 있는 사진은 "내리고 막기"를 누르면 사진이 지워지고 그 사람은 다시 사진을 못 올려요.</p>
+    <div class="row"><button id="phLoad">새로고침</button></div>
+    <div id="photos" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
     <h2>✍️ 주제 제안 모음</h2>
     <p class="small">'전체 복사'를 눌러 Claude에게 붙여넣고 "상위 3개 뽑아서 후보로 만들어줘"라고 하면 돼요.</p>
     <div class="row"><select id="sugTopic" style="max-width:420px"></select><button id="sugLoad">불러오기</button><button id="sugCopy">전체 복사</button></div>
@@ -125,9 +132,15 @@ async function init(){
   const nextStart=cur&&cur.ends_on?addDays(cur.ends_on,1):kst();
   $('tStart').value=nextStart;$('tVote').value=addDays(nextStart,3);$('tEnd').value=addDays(nextStart,4);
   $('tStart').onchange=()=>{$('tVote').value=addDays($('tStart').value,3);$('tEnd').value=addDays($('tStart').value,4)};
-  loadReps();loadSugs();loadCands();loadSrcs();
+  loadReps();loadSugs();loadCands();loadSrcs();loadPhotos();
 }
 
+async function loadPhotos(){
+  const r=await sb.from('admin_photos').select('*');
+  const url=p=>`${SUPABASE_URL}/storage/v1/object/public/avatars/${p.split('/').map(encodeURIComponent).join('/')}`;
+  const l=(r.data||[]).sort((a,b)=>b.photo_reports-a.photo_reports);
+  $('photos').innerHTML=l.length?l.map(x=>`<div class="item" style="display:flex;gap:12px;align-items:center">${x.avatar_url?`<img src="${esc(url(x.avatar_url))}" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none">`:'<div style="width:72px;height:72px;border-radius:50%;background:#ddd;flex:none"></div>'}<div style="flex:1"><b>${esc(x.nick||'')}</b> ${x.photo_reports?`<span class="tag red">사진 신고 ${x.photo_reports}</span>`:''} ${x.photo_banned?'<span class="tag">사진 금지 중</span>':''}<div class="row" style="margin-top:6px">${x.photo_banned?`<button data-unban="${x.user_id}">금지 풀기</button>`:`<button data-phclear="${x.user_id}" data-path="${esc(x.avatar_url||'')}" data-ban="1">내리고 막기</button><button data-phclear="${x.user_id}" data-path="${esc(x.avatar_url||'')}" data-ban="0">내리기만</button>`}</div></div></div>`).join(''):'<p class="small">사진을 쓰는 사람이 없어요.</p>';
+}
 async function loadReps(){
   const tid=$('repTopic').value;
   const [c,r]=await Promise.all([sb.from('comments').select('id,body,stance,admin_hidden,created_at').eq('topic_id',tid),sb.from('reports').select('comment_id,reason')]);
@@ -154,6 +167,12 @@ async function loadCands(){
 }
 
 document.addEventListener('click',async e=>{
+  const pb=e.target.closest('button');
+  if(pb&&pb.id==='phLoad'){loadPhotos();return}
+  if(pb&&pb.dataset.phclear){if(!confirm(pb.dataset.ban==='1'?'사진을 지우고 이 사람의 사진 기능을 막을까요?':'사진만 지울까요?'))return;
+    const r=await sb.rpc('admin_clear_photo',{u:pb.dataset.phclear,ban:pb.dataset.ban==='1'});if(r.error){alert(r.error.message);return}
+    if(pb.dataset.path)await sb.storage.from('avatars').remove([pb.dataset.path]);loadPhotos();return}
+  if(pb&&pb.dataset.unban){const r=await sb.rpc('admin_clear_photo',{u:pb.dataset.unban,ban:false});if(r.error){alert(r.error.message);return}loadPhotos();return}
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='copySql'){try{await navigator.clipboard.writeText($('sqlLine').textContent);msg('복사했어요')}catch(_){msg('직접 선택해서 복사해 주세요')}return}
   if(b.id==='repLoad')return loadReps();
