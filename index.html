@@ -82,9 +82,10 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 #ptr{position:fixed;left:50%;top:60px;z-index:35;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card);box-shadow:0 6px 20px -6px #0008;display:grid;place-items:center;font-weight:900;color:var(--acc);font-size:20px;transform:translateY(-80px);opacity:0;pointer-events:none}
 #ptr.go span{display:inline-block;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.more-b{margin-left:auto;min-width:40px;font-size:20px!important;line-height:1;letter-spacing:1px}
 .rpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding:8px;border-radius:12px;background:var(--bg);animation:pop .25s;align-items:center}
 .rpick button{min-height:32px;font-size:13px;border-radius:99px;padding:0 10px}
-#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:16px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:center;line-height:1.45;word-break:keep-all}
 </style>
 <header><div class="wrap">
   <div class="logo disp"><img src="logo-mask.svg" alt=""><span><span style="color:#4fd1c0">탈</span><span style="color:#ff9a62">판</span></span></div>
@@ -139,7 +140,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 @keyframes shake{0%,90%,100%{transform:none}92%{transform:translateX(-3px)}94%{transform:translateX(3px)}96%{transform:translateX(-2px)}}
 .alarm button{min-height:36px;border:0;background:#fff;color:#e5342a;font-weight:900;font-size:14px;border-radius:99px;white-space:nowrap}
 .join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:fade .6s .8s both}
-.jb{min-height:58px;border:0;color:#fff;font-size:20px;border-radius:14px;transition:transform .12s}
+.jb{min-height:58px;border:0;color:#fff;font-size:clamp(16px,4.6vw,20px);padding:0 10px;border-radius:14px;transition:transform .12s}
 .jb:hover:not(:disabled){transform:translateY(-2px)}
 .jY{background:var(--Yd)}.jN{background:var(--Nd)}
 .jb.on{box-shadow:0 0 0 3px #fff inset}.jb.off{opacity:.35}
@@ -175,7 +176,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .nc{text-align:left;display:block;width:100%;padding:12px 14px;border-radius:14px;position:relative;overflow:hidden;min-height:auto}
 .nc:disabled{opacity:1;cursor:default}
 .nc .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 16%,transparent);transition:width .8s}
-.nc .in{position:relative;display:grid;gap:2px;padding-right:52px}
+.nc .in{position:relative;display:grid;gap:2px;padding-right:40px}
+.nc small{word-break:keep-all}
 .nc b{font-size:16px}.nc small{color:var(--mute);font-size:13px}
 .nc .pct{position:absolute;right:14px;top:12px;font-weight:900;color:var(--acc)}
 .nc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -223,7 +225,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .medal{font-size:14px}
 </style>
 <style>
-.duel{margin-top:14px;background:linear-gradient(90deg,var(--Ybg),var(--Nbg));border-radius:16px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.duel{margin-top:14px;background:linear-gradient(90deg,var(--Ybg),var(--Nbg));border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.duel>div{flex:1 1 220px;min-width:0}
+.duel #duelN{font-weight:500;color:var(--mute);font-size:13px}
 .duel b{font-size:15px}.duel p{margin:2px 0 0;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .duel button{min-height:38px;border-radius:99px;font-weight:700;background:var(--ink);color:var(--bg);border:0;white-space:nowrap}
 .fbar{position:sticky;top:54px;z-index:20;background:var(--bg);padding:12px 0 8px;margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -257,6 +261,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .conv{font-weight:700;color:#7a4fd0;border:1.5px solid #7a4fd0;border-radius:6px;padding:0 6px}
 .cool{font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px}
 .hotb{color:#e5342a;font-weight:700}
+.body,.lockn,.small,.nc small,.duel p,.rules li,.pcfoot span{word-break:keep-all;overflow-wrap:anywhere}
 .body{white-space:pre-wrap;overflow-wrap:anywhere}
 .at{font-weight:700;color:var(--acc);margin-right:4px}
 .blind{color:var(--mute);font-style:italic}
@@ -264,8 +269,6 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .acts button{min-height:34px;font-size:13px;padding:0 10px;border-radius:99px}
 .fight{font-weight:700;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fight.vs{background:#e5342a;border-color:#e5342a;color:#fff}.fight.al{background:var(--card);color:var(--ink);border-color:var(--ink)}
-.emo{font-size:15px!important}.emo.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.addemo{border-style:dashed!important;font-size:14px!important}
 .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;padding:8px;border-radius:14px;background:var(--bg);animation:pop .25s}
 .pe{min-height:64px!important;display:grid;place-items:center;gap:0;border-radius:12px!important;padding:4px!important}
 .pe span{font-size:30px;line-height:1.1;transition:transform .15s}.pe:hover span{transform:scale(1.25) rotate(-8deg)}
@@ -295,12 +298,14 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 <style>
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .pc{background:var(--card);border:2px solid var(--acc);border-radius:18px;margin-top:14px;overflow:hidden}
-.pchead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.pchead{display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .pchead .lab{font-size:12px;font-weight:700;color:var(--acc)}
-.pcnick{font-size:24px;line-height:1.15}
+.pcnick{font-size:clamp(19px,5.2vw,23px);line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.pcname{white-space:nowrap;margin-right:6px}
+.pcnick .nkbtn{margin-left:0;vertical-align:0}
 .pcbad{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:12px}
-.pcstat{text-align:right;font-weight:900;font-size:22px;color:var(--acc);white-space:nowrap}
-.pcstat small{display:block;font:700 12px "Noto Sans KR",sans-serif;color:var(--mute)}
+.pcstat{font-weight:900;font-size:19px;color:var(--acc);white-space:nowrap;margin-top:4px}
+.pcstat small{display:inline;margin-left:8px;font:700 12px "Noto Sans KR",sans-serif;color:var(--mute)}
 .pcbody{padding:12px 16px 14px}
 .pcrow{display:flex;gap:8px;flex-wrap:wrap}
 .pcrow select{font:15px "Noto Sans KR",sans-serif;min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
@@ -310,6 +315,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .pcprev{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:13px}
 .pcprev .meta{margin:4px 0 0}
 .pcfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.pcsave{white-space:nowrap;flex:none}
+.acts button,.acts .small,.tabs button,.rtab,.nkrow button,.avbtn small,.chipck,.jb,.nkbtn,.repbtn .cnt,.convn,#duelN,.sp,.chip,.tag,.conv,.cool,.crown,.rk,.nk,.rules li b,.pt,.lockn b,#live b{white-space:nowrap}
 .nkbtn{min-height:30px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:4px;border-color:var(--acc);color:var(--acc);background:none}
 .nkedit{display:grid;gap:6px;padding:12px 16px;border-bottom:1.5px solid var(--line)}
 .nkrow{display:flex;gap:6px}
@@ -354,7 +361,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
       <details><summary>무슨 일이야? 3줄 요약</summary><p id="sum" style="margin:0 0 12px;color:var(--mute)"></p></details>
       <details><summary>양쪽 주장 한눈에</summary><div class="args"><div class="arg sY"><b>찬성 쪽</b><ul id="pro"></ul></div><div class="arg sN"><b>반대 쪽</b><ul id="con"></ul></div></div><p class="small" id="src" style="margin:0 0 10px"></p></details>
     </div>
-    <div class="duel" id="duel" hidden><div style="min-width:0"><b>⚔️ 오늘의 명승부 · <span id="duelN"></span></b><p id="duelT"></p></div><button id="duelGo">관전하기</button></div>
+    <div class="duel" id="duel" hidden><div style="min-width:0"><b>⚔️ 오늘의 명승부</b> <span id="duelN"></span><p id="duelT"></p></div><button id="duelGo">관전하기</button></div>
     <div class="fbar"><button class="tab on" data-tab="hot">🔥 격전</button><button class="tab" data-tab="new">최신</button><button class="tab" data-tab="best">베스트</button><span class="small" id="cnt" style="margin-left:auto"></span></div>
     <div id="feed"><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div></div>
     <p class="small" id="bestNote" hidden>베스트: 상대편의 '일리 있음' ×2 + 같은 편 '공감' ×1. 찬성·반대를 번갈아 보여줘요. 👑는 이번 대결에서 상대편 인정을 가장 많이 받은 편별 MVP예요.</p>
@@ -401,7 +408,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <div id="dwrite" hidden>
     <div class="rto" id="rto" hidden><span id="rtoT"></span><button id="rtoX">취소</button></div>
     <p id="gate" hidden></p>
-    <div class="drow"><button class="mic" id="mic" aria-label="말로 입력하기" title="말로 입력하기" hidden>🎤</button><textarea id="txt" maxlength="500" rows="1" placeholder="내 의견 던지기 (10자 이상)"></textarea><button class="send" id="send" disabled>던지기</button></div>
+    <div class="drow"><button class="mic" id="mic" aria-label="말로 입력하기" title="말로 입력하기" hidden>🎤</button><textarea id="txt" maxlength="500" rows="1" placeholder="의견 쓰기 (10자 이상)"></textarea><button class="send" id="send" disabled>던지기</button></div>
   </div>
 </div></div>
 
@@ -414,7 +421,6 @@ const SUPABASE_KEY = 'sb_publishable_ZMLlHozsjnHY16BDKzFr-A_qChAtSHN';
 // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
 const POLL=5000,MIN=10,MIN_NEXT=10,ST={Y:'찬성',N:'반대'};
-const EMO=[['mad','🤬','극대노'],['fume','😤','부들부들'],['cry','😭','억울해'],['boom','🤯','뇌정지'],['clown','🤡','어이없네'],['salute','🫡','리스펙'],['moved','🥹','공감폭발'],['fire','🔥','불붙음']];
 const BAD=['씨발','시발','ㅅㅂ','ㅆㅂ','병신','개새','좆','니애미','느금','꺼져','닥쳐','좌좀','수꼴','틀딱','대깨','빨갱이','토착왜구','미친놈','미친년'];
 const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=['학생','회사원','공무원','자영업','전문직','프리랜서','주부','구직 중','은퇴','기타'],REGS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
 const NA=['성난','불타는','냉철한','고집센','과몰입','팩트폭격','눈치없는','소심한','투덜이','논리왕','버럭','침착한','삐딱한','열받은','팔짱낀','능청','음흉한','속없는'],NN=['감자','두부','고등어','너구리','호떡','펭귄','멸치','붕어빵','도토리','오징어','만두','고구마','참새','수달','곰탱이','하회탈','각시탈','말뚝이'];
@@ -426,7 +432,7 @@ const photoURL=p=>window.__photoURL?window.__photoURL(p):`${SUPABASE_URL}/storag
 const av=(k,cls='av',url)=>k==='photo'&&url?`<img class="${cls}" src="${esc(photoURL(url))}" alt="" loading="lazy" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-${avOk(k)}"></use></svg>`;
 let UL={score:0,persuaded:false,was_first:false,photo_banned:false};
 const unlocked=need=>need===0||(typeof need==='number'?UL.score>=need:need==='persuade'?UL.persuaded:need==='first'?UL.was_first:false);
-const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 전향 성공':need==='first'?'대결 1위':'';
+const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 전향':need==='first'?'대결 1위':'';
 let avEdit=false;
 const RREASON=['욕설·비하','허위 사실','도배','사칭','개인 신상','기타'];
 const $=id=>document.getElementById(id);
@@ -436,7 +442,7 @@ const kstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).form
 const dOf=s=>new Date(s+'T00:00:00'),md=s=>{const d=dOf(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
 let sb=null,uid=null,T=null,stance=null,pm={},myNick='',C=[],S=[],A=[],tab='hot',busy=false,reply=null,lastSig='',seen=null,shownN=20,lastSeen=0,picker=null,booted=false;
 let nextC=[],nextS=[],myNext=new Set(),myScore=null,past=[],mvp={},RT=[],RA=[],rtab='topic',medal={};
-let myVote={},CV={y2n:0,n2y:0},PS=[],nickInfo={},nickEdit=false,rpick=null,convSel=null;
+let moreOpen=null,myVote={},CV={y2n:0,n2y:0},PS=[],nickInfo={},nickEdit=false,rpick=null,convSel=null;
 const reported=new Set(),open=new Set(),hist=new Map(),notified=new Set(),hallRes=new Map();
 
 function toast(t,go){const b=$('toast');b.textContent=t;b.hidden=false;b.onclick=()=>{b.hidden=true;go&&go()};clearTimeout(toast.t);toast.t=setTimeout(()=>b.hidden=true,4500)}
@@ -503,10 +509,10 @@ function renderCard(){
   if(mini){const inf=infoOf(pm);$('pcard').innerHTML=`<div class="pc"><div class="pcmini">${av(pm.avatar,'av',pm.avatar_url)}<span><b>${esc(myNick)}</b> · ${inf.length?esc(inf.join('·'))+' 공개 중':'정보 비공개'} · <b style="color:var(--acc)">⭐ ${st.sc}점</b> · ${esc(st.rk)}</span><button id="pcEdit">수정</button></div></div>`;$('pcard').dataset.mini='1';return}
   $('pcard').dataset.mini='';
   const sel=(k,l,arr)=>`<select id="p_${k}" aria-label="${l}" class="${pm[k]?'set':''}"><option value="">${l} 비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select>`;
-  $('pcard').innerHTML=`<div class="pc"><div class="pchead"><button class="avbtn" id="avOpen" aria-label="내 탈 바꾸기" title="내 탈 바꾸기">${av(pm.avatar,'avL',pm.avatar_url)}<small>바꾸기</small></button><div style="min-width:0;flex:1"><div class="lab">🪪 내 플레이어 카드</div><div class="pcnick disp">${esc(myNick||'닉네임 만드는 중…')}${myNick&&!nickEdit?'<button class="nkbtn" id="nkOpen">✏️ 닉네임 바꾸기</button>':''}</div><div class="pcbad" id="pcBad"></div></div><div class="pcstat" id="pcStat"></div></div>
+  $('pcard').innerHTML=`<div class="pc"><div class="pchead"><button class="avbtn" id="avOpen" aria-label="내 탈 바꾸기" title="내 탈 바꾸기">${av(pm.avatar,'avL',pm.avatar_url)}<small>바꾸기</small></button><div style="min-width:0;flex:1 1 170px"><div class="lab">🪪 내 플레이어 카드</div><div class="pcnick disp"><span class="pcname">${esc(myNick||'닉네임 만드는 중…')}</span>${myNick&&!nickEdit?'<button class="nkbtn" id="nkOpen">✏️ 닉네임 바꾸기</button>':''}</div><div class="pcstat" id="pcStat"></div><div class="pcbad" id="pcBad"></div></div></div>
   ${avEdit?avBox():''}${nickEdit?nickBox():''}<div class="pcbody"><div class="pcrow">${sel('age','나이대',AGES)}${sel('job','직업',JOBS)}${sel('region','지역',REGS)}<label class="chipck"><input type="checkbox" id="p_hist" ${pm.show_history?'checked':''}> 이전 댓글 공개</label></div>
   <div class="pcprev"><span class="small">내 댓글엔 이렇게 보여요</span><div class="meta" id="pcPrev"></div></div>
-  <div class="pcfoot"><span class="small">공개는 선택이에요. 점수와는 상관없어요.</span><button class="pcsave" id="saveP">저장</button></div></div></div>`;
+  <div class="pcfoot"><span class="small">공개는 선택이에요</span><button class="pcsave" id="saveP">저장</button></div></div></div>`;
   renderCardStats();cardPreview();
 }
 function avBox(){
@@ -542,15 +548,14 @@ function bodyOf(c){
   return `<div class="body ${hide?'blind':''}">${c.reply_nick&&!hide?`<span class="at">@${esc(c.reply_nick)}</span>`:''}${hide?'가려진 댓글이에요.':esc(c.body)}</div>${c.author_key?`<button class="ghost" style="font-size:12px;text-decoration:underline;min-height:26px" data-hist="${c.id}" data-key="${esc(c.author_key)}">${h?'이전 댓글 닫기':'이 사람 이전 댓글'}</button>${h?`<div class="hist">${h.length?h.map(x=>`<div><span class="small">${ST[x.stance]||''} · ${ago(x.created_at)}</span><div>${esc(x.body)}</div></div>`).join(''):'<span class="small">다른 댓글이 없어요</span>'}</div>`:''}`:''}`;
 }
 function acts(c,top){
-  const emo=c.emo||{},mine=c.my_emo||[],cross=stance&&stance!==c.stance;
+  const cross=stance&&stance!==c.stance;
   const r=c.is_mine?`<span class="small">받은 점수 <b>${c.cross_n*2+c.same_n}</b> (일리 ${c.cross_n} · 공감 ${c.same_n})</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}" title="상대 의견 인정: 작성자 +2점, 나도 +1점 (줄다리기 영향 없음)">일리 있음 +2 · ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}" title="같은 편 공감: 작성자 +1점">공감 +1 · ${c.same_n}</button>`;
   const k=!stance||c.is_mine?['💬 답글','']:stance!==c.stance?['⚔️ 반박하기','vs']:['🛡️ 지원사격','al'];
   const f=phase()==='closed'?'':`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · 💬${c.reply_n}`:''}</button>`;
-  const chips=EMO.filter(([x])=>emo[x]||mine.includes(x)).map(([x,ic,nm])=>`<button class="emo ${mine.includes(x)?'on':''}" data-emo="${x}" data-cid="${c.id}" title="${nm}">${ic} ${emo[x]||''}</button>`).join('');
-  const pk=picker===c.id?`<div class="pick">${EMO.map(([x,ic,nm])=>`<button class="pe ${mine.includes(x)?'on':''}" data-emo="${x}" data-cid="${c.id}"><span>${ic}</span><small>${nm}</small></button>`).join('')}</div>`:'';
-  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}${chips}<button class="addemo" data-pick="${c.id}" aria-label="표정 반응 고르기">＋😆</button>${top?`<button class="ghost" data-share="c${c.id}" title="이 싸움판 공유">🔗 공유</button>`:''}${c.is_mine?`<button class="ghost" data-del="${c.id}">삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button class="ghost" data-rpo="${c.id}">신고</button>`)}</div>${pk}${rpick===c.id?`<div class="rpick"><span class="small" style="font-weight:700">신고 사유:</span>${[...RREASON.slice(0,-1),...(c.avatar==='photo'?['부적절한 프로필 사진']:[]),'기타'].map(x=>`<button data-rp="${c.id}" data-why="${x}">${x}</button>`).join('')}<button class="ghost" data-rpo="${c.id}">닫기</button></div>`:''}`;
+  const mo=moreOpen===c.id,menu=mo?`<div class="rpick">${top?`<button data-share="c${c.id}">🔗 공유</button>`:''}${c.is_mine?`<button data-del="${c.id}">🗑️ 삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button data-rpo="${c.id}">🚩 신고</button>`)}<button class="ghost" data-mo="${c.id}">닫기</button></div>`:'';
+  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}<button class="ghost more-b" data-mo="${c.id}" aria-label="더 보기 (공유·신고)" aria-expanded="${mo}">⋯</button></div>${menu}${rpick===c.id?`<div class="rpick"><span class="small" style="font-weight:700">신고 사유:</span>${[...RREASON.slice(0,-1),...(c.avatar==='photo'?['부적절한 프로필 사진']:[]),'기타'].map(x=>`<button data-rp="${c.id}" data-why="${x}">${x}</button>`).join('')}<button class="ghost" data-rpo="${c.id}">닫기</button></div>`:''}`;
 }
-const heat=c=>c.reply_n*3+c.cross_n*2+Object.values(c.emo||{}).reduce((a,b)=>a+b,0)-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
+const heat=c=>c.reply_n*3+c.cross_n*2-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
 function thread(c,fresh){
   const rs=repsOf(c.id),all=open.has(c.id),vs=rs.filter(r=>r.stance!==c.stance).length,newR=rs.some(r=>fresh.has(r.id)),toMe=rs.some(r=>r.to_me),hot=c.reply_n>=3&&Date.now()-new Date(c.last_reply_at||0)<36e5;
   return `<article class="th ${c.stance} ${hot?'hot':''} ${fresh.has(c.id)?'new':''}" id="c${c.id}">${hot?'<div class="hotb small">🔥 지금 격전 중</div>':''}${head(c)}${bodyOf(c)}${acts(c,true)}
@@ -660,9 +665,9 @@ function setReply(c){
   if(!stance){toast('먼저 위에서 찬성이나 반대로 참전해 주세요!');document.querySelector('.stage').scrollIntoView({behavior:'smooth'});return}
   const top=c.parent_id||c.id;reply={parent:top,to:c.parent_id?c.id:null};
   $('rto').hidden=false;$('rtoT').innerHTML=`↳ <span style="color:var(--acc)">${esc(c.nick)}</span>에게 ${c.stance!==stance?'반박':'지원사격'} 중`;
-  $('txt').placeholder='받아칠 말 (10자 이상)';$('txt').focus();open.add(top);
+  $('txt').placeholder='답글 쓰기 (10자 이상)';$('txt').focus();open.add(top);
 }
-function clearReply(){reply=null;$('rto').hidden=true;$('txt').placeholder='내 의견 던지기 (10자 이상)'}
+function clearReply(){reply=null;$('rto').hidden=true;$('txt').placeholder='의견 쓰기 (10자 이상)'}
 function upd(){const t=$('txt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';$('send').disabled=busy||t.value.trim().length<10}
 $('txt').addEventListener('input',upd);
 $('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('send').click()});
@@ -713,7 +718,8 @@ document.addEventListener('click',async e=>{
     if(r.error){toast(errText(r.error));return}
     myVote={...myVote,from_stance:stance,converted_at:new Date().toISOString(),persuader_comment:convSel};stance=r.data;$('conv').hidden=true;clearReply();
     toast(`🔄 ${ro(ST[stance])} 전향! 용기 있는 선택이에요`);await load(true);renderScore();renderCard();return}
-  if(b.dataset.rpo){const id=+b.dataset.rpo;rpick=rpick===id?null:id;renderFeed();return}
+  if(b.dataset.mo){const id=+b.dataset.mo;moreOpen=moreOpen===id?null:id;rpick=null;renderFeed();return}
+  if(b.dataset.rpo){const id=+b.dataset.rpo;rpick=rpick===id?null:id;moreOpen=null;renderFeed();return}
   if(b.id==='mic'){toggleMic();return}
   if(b.id==='ruleBtn'||b.id==='scoreBtn'){$('rules').hidden=false;return}
   if(b.id==='ruleOk'){$('rules').hidden=true;ls.set('rules_seen','1');return}
@@ -724,7 +730,6 @@ document.addEventListener('click',async e=>{
   if(b.dataset.tab){tab=b.dataset.tab;shownN=20;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));renderFeed();return}
   if(b.dataset.more){shownN+=20;renderFeed();return}
   if(b.dataset.open){const id=+b.dataset.open;open.has(id)?open.delete(id):open.add(id);renderFeed();return}
-  if(b.dataset.pick){const id=+b.dataset.pick;picker=picker===id?null:id;renderFeed();return}
   if(b.dataset.reply){setReply(C.find(x=>x.id===+b.dataset.reply));renderFeed();return}
   if(b.dataset.hist){const id=+b.dataset.hist;if(hist.has(id))hist.delete(id);else{const q=await sb.from('comment_feed').select('body,stance,created_at,id').eq('author_key',b.dataset.key).neq('id',id).order('created_at',{ascending:false}).limit(20);hist.set(id,q.data||[])}renderFeed();return}
   if(b.dataset.hall){b.disabled=true;await loadHall(b.dataset.hall);return}
@@ -751,12 +756,6 @@ document.addEventListener('click',async e=>{
     const id=+b.dataset.re,c=C.find(x=>x.id===id);
     r=c.my_reaction?await sb.from('reactions').delete().eq('comment_id',id).eq('user_id',uid):await sb.from('reactions').insert({comment_id:id,side:stance});
     if(!r.error){if(!c.my_reaction&&stance!==c.stance)toast('🤝 인정할 줄 아는 당신, +1점!');load(true)}
-  }else if(b.dataset.emo){
-    const id=+b.dataset.cid,k=b.dataset.emo,c=C.find(x=>x.id===id),on=(c.my_emo||[]).includes(k);
-    if(!on){const rc=b.getBoundingClientRect(),s=document.createElement('span');s.className='burst';s.textContent=(EMO.find(x=>x[0]===k)||[])[1]||'';s.style.left=(rc.left+rc.width/2)+'px';s.style.top=(rc.top+rc.height/2)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
-    if(b.classList.contains('pe'))picker=null;
-    r=on?await sb.from('emojis').delete().eq('comment_id',id).eq('user_id',uid).eq('kind',k):await sb.from('emojis').insert({comment_id:id,kind:k});
-    if(!r.error)load(true);
   }else if(b.dataset.rp){
     r=await sb.from('reports').insert({comment_id:+b.dataset.rp,reason:b.dataset.why||null});if(r.error&&r.error.code==='23505')r={};
     if(!r.error){rpick=null;reported.add(+b.dataset.rp);renderFeed();toast('🚩 신고했어요. 운영자가 확인할게요')}
