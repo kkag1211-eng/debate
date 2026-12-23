@@ -408,7 +408,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <div id="dwrite" hidden>
     <div class="rto" id="rto" hidden><span id="rtoT"></span><button id="rtoX">취소</button></div>
     <p id="gate" hidden></p>
-    <div class="drow"><button class="mic" id="mic" aria-label="말로 입력하기" title="말로 입력하기" hidden>🎤</button><textarea id="txt" maxlength="500" rows="1" placeholder="의견 쓰기 (10자 이상)"></textarea><button class="send" id="send" disabled>던지기</button></div>
+    <div class="drow"><button class="mic" id="mic" aria-label="말로 입력하기" title="말로 입력하기" hidden>🎤</button><textarea id="txt" maxlength="500" rows="1" placeholder="의견 쓰기 (5자 이상)"></textarea><button class="send" id="send" disabled>던지기</button></div>
   </div>
 </div></div>
 
@@ -425,7 +425,7 @@ const BAD=['씨발','시발','ㅅㅂ','ㅆㅂ','병신','개새','좆','니애�
 const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=['학생','회사원','공무원','자영업','전문직','프리랜서','주부','구직 중','은퇴','기타'],REGS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
 const NA=['성난','불타는','냉철한','고집센','과몰입','팩트폭격','눈치없는','소심한','투덜이','논리왕','버럭','침착한','삐딱한','열받은','팔짱낀','능청','음흉한','속없는'],NN=['감자','두부','고등어','너구리','호떡','펭귄','멸치','붕어빵','도토리','오징어','만두','고구마','참새','수달','곰탱이','하회탈','각시탈','말뚝이'];
 // 탈 목록: [키, 이름, 잠금 조건]  조건: 0=기본 · 숫자=필요 점수 · 'persuade'=첫 전향 성공 · 'first'=대결 1위 · 'photo'=100점 사진
-const AVS=[['r-gaksi','새침한 각시',0],['r-janggun','화난 장군',0],['r-sulkkun','붉은 술꾼',0],['r-seonbi','웃는 선비',0],
+const AVS=[['r-gaksi','',0],['r-janggun','',0],['r-sulkkun','',0],['r-seonbi','',0],
   ['yangban','양반탈',0],['seonbi','선비탈',0],['gaksi','각시탈',0],['bune','부네탈',0],['imae','이매탈',0],['jung','중탈',0],['baekjeong','백정탈',0],['halmi','할미탈',0],['choraengi','초랭이',0],['malttugi','말뚝이',0],['nojang','노장',0],['meokjung','먹중',0],['miyal','미얄할미',0],
   ['chwibari','취발이',10],['saja','사자탈',10],['gold','금빛 양반탈',30],['silver','은빛 선비탈',50],['crown','왕관 양반탈',100],['redmal','붉은 말뚝이','persuade'],['goldsaja','황금 사자탈','first']];
 const avOk=k=>AVS.some(a=>a[0]===k)?k:'yangban';
@@ -517,7 +517,7 @@ function renderCard(){
   renderCardStats();cardPreview();
 }
 function avBox(){
-  const cur=pm.avatar==='photo'?'photo':avOk(pm.avatar),btn=([k,n,need])=>{const ok=unlocked(need);return `<button class="avpick ${cur===k?'on':''}" data-av="${k}" ${ok?'':'disabled'}>${av(k)}${n}${need?`<span class="small">${ok?'':'🔒 '}${needTxt(need)}</span>`:''}</button>`};
+  const cur=pm.avatar==='photo'?'photo':avOk(pm.avatar),btn=([k,n,need])=>{const ok=unlocked(need);return `<button class="avpick ${cur===k?'on':''}" data-av="${k}" aria-label="${n||'실사 탈'}" ${ok?'':'disabled'}>${av(k)}${n}${need?`<span class="small">${ok?'':'🔒 '}${needTxt(need)}</span>`:''}</button>`};
   const g=(t,f)=>`<div class="small avsec">${t}</div><div class="avgrid">${AVS.filter(f).map(btn).join('')}</div>`;
   const canPhoto=UL.score>=100&&!UL.photo_banned;
   return `<div><div class="small" style="padding:10px 16px 0;font-weight:700;color:var(--ink)">🎭 내 탈 고르기 <span style="font-weight:400;color:var(--mute)">· 댓글과 랭킹에 보여요 · 내 점수 ${UL.score}점</span></div>
@@ -666,15 +666,15 @@ function setReply(c){
   if(!stance){toast('먼저 위에서 찬성이나 반대로 참전해 주세요!');document.querySelector('.stage').scrollIntoView({behavior:'smooth'});return}
   const top=c.parent_id||c.id;reply={parent:top,to:c.parent_id?c.id:null};
   $('rto').hidden=false;$('rtoT').innerHTML=`↳ <span style="color:var(--acc)">${esc(c.nick)}</span>에게 ${c.stance!==stance?'반박':'지원사격'} 중`;
-  $('txt').placeholder='답글 쓰기 (10자 이상)';$('txt').focus();open.add(top);
+  $('txt').placeholder='답글 쓰기 (5자 이상)';$('txt').focus();open.add(top);
 }
-function clearReply(){reply=null;$('rto').hidden=true;$('txt').placeholder='의견 쓰기 (10자 이상)'}
-function upd(){const t=$('txt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';$('send').disabled=busy||t.value.trim().length<10}
+function clearReply(){reply=null;$('rto').hidden=true;$('txt').placeholder='의견 쓰기 (5자 이상)'}
+function upd(){const t=$('txt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';$('send').disabled=busy||t.value.trim().length<5}
 $('txt').addEventListener('input',upd);
 $('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('send').click()});
 $('rtoX').onclick=clearReply;
 $('send').addEventListener('click',async()=>{
-  const text=$('txt').value.trim();if(text.length<10||busy)return;
+  const text=$('txt').value.trim();if(text.length<5||busy)return;
   const g=$('gate');g.hidden=true;
   const w=BAD.find(x=>text.replace(/\s/g,'').includes(x));
   if(w){g.textContent=`'${w}' 같은 표현은 못 던져요. 바꿔 주세요.`;g.hidden=false;return}
@@ -697,7 +697,7 @@ document.addEventListener('click',async e=>{
     b.disabled=true;const r=await sb.from('profiles').upsert({user_id:uid,avatar:k,avatar_url:null});b.disabled=false;
     if(r.error){toast(errText(r.error));return}
     if(pm.avatar==='photo'&&pm.avatar_url)sb.storage.from('avatars').remove([pm.avatar_url]);
-    pm={...pm,avatar:k,avatar_url:null};avEdit=false;renderCard();{const n=AVS.find(a=>a[0]===k)[1],j=(n.charCodeAt(n.length-1)-0xAC00)%28;toast(`🎭 ${n}${j?'을':'를'} 썼어요!`)};load(true);return}
+    pm={...pm,avatar:k,avatar_url:null};avEdit=false;renderCard();{const n=AVS.find(a=>a[0]===k)[1];if(!n)toast('🎭 새 탈을 썼어요!');else{const j=(n.charCodeAt(n.length-1)-0xAC00)%28;toast(`🎭 ${n}${j?'을':'를'} 썼어요!`)}};load(true);return}
   if(b.id==='phPick'){$('phFile').click();return}
   if(b.id==='nkOpen'){nickEdit=true;cardEdit=true;renderCard();const i=$('nkIn');i&&!i.disabled&&(i.focus(),i.select());return}
   if(b.id==='nkCancel'){nickEdit=false;renderCard();return}
