@@ -96,9 +96,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 <div class="modal" id="conv" hidden><div class="rules">
   <h2 class="disp" id="convTtl">🔄 전향하기</h2>
   <p style="margin:0 0 10px;font-size:15px" id="convSub"></p>
-  <p class="small" style="margin:0 0 8px">나를 설득한 의견을 고르면 그 사람에게 <b style="color:var(--acc)">+10점</b>이 가요. (선택)</p>
+  <p class="small" style="margin:0 0 8px">나를 설득한 의견</p>
   <div class="cvlist" id="cvlist"></div>
-  <p class="small" style="margin:10px 0 12px">전향은 이번 대결에서 <b>한 번만</b> 할 수 있고 되돌릴 수 없어요. 내 댓글에는 🔄 전향 표시가 붙어요.</p>
+  <p class="small" style="margin:10px 0 12px">전향은 이번 대결에서 <b>한 번만</b> 할 수 있고 되돌릴 수 없어요. 내 의견에는 🔄 전향 표시가 붙어요.</p>
   <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><button id="convNo">취소</button><button class="ok" id="convOk" style="min-height:48px;font-size:16px">전향할게요</button></div>
 </div></div>
 <div id="splash" hidden><img src="icon-512.png" alt=""><div class="disp sw" style="color:#f2efe9">탈판</div><p>얼굴은 가리고, 논리는 드러내고.</p></div>
@@ -107,7 +107,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <h2 class="disp">탈판 안내</h2>
   <h3 class="rh">이렇게 놀아요</h3>
   <ol>
-    <li><b>찬성</b>이나 <b>반대</b>로 참전해 의견을 던져요. 첫 의견을 던지면 편이 고정돼요. 정말 설득당했다면 대결마다 한 번 <b>🔄 전향</b>할 수 있어요.</li>
+    <li><b>찬성</b>이나 <b>반대</b>로 참전해 의견을 던져요. 첫 의견을 던지면 편이 고정돼요. 상대 의견에 정말 설득당했다면, 그 의견의 <b>⋯</b> 메뉴에서 대결마다 한 번 <b>🔄 전향</b>할 수 있어요.</li>
     <li>다른 사람 의견엔 <b>💬 말받기</b>로 이야기를 이어가요. 같은 편이어도 생각은 다를 수 있으니 자유롭게!</li>
     <li>좋은 의견엔 <b>일리 있음</b>(상대편)이나 <b>공감</b>(같은 편)을 눌러 주세요. 점수는 상단 <b>⭐</b>에서 볼 수 있어요.</li>
     <li>한 주제로 <b>5일</b> 싸워요. 1~3일차엔 다음 주제 제안, 4~5일차엔 투표(1인 2표).</li>
@@ -176,7 +176,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="alarm" id="alarm" hidden><span id="alarmT"></span><button data-share="site">친구 부르기</button></div>
   <div class="join"><button class="jb jY disp" data-st="Y">찬성으로 참전</button><button class="jb jN disp" data-st="N">반대로 참전</button></div>
   <p class="lockn" id="lockn"></p>
-  <div class="convrow" id="convrow" hidden><button id="convBtn">🔄 설득당했나요? 전향하기</button></div>
+  <div class="convrow" id="convrow" hidden><p class="small convhint" id="convBtn"></p></div>
 </div><div class="ticker"><div class="tk" id="tk"></div></div></section>
 
 <style>
@@ -433,8 +433,9 @@ button{border-radius:10px;border-width:1px}
 .jY{background:var(--Yd);color:var(--YonD)}
 .jN{background:var(--Nd);color:var(--NonD);box-shadow:inset 0 0 0 1.5px #c9a45c}
 .jb.on{box-shadow:0 0 0 3px var(--acc) inset}.jN.on{box-shadow:0 0 0 3px var(--acc) inset}
-.sY{background:var(--Ybg);color:var(--Y);box-shadow:inset 0 0 0 1px #4a463e}
-.sN{background:var(--Nbg);color:var(--N);box-shadow:inset 0 0 0 1px #6a5730}
+.sY{background:#ece4d3;color:#121110;box-shadow:none;font-weight:800}
+.sN{background:#24211d;color:#ece4d3;box-shadow:inset 0 0 0 1px #c9a45c;font-weight:800}
+.sp{border-radius:6px}
 .th,.sk{background:var(--card);border-radius:14px;border:1px solid var(--line);border-left-width:3px}
 .th.Y{border-left-color:var(--Y)}.th.N{border-left-color:var(--N)}
 .th.hot{box-shadow:0 0 0 1px var(--acc)}
@@ -479,6 +480,14 @@ textarea,input,select{background:#0c0c0c!important;color:var(--ink)!important;bo
 .scbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .scbtns button{min-height:48px;font-weight:700}
 .ttl,.live,.nc b,.rules h2{word-break:keep-all;overflow-wrap:anywhere}
+.avsec .rkt{color:var(--acc);font-weight:800}.avsec .rkh{color:var(--mute);font-weight:400;letter-spacing:.08em}
+.ticker{border-top-color:var(--line);color:#bdb7ad}
+.tk b.tkY,.tk b.tkN{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:8px}
+.tk b.tkY{background:#ece4d3;color:#121110}.tk b.tkN{background:#24211d;color:#ece4d3;box-shadow:inset 0 0 0 1px #c9a45c}
+.tk b.tkn{color:var(--ink);font-weight:700;margin-right:8px}
+.conv{color:var(--acc);border-color:#6a5730}
+.convhint{margin:8px 0 0;text-align:center;color:var(--mute)}.convhint b{color:var(--ink)}
+.rpick .cvgo{border-color:var(--acc);color:var(--acc);font-weight:700}
 </style>
 <div class="dock" id="dock"><div class="wrap">
   <div id="dlock" class="dlock"><span class="small" style="font-size:14px" id="dlockT">위에서 <b style="color:var(--Y)">찬성</b>이나 <b style="color:var(--N)">반대</b>를 골라 참전하면 의견을 던질 수 있어요</span></div>
@@ -503,14 +512,14 @@ const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=
 const NA=['성난','불타는','냉철한','고집센','과몰입','팩트폭격','눈치없는','소심한','투덜이','논리왕','버럭','침착한','삐딱한','열받은','팔짱낀','능청','음흉한','속없는'],NN=['감자','두부','고등어','너구리','호떡','펭귄','멸치','붕어빵','도토리','오징어','만두','고구마','참새','수달','곰탱이','하회탈','각시탈','말뚝이'];
 // 탈 목록: [키, 이름, 잠금 조건]  조건: 0=기본 · 숫자=필요 점수 · 'persuade'=첫 전향 성공 · 'first'=대결 1위 · 'photo'=100점 사진
 const AVS=[['r-gaksi','',0],['r-janggun','',0],['r-sulkkun','',0],['r-seonbi','',0],
-  ['yangban','양반탈',0],['seonbi','선비탈',0],['gaksi','각시탈',0],['bune','부네탈',0],['imae','이매탈',0],['jung','중탈',0],['baekjeong','백정탈',0],['halmi','할미탈',0],['choraengi','초랭이',0],['malttugi','말뚝이',0],['nojang','노장',0],['meokjung','먹중',0],['miyal','미얄할미',0],
   ['chwibari','취발이',10],['saja','사자탈',10],['gold','금빛 양반탈',30],['silver','은빛 선비탈',50],['crown','왕관 양반탈',100],['redmal','붉은 말뚝이','persuade'],['goldsaja','황금 사자탈','first']];
-const avOk=k=>AVS.some(a=>a[0]===k)?k:'yangban';
+const RANKS=[[0,'상민','常民','처음 쓰는 탈'],[10,'중인','中人','누적 10점'],[30,'양반','兩班','누적 30점'],[50,'당상관','堂上官','누적 50점'],[100,'왕족','王族','누적 100점']];
+const avOk=k=>AVS.some(a=>a[0]===k)?k:'r-gaksi';
 const photoURL=p=>window.__photoURL?window.__photoURL(p):`${SUPABASE_URL}/storage/v1/object/public/avatars/${p.split('/').map(encodeURIComponent).join('/')}`;
-const av=(k,cls='av',url)=>/^r-/.test(k)&&AVS.some(a=>a[0]===k)?`<img class="${cls}" src="masks/${k}.jpg" alt="" loading="lazy" style="object-fit:cover">`:k==='photo'&&url?`<img class="${cls}" src="${esc(photoURL(url))}" alt="" loading="lazy" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-${avOk(k)}"></use></svg>`;
+const av=(k,cls='av',url)=>(k==='photo'&&url?0:(k=avOk(k)),/^r-/.test(k))?`<img class="${cls}" src="masks/${k}.jpg" alt="" loading="lazy" style="object-fit:cover">`:k==='photo'&&url?`<img class="${cls}" src="${esc(photoURL(url))}" alt="" loading="lazy" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-${avOk(k)}"></use></svg>`;
 let UL={score:0,persuaded:false,was_first:false,photo_banned:false};
 const unlocked=need=>need===0||(typeof need==='number'?UL.score>=need:need==='persuade'?UL.persuaded:need==='first'?UL.was_first:false);
-const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 전향':need==='first'?'대결 1위':'';
+const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 설득':need==='first'?'대결 1위':'';
 let avEdit=false;
 const RREASON=['욕설·비하','허위 사실','도배','사칭','개인 신상','기타'];
 const $=id=>document.getElementById(id);
@@ -567,7 +576,7 @@ function renderScore(){
   const closed=phase()==='closed',locked=!!(stance&&mineWritten());
   document.querySelectorAll('.jb').forEach(b=>{const k=b.dataset.st;b.classList.toggle('on',k===stance);b.classList.toggle('off',!!stance&&k!==stance);b.disabled=closed||(locked&&k!==stance);b.textContent=stance===k?`${ST[k]} 편 참전 중`:(k==='Y'?'찬성으로 참전':'반대로 참전')});
   $('lockn').textContent=closed?'이 대결은 끝났어요. 다음 대결에서 만나요!':!stance?'집계는 의견을 하나 이상 던진 사람만 들어가요':converted()?`🔄 ${ST[myVote.from_stance]}에서 ${ro(ST[stance])} 전향했어요 · 이번 대결에선 더 못 바꿔요`:locked?'첫 의견을 던져서 편이 고정됐어요':'첫 의견을 던지기 전까지는 편을 바꿀 수 있어요';
-  $('convrow').hidden=!(locked&&!converted()&&!closed);if(stance)$('convBtn').textContent=`🔄 설득당했나요? ${ro(ST[stance==='Y'?'N':'Y'])} 전향하기`;
+  $('convrow').hidden=!(locked&&!converted()&&!closed);if(stance)$('convBtn').innerHTML=`🔄 상대 의견에 설득당했다면, 그 의견의 <b>⋯</b> 메뉴에서 ${ro(ST[stance==='Y'?'N':'Y'])} 전향할 수 있어요`;
   $('mySide').innerHTML=stance?`<span class="sp s${stance}">${ST[stance]}</span>`:'';
   $('dlock').hidden=!!stance&&!closed;$('dwrite').hidden=!stance||closed;$('send').style.background=stance?`var(--${stance}d)`:'';
   if(closed)$('dlockT').textContent='끝난 대결이에요. 다음 대결이 곧 열려요!';
@@ -575,7 +584,7 @@ function renderScore(){
 }
 function renderTicker(){
   const l=[...C].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).filter(c=>c.body).slice(0,10);
-  $('tk').innerHTML=l.length?l.map(c=>`<span><b style="color:${c.stance==='Y'?'#4fd1c0':'#ff9a62'}">${ST[c.stance]} ${esc(c.nick)}</b>${esc(c.body.length>40?c.body.slice(0,40)+'…':c.body)}</span>`).join(''):'<span>아직 조용해요. 첫 의견을 던져 판을 열어 보세요!</span>';
+  $('tk').innerHTML=l.length?l.map(c=>`<span><b class="tk${c.stance}">${ST[c.stance]}</b><b class="tkn">${esc(c.nick)}</b>${esc(c.body.length>40?c.body.slice(0,40)+'…':c.body)}</span>`).join(''):'<span>아직 조용해요. 첫 의견을 던져 판을 열어 보세요!</span>';
 }
 let cardEdit=false,curTab='main';
 const isDesk=()=>matchMedia('(min-width:1000px)').matches;
@@ -602,8 +611,8 @@ function avBox(){
   const g=(t,f)=>`<div class="small avsec">${t}</div><div class="avgrid">${AVS.filter(f).map(btn).join('')}</div>`;
   const canPhoto=UL.score>=100&&!UL.photo_banned;
   return `<div><div class="small" style="padding:10px 16px 0;font-weight:700;color:var(--ink)">🎭 내 탈 고르기 <span style="font-weight:400;color:var(--mute)">· 댓글과 랭킹에 보여요 · 내 점수 ${UL.score}점</span></div>
-  ${g('✨ 실사 탈 <span style="color:var(--acc)">NEW</span>',a=>/^r-/.test(a[0]))}${g('기본 탈',a=>a[2]===0&&!/^r-/.test(a[0]))}${g('점수로 푸는 탈',a=>typeof a[2]==='number'&&a[2]>0)}${g('업적 탈',a=>typeof a[2]==='string')}
-  <div class="small avsec">📷 내 사진 <span style="font-weight:400">· 100점부터</span></div>
+  ${RANKS.map(([n,t,h,d])=>g(`<b class="rkt">${t}</b> <span class="rkh">${h}</span> · ${d}`,a=>a[2]===n)).join('')}${g('<b class="rkt">공신</b> <span class="rkh">功臣</span> · 업적으로 받는 탈',a=>typeof a[2]==='string')}
+  <div class="small avsec">📷 <b class="rkt">왕족 특권</b> · 내 사진 <span style="font-weight:400">· 누적 100점</span></div>
   <div class="avphoto">${pm.avatar==='photo'&&pm.avatar_url?av('photo','avL',pm.avatar_url):''}<div style="flex:1;min-width:0">${UL.photo_banned?'<p class="nkmsg" style="margin:0">운영 정책 위반으로 사진 프로필이 막혔어요.</p>':canPhoto?`<button class="pcsave" id="phPick">${pm.avatar==='photo'?'다른 사진으로 바꾸기':'사진 올리기'}</button><input type="file" id="phFile" accept="image/jpeg,image/png,image/webp" hidden>`:`<button disabled>🔒 ${100-UL.score}점 더 모으면 열려요</button>`}
   <p class="small" style="margin:6px 0 0">익명 토론판이라 <b>실제 내 얼굴은 추천하지 않아요.</b> 다른 사람·정치인·연예인 사진, 음란물, 혐오 이미지는 금지이고, 어기면 사진 기능이 영구히 막혀요. 올릴 때 사진 속 위치 정보는 지워져요.</p></div></div></div>`}
 function nickBox(){
@@ -634,7 +643,8 @@ function acts(c,top){
   const r=c.is_mine?`<span class="small">받은 점수 <b>${c.cross_n*2+c.same_n}</b> (일리 ${c.cross_n} · 공감 ${c.same_n})</span>`:cross?`<button class="ilri ${c.my_reaction?'on':''}" data-re="${c.id}" title="상대 의견 인정: 작성자 +2점, 나도 +1점 (줄다리기 영향 없음)">일리 있음 +2 · ${c.cross_n}</button>`:`<button class="agree ${c.my_reaction?'on':''}" data-re="${c.id}" title="같은 편 공감: 작성자 +1점">공감 +1 · ${c.same_n}</button>`;
   const k=['💬 말받기',''];
   const f=phase()==='closed'?'':`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · ${c.reply_n}`:''}</button>`;
-  const mo=moreOpen===c.id,menu=mo?`<div class="rpick">${top?`<button data-share="c${c.id}">🔗 공유</button>`:''}${c.is_mine?`<button data-del="${c.id}">🗑️ 삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button data-rpo="${c.id}">🚩 신고</button>`)}<button class="ghost" data-mo="${c.id}">닫기</button></div>`:'';
+  const canCv=phase()!=='closed'&&!c.is_mine&&!c.hidden&&(!stance||c.stance!==stance);
+  const mo=moreOpen===c.id,menu=mo?`<div class="rpick">${canCv?`<button class="cvgo" data-cvgo="${c.id}">🔄 이 의견에 설득됐어요</button>`:''}${top?`<button data-share="c${c.id}">🔗 공유</button>`:''}${c.is_mine?`<button data-del="${c.id}">🗑️ 삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button data-rpo="${c.id}">🚩 신고</button>`)}<button class="ghost" data-mo="${c.id}">닫기</button></div>`:'';
   return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}<button class="ghost more-b" data-mo="${c.id}" aria-label="더 보기 (공유·신고)" aria-expanded="${mo}">⋯</button></div>${menu}${rpick===c.id?`<div class="rpick"><span class="small" style="font-weight:700">신고 사유:</span>${[...RREASON.slice(0,-1),...(c.avatar==='photo'?['부적절한 프로필 사진']:[]),'기타'].map(x=>`<button data-rp="${c.id}" data-why="${x}">${x}</button>`).join('')}<button class="ghost" data-rpo="${c.id}">닫기</button></div>`:''}`;
 }
 const heat=c=>c.reply_n*3+c.cross_n*2-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
@@ -702,8 +712,8 @@ function openScore(){
   <ul class="sc-how">
     <li>이번 대결 1~3위는 🥇🥈🥉, 편별 최고 설득가는 <b>👑 MVP</b>.</li>
     <li>상대편 의견을 5번 이상 인정하면 <b>🤝 쿨한 적수</b> 배지.</li>
-    <li>누적 점수 <b>10 · 30 · 50 · 100점</b>마다 새 탈이 풀려요.</li>
-    <li>누적 <b>100점</b>이 되면 📷 내 사진으로 프로필을 바꿀 수 있어요.</li>
+    <li>누적 점수가 쌓이면 신분이 올라가고 새 탈이 풀려요.<br><b>상민</b> → <b>중인</b> 10점 → <b>양반</b> 30점 → <b>당상관</b> 50점 → <b>왕족</b> 100점</li>
+    <li><b>왕족</b>이 되면 📷 내 사진으로 프로필을 바꿀 수 있어요. 업적을 세우면 <b>공신</b> 탈도 받아요.</li>
   </ul>
   <div class="scbtns"><button id="scClose">닫기</button><button class="ok" id="scRank" style="margin:0">🏆 랭킹 보기</button></div>`;
   $('scoreM').hidden=false;
@@ -817,7 +827,11 @@ document.addEventListener('click',async e=>{
     if(r.error){m.textContent=errText(r.error);m.hidden=false;return}
     myNick=r.data;nickEdit=false;const q=await sb.from('my_nick').select('*').maybeSingle();if(q.data)nickInfo=q.data;
     renderCard();toast(`🎭 이제부터 '${myNick}'${ro(myNick).slice(myNick.length)} 싸워요!`);load(true);return}
-  if(b.id==='convBtn'){openConv();return}
+  if(b.dataset.cvgo){moreOpen=null;renderFeed();
+    if(!stance){toast('먼저 위에서 찬성이나 반대로 참전해 주세요');return}
+    if(converted()){toast('🔄 이번 대결에선 이미 전향했어요');return}
+    if(!mineWritten()){toast('아직 첫 의견 전이라 위의 참전 버튼으로 편을 바로 바꿀 수 있어요');return}
+    openConv(+b.dataset.cvgo);return}
   if(b.id==='convNo'){$('conv').hidden=true;return}
   if(b.dataset.cv!==undefined){convSel=b.dataset.cv?+b.dataset.cv:null;document.querySelectorAll('.cv').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.id==='convOk'){
@@ -899,12 +913,12 @@ matchMedia('(min-width:1000px)').addEventListener('change',()=>{placeCard();rend
 {let sx=0,sy=0,ok=false;const order=['main','next','rank'];
 document.addEventListener('touchstart',e=>{const t=e.target;ok=!isDesk()&&!t.closest('textarea,input,select,.ticker,.pick,#notif,.modal');if(ok){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
 document.addEventListener('touchend',e=>{if(!ok)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const i=order.indexOf(curTab)+(dx<0?1:-1);if(i>=0&&i<order.length)setTab(order[i])},{passive:true});}
-function openConv(){
-  const to=stance==='Y'?'N':'Y';convSel=null;
+function openConv(id){
+  const c=C.find(x=>x.id===id);if(!c)return;
+  const to=stance==='Y'?'N':'Y';convSel=id;
   $('convTtl').textContent=`🔄 ${ro(ST[to])} 전향하기`;
   $('convSub').innerHTML=`<b>${ST[stance]}</b> → <b style="color:var(--${to})">${ST[to]}</b>. 상대의 논리에 설득당했다면, 그걸 인정하는 게 진짜 멋이에요.`;
-  const l=tops().filter(c=>c.stance===to&&!c.is_mine&&c.body).sort((a,b)=>b.cross_n-a.cross_n).slice(0,12);
-  $('cvlist').innerHTML=l.map(c=>`<button class="cv" data-cv="${c.id}"><small>${esc(c.nick)} · 일리 ${c.cross_n}</small>${esc(c.body.length>80?c.body.slice(0,80)+'…':c.body)}</button>`).join('')+'<button class="cv" data-cv="">고르지 않을래요</button>';
+  $('cvlist').innerHTML=`<div class="cv on"><small>${esc(c.nick)}의 의견 · 이 사람이 설득 점수 +10점을 받아요</small>${esc(c.body.length>140?c.body.slice(0,140)+'…':c.body)}</div>`;
   $('conv').hidden=false;
 }
 // 🎤 말로 입력하기 (지원하는 브라우저에서만 보여요)
