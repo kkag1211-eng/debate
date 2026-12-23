@@ -123,6 +123,11 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 
 <style>
 .stage{background:radial-gradient(120% 90% at 50% 0%,#2b2622 0%,var(--stage) 60%);color:#f2efe9;padding:26px 0 0;overflow:hidden}
+.hero{position:relative;margin:0 0 16px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-height:260px;width:100%;background:#1c1916;animation:fade .6s both}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,17,16,.75));pointer-events:none}
+.hero figcaption{position:absolute;right:10px;bottom:7px;z-index:1;font-size:11px;color:#d6cfc5;text-shadow:0 1px 2px #000;max-width:80%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero figcaption a{color:inherit}
 .kick{font-size:14px;font-weight:700;color:#f0b44c;animation:fade .6s both}
 .ttl{font-size:clamp(32px,7vw,58px);margin:10px 0 14px;animation:slam .7s .15s cubic-bezier(.2,.9,.2,1.15) both}
 .ttl:has(.skt){animation:none}
@@ -156,6 +161,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .tk span b{margin-right:6px}
 </style>
 <section class="stage"><div class="wrap">
+  <figure class="hero" id="hero" hidden><img id="heroImg" alt=""><figcaption id="heroCred"></figcaption></figure>
   <div class="kick" id="kick">&nbsp;</div>
   <h1 class="ttl disp" id="ttl"><span class="skt"></span></h1>
   <div class="live" id="live"></div>
@@ -471,7 +477,11 @@ function renderStage(){
   $('ttl').textContent=T.title;document.title=T.title+' · 탈판';
   $('sum').textContent=T.summary;
   $('pro').innerHTML=(T.pro||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('con').innerHTML=(T.con||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  $('src').innerHTML=(T.sources||[]).length?'출처: '+T.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(s.name)}</a>`).join(' · '):'';
+  if(T.image_path){const h=$('hero'),i=$('heroImg'),u=`${SUPABASE_URL}/storage/v1/object/public/topics/${T.image_path.split('/').map(encodeURIComponent).join('/')}`;
+    if(i.dataset.src!==u){i.dataset.src=u;i.src=window.__topicImg?window.__topicImg(T.image_path):u;i.alt=T.title+' 대표 이미지'}h.hidden=false;
+    const c=T.image_credit?'이미지: '+esc(T.image_credit):'';$('heroCred').innerHTML=c&&T.image_credit_url&&/^https:\/\//.test(T.image_credit_url)?`<a href="${esc(T.image_credit_url)}" target="_blank" rel="noopener">${c}</a>`:c}
+  else $('hero').hidden=true;
+  $('src').innerHTML=(T.sources||[]).length?'📰 관련 기사: '+T.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(s.name)}</a>`).join(' · '):'';
 }
 function renderScore(){
   const y=(S.find(x=>x.stance==='Y')||{}).n||0,n=(S.find(x=>x.stance==='N')||{}).n||0,t=y+n,op=t>=MIN,py=op?Math.round(y/t*100):50;
