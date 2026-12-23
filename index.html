@@ -20,20 +20,20 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="탈판">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efece7,#141312);--ink:light-dark(#151413,#eeebe6);--mute:light-dark(#625d57,#a9a39b);--card:light-dark(#fff,#211f1d);--line:light-dark(#d9d4cc,#38332f);--acc:light-dark(#a86b00,#f0b44c);--Y:light-dark(#0e8f7e,#4fd1c0);--N:light-dark(#d9601f,#ff9a62);--Ybg:light-dark(#e0f3f0,#123430);--Nbg:light-dark(#fcebe0,#3e2416);--Yd:#0e8f7e;--Nd:#d9601f;--stage:#121110}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:150px;overscroll-behavior-y:contain}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--F);overflow-x:clip;padding-bottom:150px;overscroll-behavior-y:contain}
 h1,h2,h3{line-height:1.12;margin:0}
-.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.disp{font-family:var(--F);font-weight:400}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
 button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -57,7 +57,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .logo img{width:30px;height:30px;display:block;border-radius:8px}
 .hr{display:flex;gap:6px;align-items:center}
 #bell{position:relative;background:none;border:0;color:inherit;font-size:20px;padding:0 6px}
-#bell b{position:absolute;top:4px;right:-2px;background:#e5342a;color:#fff;font:700 11px "Noto Sans KR";border-radius:99px;padding:1px 6px}
+#bell b{position:absolute;top:4px;right:-2px;background:#e5342a;color:#fff;font:700 11px var(--F);border-radius:99px;padding:1px 6px}
 #notif{position:absolute;right:18px;top:56px;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -10px #000a;padding:8px}
 .ni{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;min-height:auto;font-size:14px}
 .ni:hover{background:var(--bg)}
@@ -138,7 +138,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 @keyframes pulse{50%{opacity:.2}}
 .tug{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:18px 0 12px;animation:fade .6s .6s both}
 .tug .lab{font-size:clamp(22px,4vw,30px)}
-.tug .lab small{display:block;font:700 13px "Noto Sans KR";opacity:.8;text-align:center}
+.tug .lab small{display:block;font:700 13px var(--F);opacity:.8;text-align:center}
 .bar{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#333}
 .bar i{display:block;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .alarm{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#e5342a;color:#fff;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;animation:shake 2.4s infinite}
@@ -165,7 +165,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="kick" id="kick">&nbsp;</div>
   <h1 class="ttl disp" id="ttl"><span class="skt"></span></h1>
   <div class="live" id="live"></div>
-  <div class="tug"><div class="lab disp" style="color:#4fd1c0">찬성<small id="pY"></small></div><div class="bar"><i id="bY" style="width:50%;background:var(--Yd)"></i><i id="bN" style="width:50%;background:var(--Nd)"></i></div><div class="lab disp" style="color:#ff9a62">반대<small id="pN"></small></div></div>
+  <div class="tug"><div class="lab disp" style="color:var(--Y)">찬성<small id="pY"></small></div><div class="bar"><i id="bY" style="width:50%;background:var(--Yd)"></i><i id="bN" style="width:50%;background:var(--Nd)"></i></div><div class="lab disp" style="color:var(--N)">반대<small id="pN"></small></div></div>
   <div class="alarm" id="alarm" hidden><span id="alarmT"></span><button data-share="site">친구 부르기</button></div>
   <div class="join"><button class="jb jY disp" data-st="Y">찬성으로 참전</button><button class="jb jN disp" data-st="N">반대로 참전</button></div>
   <p class="lockn" id="lockn"></p>
@@ -191,7 +191,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .ubadge{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#7a4fd0;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
 .sugbox{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1.5px dashed var(--line)}
 .sugbox b{display:block;margin-bottom:6px}
-.srow{display:flex;gap:8px}.srow input{flex:1;min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.srow{display:flex;gap:8px}.srow input{flex:1;min-height:44px;font:16px var(--F);padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .srow button{font-weight:700;background:var(--ink);color:var(--bg);border:0}
 </style>
 <style>
@@ -204,7 +204,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 @media(max-width:600px){.args{grid-template-columns:1fr}}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 10px;align-items:end}
 .pg label{display:grid;gap:4px;font-size:14px;font-weight:700}
-.pg select{font:16px "Noto Sans KR",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.pg select{font:16px var(--F);min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .ck{display:flex!important;gap:8px;align-items:center;min-height:44px;font-weight:500!important}
 .ck input{width:20px;height:20px}
 .hall{display:grid;gap:8px;margin:4px 0 12px}
@@ -311,10 +311,10 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .pcnick .nkbtn{margin-left:0;vertical-align:0}
 .pcbad{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:12px}
 .pcstat{font-weight:900;font-size:19px;color:var(--acc);white-space:nowrap;margin-top:4px}
-.pcstat small{display:inline;margin-left:8px;font:700 12px "Noto Sans KR",sans-serif;color:var(--mute)}
+.pcstat small{display:inline;margin-left:8px;font:700 12px var(--F);color:var(--mute)}
 .pcbody{padding:12px 16px 14px}
 .pcrow{display:flex;gap:8px;flex-wrap:wrap}
-.pcrow select{font:15px "Noto Sans KR",sans-serif;min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.pcrow select{font:15px var(--F);min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
 .pcrow select.set{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg));font-weight:700}
 .chipck{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer}
 .chipck input{width:18px;height:18px;margin:0}
@@ -326,7 +326,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .nkbtn{min-height:30px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:4px;border-color:var(--acc);color:var(--acc);background:none}
 .nkedit{display:grid;gap:6px;padding:12px 16px;border-bottom:1.5px solid var(--line)}
 .nkrow{display:flex;gap:6px}
-.nkrow input{flex:1;min-height:44px;font:700 17px "Noto Sans KR",sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.nkrow input{flex:1;min-height:44px;font:700 17px var(--F);padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .nkrow button{min-height:44px;padding:0 12px}
 .nkmsg{font-size:13px;color:var(--N);font-weight:700;margin:0}
 .pcsave{font-weight:700;background:var(--ink);color:var(--bg);border:0}
@@ -402,12 +402,60 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .rto{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px}
 .rto button{min-height:30px;font-size:12px;padding:0 10px;border-radius:99px}
 .drow{display:flex;gap:8px;align-items:flex-end}
-.dock textarea{flex:1;min-height:48px;max-height:140px;font:16px/1.5 "Noto Sans KR",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:none}
+.dock textarea{flex:1;min-height:48px;max-height:140px;font:16px/1.5 var(--F);padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:none}
 .mic{min-height:48px;width:48px;padding:0;border-radius:14px;font-size:20px;flex:none}
 .mic.rec{background:#e5342a;border-color:#e5342a;animation:pulse 1.1s infinite}
 .send{min-height:48px;font-weight:700;color:#fff;border:0;padding:0 18px}
 #gate{font-size:13px;font-weight:700;color:var(--N);margin:0 0 6px}
 .dlock{text-align:center;font-weight:700}
+
+/* ===== 탈판 테마: 모던 미니멀(검정) · 찬성=백 / 반대=흑 · 나눔명조 ===== */
+:root,:root[data-theme]{color-scheme:dark;--bg:#000;--ink:#f4f1ea;--mute:#9a958d;--card:#111;--line:#262524;--acc:#e8c27a;
+ --Y:#ece4d3;--N:#c9a45c;--Ybg:#24221e;--Nbg:#1c1810;--Yd:#ece4d3;--Nd:#24211d;--stage:#000;--YonD:#121110;--NonD:#ece4d3;--F:"Nanum Myeongjo","Noto Serif KR",serif}
+body{font-family:var(--F);background:#000;letter-spacing:-.005em}
+.disp{font-family:var(--F);font-weight:800}
+.tug .lab small,.pcstat small{font-family:var(--F)}
+header,.top{background:#000!important;border-bottom:1px solid var(--line)}
+.stage{background:#000}
+.ttl{font-weight:800;letter-spacing:-.02em}
+.kick{color:var(--acc);letter-spacing:.06em}
+button{border-radius:10px;border-width:1px}
+.bar{background:#1b1a18;height:14px;outline:1px solid #2f2c28}
+#bN,.bar i:last-child{box-shadow:inset 0 0 0 1px #c9a45c}
+.jb{border-radius:10px;font-weight:800}
+.jY{background:var(--Yd);color:var(--YonD)}
+.jN{background:var(--Nd);color:var(--NonD);box-shadow:inset 0 0 0 1.5px #c9a45c}
+.jb.on{box-shadow:0 0 0 3px var(--acc) inset}.jN.on{box-shadow:0 0 0 3px var(--acc) inset}
+.sY{background:var(--Ybg);color:var(--Y);box-shadow:inset 0 0 0 1px #4a463e}
+.sN{background:var(--Nbg);color:var(--N);box-shadow:inset 0 0 0 1px #6a5730}
+.th,.sk{background:var(--card);border-radius:14px;border:1px solid var(--line);border-left-width:3px}
+.th.Y{border-left-color:var(--Y)}.th.N{border-left-color:var(--N)}
+.th.hot{box-shadow:0 0 0 1px var(--acc)}
+.fight{background:var(--ink);color:#000;border-color:var(--ink)}
+.fight.vs{background:var(--ink);border-color:var(--ink);color:#000}
+.fight.al{background:transparent;color:var(--ink);border-color:#555}
+.ilri{border-color:var(--acc);color:var(--acc)}.ilri.on{background:var(--acc);color:#000}
+.alarm{background:#000;color:var(--ink);border:1px solid var(--acc);animation:none}
+.alarm button{background:var(--acc);color:#000}
+.duel{background:#0d0d0d!important;border:1px solid var(--line)}
+.lockn{color:var(--mute)}
+#toast{background:var(--ink);color:#000}
+.tabbar{background:#000!important;border-top:1px solid var(--line)}
+.dock{background:#000!important;border-top:1px solid var(--line)}
+textarea,input,select{background:#0c0c0c!important;color:var(--ink)!important;border-color:var(--line)!important}
+.send{background:var(--ink)!important;color:#000!important;border-color:var(--ink)!important}
+.pc{background:var(--card)!important;border-color:var(--acc)!important}
+.pchead{background:#0b0b0a!important}
+.modal .rules,.rules{background:#0e0e0e;color:var(--ink);border:1px solid var(--line)}
+.ok{background:var(--ink)!important;color:#000!important}
+.chip,.tag{border-color:var(--line)}
+#bell b{background:var(--acc);color:#000}
+.scorep{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.dot{background:var(--acc)}
+.rk.vs{background:var(--ink);color:#000}.rk.al{background:#3a3835;color:var(--ink)}
+.hotb,.repbtn .hotdot,.convn{color:var(--acc)}
+.tabbar i{background:var(--acc)}
+.mic.rec{background:var(--ink);border-color:var(--ink);color:#000}
 </style>
 <div class="dock" id="dock"><div class="wrap">
   <div id="dlock" class="dlock"><span class="small" style="font-size:14px" id="dlockT">위에서 <b style="color:var(--Y)">찬성</b>이나 <b style="color:var(--N)">반대</b>를 골라 참전하면 의견을 던질 수 있어요</span></div>
