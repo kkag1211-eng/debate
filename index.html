@@ -115,18 +115,31 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <h3 class="rh">지켜 주세요</h3>
   <ul class="rl">
     <li>욕설·비하·위협, 남의 신상 공개, 허위 사실, 도배, 사칭은 금지예요.</li>
-    <li>문제 있는 글은 <b>⋯ → 신고</b>. 신고가 3건 쌓이면 가려져요.</li>
-    <li>사진 프로필에 다른 사람 얼굴이나 부적절한 사진은 쓰지 마세요. 관리자가 내릴 수 있어요.</li>
+    <li>문제 있는 글은 <b>⋯ → 신고</b>. 양쪽 편의 신고가 모이면 가려져요.</li>
+    <li>도배를 막으려고 글은 15초에 하나, 10분에 10개, 하루 50개까지 쓸 수 있어요.</li>
+    <li>새로 온 계정은 1시간이 지나고 의견을 하나 쓴 뒤부터 일리 있음·신고·전향이 점수에 반영돼요.</li>
   </ul>
   <h3 class="rh">익명과 개인정보</h3>
   <ul class="rl">
     <li>가입 없이 익명으로 참여해요. 계정은 <b>지금 쓰는 기기·브라우저</b>에 묶여 있어서, 브라우저 기록을 지우면 닉네임과 점수가 사라질 수 있어요.</li>
     <li>나이대·직업·지역은 <b>원할 때만</b> 공개돼요. 닉네임은 30일에 한 번 바꿀 수 있어요.</li>
   </ul>
-  <button class="ok" id="ruleOk">알겠어, 탈 쓰고 참전!</button>
+  <button class="ok" id="ruleOk">닫기</button>
   <p class="small" style="text-align:center;margin:10px 0 0"><a href="policy.html" style="color:inherit">이용규칙·개인정보 안내 전문 보기</a></p>
 </div></div>
 <div class="modal" id="scoreM" hidden><div class="rules" id="scoreBox"></div></div>
+<div class="modal" id="welcome" hidden><div class="rules">
+  <h2 class="disp">탈판에 어서 와요</h2>
+  <p style="margin:0 0 14px;color:var(--mute)">얼굴은 가리고, 논리는 드러내고.</p>
+  <ol class="wsteps">
+    <li><b>찬성</b>이나 <b>반대</b>, 한쪽을 골라 참전해요.</li>
+    <li>의견을 던지고, 다른 의견엔 <b>💬 말받기</b>로 받아쳐요.</li>
+    <li>상대 의견도 맞다 싶으면 <b>일리 있음</b>을 눌러 주세요. 인정할 줄 아는 사람이 점수를 더 받아요.</li>
+  </ol>
+  <button class="ok" id="welOk">알겠어, 탈 쓰고 참전!</button>
+  <p class="small" style="text-align:center;margin:10px 0 0">점수·신분·전향은 참전하면 차근차근 알려 드려요. 전체 안내는 위의 <b>?</b> 버튼.</p>
+</div></div>
+<div class="modal" id="cardM" hidden><div class="rules" id="cardBox"></div></div>
 
 <style>
 .stage{background:radial-gradient(120% 90% at 50% 0%,#2b2622 0%,var(--stage) 60%);color:#f2efe9;padding:26px 0 0;overflow:hidden}
@@ -177,6 +190,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="join"><button class="jb jY disp" data-st="Y">찬성으로 참전</button><button class="jb jN disp" data-st="N">반대로 참전</button></div>
   <p class="lockn" id="lockn"></p>
   <div class="convrow" id="convrow" hidden><p class="small convhint" id="convBtn"></p></div>
+  <button class="resbtn" id="resBtn" hidden>📜 이번 대결 결과 보기 · 공유하기</button>
 </div><div class="ticker"><div class="tk" id="tk"></div></div></section>
 
 <style>
@@ -377,7 +391,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
     <div class="duel" id="duel" hidden><div style="min-width:0"><b>⚔️ 오늘의 명승부</b> <span id="duelN"></span><p id="duelT"></p></div><button id="duelGo">관전하기</button></div>
     <div class="fbar"><button class="tab on" data-tab="hot">🔥 격전</button><button class="tab" data-tab="new">최신</button><button class="tab" data-tab="best">베스트</button><span class="small" id="cnt" style="margin-left:auto"></span></div>
     <div id="feed"><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div><div class="sk"><i class="sk1"></i><i class="sk2"></i><i class="sk3"></i><i class="sk4"></i></div></div>
-    <p class="small" id="bestNote" hidden>베스트: 상대편의 '일리 있음' ×2 + 같은 편 '공감' ×1. 찬성·반대를 번갈아 보여줘요. 👑는 이번 대결에서 상대편 인정을 가장 많이 받은 편별 MVP예요.</p>
+    <p class="small" id="bestNote" hidden>베스트: 상대편의 '일리 있음' ×2 + 같은 편 '공감' ×1. 찬성·반대를 번갈아 보여줘요.</p>
   </div>
   <aside class="side" id="colS">
     <div id="slotS"></div>
@@ -399,7 +413,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   <p class="rme" id="rme"></p>
   <p class="small" style="margin:6px 0 0">받은 일리 ×2 + 받은 공감 ×1 + 내가 인정한 상대 ×1 + 🎯 설득 성공(누가 전향) ×10 · 이번 대결 랭킹은 대결마다 새로 시작해요</p>
 </div>
-    <div class="hallc" id="hallC" hidden><h2 class="disp st">🏛️ 지난 대결 명예의 전당</h2><div class="hall" id="hall" style="margin-top:10px"></div></div>
+    <div class="hallc" id="hallC" hidden><h2 class="disp st">📜 지난 대결</h2><div class="hall" id="hall" style="margin-top:10px"></div></div>
   </aside>
 </div>
 <nav class="tabbar" id="tabbar"><button data-go="main" class="on">🔥 대결</button><button data-go="next">🗳️ 다음 주제<i id="nextDot" hidden></i></button><button data-go="rank">🏆 랭킹</button></nav>
@@ -488,6 +502,11 @@ textarea,input,select{background:#0c0c0c!important;color:var(--ink)!important;bo
 .conv{color:var(--acc);border-color:#6a5730}
 .convhint{margin:8px 0 0;text-align:center;color:var(--mute)}.convhint b{color:var(--ink)}
 .rpick .cvgo{border-color:var(--acc);color:var(--acc);font-weight:700}
+.rlist .no.top,#rlist .no.top{color:var(--acc);font-weight:900}
+.cardimg{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:4px}
+#cardBox{max-width:460px}
+.resbtn{display:block;width:100%;margin:10px 0 0;min-height:48px;font-weight:800;border-color:var(--acc)!important;color:var(--acc)}
+.wsteps{margin:0 0 18px;padding-left:22px;display:grid;gap:12px;font-size:16px;line-height:1.55}.wsteps li b{color:var(--acc)}
 </style>
 <div class="dock" id="dock"><div class="wrap">
   <div id="dlock" class="dlock"><span class="small" style="font-size:14px" id="dlockT">위에서 <b style="color:var(--Y)">찬성</b>이나 <b style="color:var(--N)">반대</b>를 골라 참전하면 의견을 던질 수 있어요</span></div>
@@ -516,7 +535,7 @@ const AVS=[['r-gaksi','',0],['r-janggun','',0],['r-sulkkun','',0],['r-seonbi',''
 const RANKS=[[0,'상민','常民','처음 쓰는 탈'],[10,'중인','中人','누적 10점'],[30,'양반','兩班','누적 30점'],[50,'당상관','堂上官','누적 50점'],[100,'왕족','王族','누적 100점']];
 const avOk=k=>AVS.some(a=>a[0]===k)?k:'r-gaksi';
 const photoURL=p=>window.__photoURL?window.__photoURL(p):`${SUPABASE_URL}/storage/v1/object/public/avatars/${p.split('/').map(encodeURIComponent).join('/')}`;
-const av=(k,cls='av',url)=>(k==='photo'&&url?0:(k=avOk(k)),/^r-/.test(k))?`<img class="${cls}" src="masks/${k}.jpg" alt="" loading="lazy" style="object-fit:cover">`:k==='photo'&&url?`<img class="${cls}" src="${esc(photoURL(url))}" alt="" loading="lazy" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-${avOk(k)}"></use></svg>`;
+const av=(k,cls='av')=>(k=avOk(k),/^r-/.test(k))?`<img class="${cls}" src="masks/${k}.jpg" alt="" loading="lazy" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-${avOk(k)}"></use></svg>`;
 let UL={score:0,persuaded:false,was_first:false,photo_banned:false};
 const unlocked=need=>need===0||(typeof need==='number'?UL.score>=need:need==='persuade'?UL.persuaded:need==='first'?UL.was_first:false);
 const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 설득':need==='first'?'대결 1위':'';
@@ -576,7 +595,7 @@ function renderScore(){
   const closed=phase()==='closed',locked=!!(stance&&mineWritten());
   document.querySelectorAll('.jb').forEach(b=>{const k=b.dataset.st;b.classList.toggle('on',k===stance);b.classList.toggle('off',!!stance&&k!==stance);b.disabled=closed||(locked&&k!==stance);b.textContent=stance===k?`${ST[k]} 편 참전 중`:(k==='Y'?'찬성으로 참전':'반대로 참전')});
   $('lockn').textContent=closed?'이 대결은 끝났어요. 다음 대결에서 만나요!':!stance?'집계는 의견을 하나 이상 던진 사람만 들어가요':converted()?`🔄 ${ST[myVote.from_stance]}에서 ${ro(ST[stance])} 전향했어요 · 이번 대결에선 더 못 바꿔요`:locked?'첫 의견을 던져서 편이 고정됐어요':'첫 의견을 던지기 전까지는 편을 바꿀 수 있어요';
-  $('convrow').hidden=!(locked&&!converted()&&!closed);if(stance)$('convBtn').innerHTML=`🔄 상대 의견에 설득당했다면, 그 의견의 <b>⋯</b> 메뉴에서 ${ro(ST[stance==='Y'?'N':'Y'])} 전향할 수 있어요`;
+  $('convrow').hidden=!(locked&&!converted()&&!closed);$('resBtn').hidden=!closed;if(stance)$('convBtn').innerHTML=`🔄 상대 의견에 설득당했다면, 그 의견의 <b>⋯</b> 메뉴에서 ${ro(ST[stance==='Y'?'N':'Y'])} 전향할 수 있어요`;
   $('mySide').innerHTML=stance?`<span class="sp s${stance}">${ST[stance]}</span>`:'';
   $('dlock').hidden=!!stance&&!closed;$('dwrite').hidden=!stance||closed;$('send').style.background=stance?`var(--${stance}d)`:'';
   if(closed)$('dlockT').textContent='끝난 대결이에요. 다음 대결이 곧 열려요!';
@@ -592,11 +611,12 @@ function placeCard(){const slot=isDesk()?$('slotS'):$('slotM');if($('pcard').par
 function infoOf(o){return [o.age,o.job,o.region].filter(Boolean)}
 function cardStats(){
   const rt=RT.find(r=>r.is_me),ra=RA.find(r=>r.is_me),sc=myScore?myScore.score:0,mc=C.find(c=>c.is_mine);
-  const badges=[medal[myNick]?['','🥇','🥈','🥉'][medal[myNick]]+' 이번 대결 '+medal[myNick]+'위':'',(mvp.Y===myNick||mvp.N===myNick)?'👑 MVP':'',mc&&mc.author_given>=5?'🤝 쿨한 적수':'',converted()?`🔄 ${ST[myVote.from_stance]}→${ST[stance]} 전향`:'',myScore&&myScore.persuade?`🎯 ${myScore.persuade}명 전향시킴`:''].filter(Boolean);
+  const badges=[converted()?`🔄 ${ST[myVote.from_stance]}→${ST[stance]} 전향`:'',myScore&&myScore.persuade?`🎯 ${myScore.persuade}명 전향시킴`:''].filter(Boolean);
   return {sc,rk:[rt?`이번 대결 ${rt.rnk}위`:'',ra?`전체 ${ra.rnk}위`:''].filter(Boolean).join(' · ')||'아직 순위 없음',badges};
 }
 function renderCard(){
   const st=cardStats(),mini=!isDesk()&&ls.get('card_saved')&&!cardEdit;
+  if(!cardEdit&&!mineWritten()){$('pcard').innerHTML=`<div class="pc"><div class="pcmini">${av(pm.avatar,'av')}<span><b>${esc(myNick||'익명')}</b> · 첫 의견을 던지면 점수와 신분이 쌓여요</span><button id="pcEdit">꾸미기</button></div></div>`;$('pcard').dataset.mini='1';return}
   if(mini){const inf=infoOf(pm);$('pcard').innerHTML=`<div class="pc"><div class="pcmini">${av(pm.avatar,'av',pm.avatar_url)}<span><b>${esc(myNick)}</b> · ${inf.length?esc(inf.join('·'))+' 공개 중':'정보 비공개'} · <b style="color:var(--acc)">⭐ ${st.sc}점</b> · ${esc(st.rk)}</span><button id="pcEdit">수정</button></div></div>`;$('pcard').dataset.mini='1';return}
   $('pcard').dataset.mini='';
   const sel=(k,l,arr)=>`<select id="p_${k}" aria-label="${l}" class="${pm[k]?'set':''}"><option value="">${l} 비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select>`;
@@ -607,14 +627,11 @@ function renderCard(){
   renderCardStats();cardPreview();
 }
 function avBox(){
-  const cur=pm.avatar==='photo'?'photo':avOk(pm.avatar),btn=([k,n,need])=>{const ok=unlocked(need);return `<button class="avpick ${cur===k?'on':''}" data-av="${k}" aria-label="${n||'실사 탈'}" ${ok?'':'disabled'}>${av(k)}${n}${need?`<span class="small">${ok?'':'🔒 '}${needTxt(need)}</span>`:''}</button>`};
+  const cur=avOk(pm.avatar),btn=([k,n,need])=>{const ok=unlocked(need);return `<button class="avpick ${cur===k?'on':''}" data-av="${k}" aria-label="${n||'실사 탈'}" ${ok?'':'disabled'}>${av(k)}${n}${need?`<span class="small">${ok?'':'🔒 '}${needTxt(need)}</span>`:''}</button>`};
   const g=(t,f)=>`<div class="small avsec">${t}</div><div class="avgrid">${AVS.filter(f).map(btn).join('')}</div>`;
-  const canPhoto=UL.score>=100&&!UL.photo_banned;
   return `<div><div class="small" style="padding:10px 16px 0;font-weight:700;color:var(--ink)">🎭 내 탈 고르기 <span style="font-weight:400;color:var(--mute)">· 댓글과 랭킹에 보여요 · 내 점수 ${UL.score}점</span></div>
   ${RANKS.map(([n,t,h,d])=>g(`<b class="rkt">${t}</b> <span class="rkh">${h}</span> · ${d}`,a=>a[2]===n)).join('')}${g('<b class="rkt">공신</b> <span class="rkh">功臣</span> · 업적으로 받는 탈',a=>typeof a[2]==='string')}
-  <div class="small avsec">📷 <b class="rkt">왕족 특권</b> · 내 사진 <span style="font-weight:400">· 누적 100점</span></div>
-  <div class="avphoto">${pm.avatar==='photo'&&pm.avatar_url?av('photo','avL',pm.avatar_url):''}<div style="flex:1;min-width:0">${UL.photo_banned?'<p class="nkmsg" style="margin:0">운영 정책 위반으로 사진 프로필이 막혔어요.</p>':canPhoto?`<button class="pcsave" id="phPick">${pm.avatar==='photo'?'다른 사진으로 바꾸기':'사진 올리기'}</button><input type="file" id="phFile" accept="image/jpeg,image/png,image/webp" hidden>`:`<button disabled>🔒 ${100-UL.score}점 더 모으면 열려요</button>`}
-  <p class="small" style="margin:6px 0 0">익명 토론판이라 <b>실제 내 얼굴은 추천하지 않아요.</b> 다른 사람·정치인·연예인 사진, 음란물, 혐오 이미지는 금지이고, 어기면 사진 기능이 영구히 막혀요. 올릴 때 사진 속 위치 정보는 지워져요.</p></div></div></div>`}
+  </div>`}
 function nickBox(){
   const nx=nickInfo.next_change_at&&new Date(nickInfo.next_change_at)>new Date()?new Date(nickInfo.next_change_at):null;
   return `<div class="nkedit"><label class="small" for="nkIn" style="font-weight:700;color:var(--ink)">새 닉네임 (2~10자 · 한글·영문·숫자)</label><div class="nkrow"><input id="nkIn" maxlength="10" value="${esc(myNick)}" autocomplete="off" ${nx?'disabled':''}><button id="nkRand" aria-label="무작위 닉네임 추천" title="무작위 추천" ${nx?'disabled':''}>🎲</button></div><p class="nkmsg" id="nkMsg" ${nx?'':'hidden'}>${nx?`닉네임은 30일에 한 번 바꿀 수 있어요. ${nx.getMonth()+1}월 ${nx.getDate()}일부터 다시 바꿀 수 있어요.`:''}</p><div class="nkrow" style="justify-content:flex-end"><button id="nkCancel">취소</button><button class="pcsave" id="nkSave" ${nx?'disabled':''}>이걸로 할게요</button></div><span class="small">한 번 바꾸면 30일 동안 다시 못 바꿔요. 운영자 사칭·정치인 이름·욕설은 안 돼요.</span></div>`}
@@ -632,7 +649,7 @@ function calcMvp(){mvp={};for(const s of['Y','N']){const m={};for(const c of C)i
 
 function head(c){
   const info=[c.age,c.job,c.region].filter(Boolean).map(v=>`<span class="chip">${esc(v)}</span>`).join('');
-  return `<div class="meta">${av(c.avatar,'av',c.avatar_url)}<span class="sp s${c.stance}">${ST[c.stance]}</span><span class="nk">${esc(c.nick)}</span>${medal[c.nick]?`<span class="medal" title="이번 대결 ${medal[c.nick]}위">${['','🥇','🥈','🥉'][medal[c.nick]]}</span>`:''}${mvp[c.stance]===c.nick?`<span class="crown">👑 ${ST[c.stance]} MVP</span>`:''}${c.conv_from?`<span class="conv">🔄 ${ST[c.conv_from]}→${ST[c.conv_from==='Y'?'N':'Y']} 전향</span>`:''}${c.persuaded_n?`<span class="conv" title="이 의견을 보고 편을 바꾼 사람 수">🎯 ${c.persuaded_n}명 전향시킴</span>`:''}${c.author_given>=5?'<span class="cool">🤝 쿨한 적수</span>':''}${info}<span>${ago(c.created_at)}</span>${c.is_mine?'<span>· 나</span>':''}</div>`;
+  return `<div class="meta">${av(c.avatar,'av',c.avatar_url)}<span class="sp s${c.stance}">${ST[c.stance]}</span><span class="nk">${esc(c.nick)}</span>${c.conv_from?`<span class="conv">🔄 ${ST[c.conv_from]}→${ST[c.conv_from==='Y'?'N':'Y']} 전향</span>`:''}${c.persuaded_n?`<span class="conv" title="이 의견을 보고 편을 바꾼 사람 수">🎯 ${c.persuaded_n}명 전향시킴</span>`:''}${info}<span>${ago(c.created_at)}</span>${c.is_mine?'<span>· 나</span>':''}</div>`;
 }
 function bodyOf(c){
   const hide=c.hidden&&!c.is_mine,h=hist.get(c.id);
@@ -644,8 +661,8 @@ function acts(c,top){
   const k=['💬 말받기',''];
   const f=phase()==='closed'?'':`<button class="fight ${k[1]}" data-reply="${c.id}">${k[0]}${top&&c.reply_n?` · ${c.reply_n}`:''}</button>`;
   const canCv=phase()!=='closed'&&!c.is_mine&&!c.hidden&&(!stance||c.stance!==stance);
-  const mo=moreOpen===c.id,menu=mo?`<div class="rpick">${canCv?`<button class="cvgo" data-cvgo="${c.id}">🔄 이 의견에 설득됐어요</button>`:''}${top?`<button data-share="c${c.id}">🔗 공유</button>`:''}${c.is_mine?`<button data-del="${c.id}">🗑️ 삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button data-rpo="${c.id}">🚩 신고</button>`)}<button class="ghost" data-mo="${c.id}">닫기</button></div>`:'';
-  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}<button class="ghost more-b" data-mo="${c.id}" aria-label="더 보기 (공유·신고)" aria-expanded="${mo}">⋯</button></div>${menu}${rpick===c.id?`<div class="rpick"><span class="small" style="font-weight:700">신고 사유:</span>${[...RREASON.slice(0,-1),...(c.avatar==='photo'?['부적절한 프로필 사진']:[]),'기타'].map(x=>`<button data-rp="${c.id}" data-why="${x}">${x}</button>`).join('')}<button class="ghost" data-rpo="${c.id}">닫기</button></div>`:''}`;
+  const mo=moreOpen===c.id,menu=mo?`<div class="rpick">${canCv?`<button class="cvgo" data-cvgo="${c.id}">🔄 이 의견에 설득됐어요</button>`:''}${c.body&&!c.hidden?`<button data-card="${c.id}">🖼️ 카드로 공유</button>`:''}${top?`<button data-share="c${c.id}">🔗 링크 공유</button>`:''}${c.is_mine?`<button data-del="${c.id}">🗑️ 삭제</button>`:(c.hidden?'':reported.has(c.id)?'<span class="small">신고됨</span>':`<button data-rpo="${c.id}">🚩 신고</button>`)}<button class="ghost" data-mo="${c.id}">닫기</button></div>`:'';
+  return `<div class="acts">${c.is_mine&&top&&!c.reply_n?'':f}${r}<button class="ghost more-b" data-mo="${c.id}" aria-label="더 보기 (공유·신고)" aria-expanded="${mo}">⋯</button></div>${menu}${rpick===c.id?`<div class="rpick"><span class="small" style="font-weight:700">신고 사유:</span>${[...RREASON.slice(0,-1),'기타'].map(x=>`<button data-rp="${c.id}" data-why="${x}">${x}</button>`).join('')}<button class="ghost" data-rpo="${c.id}">닫기</button></div>`:''}`;
 }
 const heat=c=>c.reply_n*3+c.cross_n*2-(Date.now()-new Date(c.last_reply_at||c.created_at))/36e5*2;
 function thread(c,fresh){
@@ -710,19 +727,135 @@ function openScore(){
   ${st.badges.length?`<p class="small" style="margin:8px 0 0">${st.badges.map(esc).join(' · ')}</p>`:''}
   <h3 class="rh">점수로 받는 것</h3>
   <ul class="sc-how">
-    <li>이번 대결 1~3위는 🥇🥈🥉, 편별 최고 설득가는 <b>👑 MVP</b>.</li>
-    <li>상대편 의견을 5번 이상 인정하면 <b>🤝 쿨한 적수</b> 배지.</li>
     <li>누적 점수가 쌓이면 신분이 올라가고 새 탈이 풀려요.<br><b>상민</b> → <b>중인</b> 10점 → <b>양반</b> 30점 → <b>당상관</b> 50점 → <b>왕족</b> 100점</li>
-    <li><b>왕족</b>이 되면 📷 내 사진으로 프로필을 바꿀 수 있어요. 업적을 세우면 <b>공신</b> 탈도 받아요.</li>
+    <li>누군가를 처음 설득하거나 대결 1위를 하면 <b>공신</b> 탈을 받아요.</li>
   </ul>
   <div class="scbtns"><button id="scClose">닫기</button><button class="ok" id="scRank" style="margin:0">🏆 랭킹 보기</button></div>`;
   $('scoreM').hidden=false;
+}
+
+// ===== 공유 카드 (대결 결과 · 의견 하나) =====
+let cardState={};
+document.addEventListener('click',e=>{if(e.target.id==='cardM')$('cardM').hidden=true});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function maskImg(k){
+  k=avOk(k);
+  if(/^r-/.test(k))return loadImg(`masks/${k}.jpg`).catch(()=>null);
+  const sym=document.getElementById('av-'+k);if(!sym)return null;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">${sym.innerHTML}</svg>`;
+  return loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)).catch(()=>null);
+}
+const CF='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+function wrapLines(x,text,maxW,maxLines){
+  const out=[];let line='';
+  for(const para of String(text).split('\n')){
+    const words=para.split(/(\s+)/);line='';
+    for(const w of words){
+      const t=line+w;
+      if(x.measureText(t).width<=maxW){line=t;continue}
+      if(line.trim())out.push(line.trim());
+      line=w.trimStart();
+      while(x.measureText(line).width>maxW){let k=line.length;while(k>1&&x.measureText(line.slice(0,k)).width>maxW)k--;out.push(line.slice(0,k));line=line.slice(k)}
+    }
+    if(line.trim())out.push(line.trim());
+  }
+  if(out.length>maxLines){const l=out.slice(0,maxLines);let last=l[maxLines-1];while(last.length&&x.measureText(last+'…').width>maxW)last=last.slice(0,-1);l[maxLines-1]=last+'…';return l}
+  return out;
+}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function badge(x,st,X,Y,size){
+  const t=ST[st];x.font=`800 ${size}px ${CF}`;const w=x.measureText(t).width+size*1.1,h=size*1.7;
+  rr(x,X,Y,w,h,size*.4);x.fillStyle=st==='Y'?'#ece4d3':'#24211d';x.fill();
+  if(st==='N'){x.lineWidth=2;x.strokeStyle='#c9a45c';x.stroke()}
+  x.fillStyle=st==='Y'?'#121110':'#ece4d3';x.textBaseline='middle';x.fillText(t,X+size*.55,Y+h/2+1);x.textBaseline='alphabetic';return w;
+}
+async function cardBase(W,H){
+  try{await Promise.all([document.fonts.load(`800 40px ${CF}`),document.fonts.load(`500 40px ${CF}`)])}catch(e){}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createRadialGradient(W*.2,H*.15,0,W*.2,H*.15,W*1.1);g.addColorStop(0,'#1c1a17');g.addColorStop(.6,'#000');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#3a342a';x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
+  const ic=await loadImg('icon-192.png').catch(()=>null);
+  if(ic){x.save();rr(x,80,80,72,72,16);x.clip();x.drawImage(ic,80,80,72,72);x.restore()}
+  x.fillStyle='#f4f1ea';x.font=`900 46px ${CF}`;x.fillText('탈판',168,133);
+  return {c,x};
+}
+function cardFoot(x,W,H,line){
+  x.fillStyle='#c9a45c';x.fillRect(80,H-170,56,3);
+  x.fillStyle='#f4f1ea';x.font=`800 34px ${CF}`;x.fillText(line,80,H-112);
+  x.fillStyle='#8f8a82';x.font=`500 26px ${CF}`;x.fillText('얼굴은 가리고, 논리는 드러내고.  ·  '+location.host,80,H-70);
+}
+function showCard(canvas,title,hash,text,name){
+  cardState={canvas,hash,text,name};
+  $('cardBox').innerHTML=`<h2 class="disp">${esc(title)}</h2><img class="cardimg" src="${canvas.toDataURL('image/png')}" alt="공유 카드 미리보기">
+  <p class="small" style="margin:8px 0 0">이미지를 카톡 대화방에 사진으로 보내면 돼요.</p>
+  <div class="scbtns" style="grid-template-columns:1fr 1fr"><button id="cardLink">🔗 링크만 보내기</button><button class="ok" id="cardShare" style="margin:0">🖼️ 이미지 공유</button></div>
+  <button class="ghost" id="cardClose" style="width:100%;margin-top:6px">닫기</button>`;
+  $('cardM').hidden=false;
+}
+async function shareCard(){
+  const {canvas,hash,text,name}=cardState;if(!canvas)return;
+  const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));const url=location.origin+location.pathname+(hash||'');
+  const file=new File([blob],name,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+'\n'+url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('🖼️ 이미지를 저장했어요. 카톡에서 사진으로 보내 주세요');
+}
+async function openCommentCard(id){
+  const c=C.find(z=>z.id===id);if(!c||!c.body)return;
+  toast('🖼️ 카드 만드는 중…');
+  const W=1080,H=1080,{c:cv,x}=await cardBase(W,H);
+  x.fillStyle='#8f8a82';x.font=`500 30px ${CF}`;
+  wrapLines(x,T?T.title:'',W-160,2).forEach((l,i)=>x.fillText(l,80,222+i*42));
+  const m=await maskImg(c.avatar);const Y0=320;
+  if(m){x.save();x.beginPath();x.arc(124,Y0+44,44,0,Math.PI*2);x.clip();x.fillStyle='#111';x.fillRect(80,Y0,88,88);x.drawImage(m,80,Y0,88,88);x.restore()}
+  const bw=badge(x,c.stance,188,Y0+20,26);
+  x.fillStyle='#f4f1ea';x.font=`800 32px ${CF}`;x.fillText(c.nick,188+bw+16,Y0+57);
+  let fs=54,lines;for(;fs>=36;fs-=4){x.font=`800 ${fs}px ${CF}`;lines=wrapLines(x,c.body,W-200,8);if(lines.length*fs*1.45<=430)break}
+  x.fillStyle='#c9a45c';x.font=`900 110px ${CF}`;x.fillText('“',80,Y0+175);
+  x.fillStyle='#f4f1ea';x.font=`800 ${fs}px ${CF}`;lines.forEach((l,i)=>x.fillText(l,100,Y0+230+i*fs*1.45));
+  const yy=Y0+230+lines.length*fs*1.45+14;x.fillStyle='#8f8a82';x.font=`600 28px ${CF}`;x.fillText(`일리 있음 ${c.cross_n||0}  ·  공감 ${c.same_n||0}${c.reply_n?`  ·  주고받은 말 ${c.reply_n}`:''}`,100,Math.min(yy,H-220));
+  cardFoot(x,W,H,'이 의견, 받아칠 수 있어? 탈판에서 말받기');
+  $('toast').hidden=true;
+  showCard(cv,'🖼️ 의견 카드','#c'+(c.parent_id||c.id),`"${c.body.slice(0,40)}${c.body.length>40?'…':''}" 이 의견 받아칠 사람?`,`talpan-${c.id}.png`);
+}
+async function getResult(id){
+  const [tp,s,f,cv]=await Promise.all([id===(T&&T.id)?{data:T}:sb.from('topics').select('id,title,show_date,ends_on').eq('id',id).maybeSingle(),sb.from('stance_stats').select('*').eq('topic_id',id),sb.from('comment_feed').select('*').eq('topic_id',id),sb.from('convert_stats').select('*').eq('topic_id',id)]);
+  const y=((s.data||[]).find(x=>x.stance==='Y')||{}).n||0,n=((s.data||[]).find(x=>x.stance==='N')||{}).n||0,t=y+n;
+  const L=(f.data||[]).filter(c=>c.body&&!c.hidden);
+  const best=st=>L.filter(c=>c.stance===st&&!c.parent_id).sort((a,b)=>b.cross_n-a.cross_n||b.same_n-a.same_n)[0];
+  const conv=((cv.data||[]).find(z=>z.topic_id===id))||{y2n:0,n2y:0};
+  const duel=L.filter(c=>!c.parent_id).sort((a,b)=>b.reply_n-a.reply_n)[0];
+  return {topic:tp.data||{id,title:''},y,n,t,py:t?Math.round(y/t*100):50,ops:L.length,conv:(conv.y2n||0)+(conv.n2y||0),bY:best('Y'),bN:best('N'),duel:duel&&duel.reply_n?duel:null};
+}
+async function openResult(id){
+  toast('📜 결과 정리하는 중…');
+  const r=await getResult(id);const W=1080,H=1350,{c:cv,x}=await cardBase(W,H);
+  x.fillStyle='#c9a45c';x.font=`800 28px ${CF}`;x.textAlign='right';x.fillText('대결 결과',W-80,128);x.textAlign='left';
+  const tp=r.topic;x.fillStyle='#8f8a82';x.font=`500 26px ${CF}`;x.fillText(`${md(tp.show_date||'')}${tp.ends_on?' ~ '+md(tp.ends_on):''}`,80,222);
+  x.fillStyle='#f4f1ea';x.font=`900 58px ${CF}`;const tl=wrapLines(x,tp.title,W-160,3);tl.forEach((l,i)=>x.fillText(l,80,300+i*76));
+  let Y=300+tl.length*76+40;
+  x.font=`900 64px ${CF}`;x.fillStyle='#ece4d3';x.fillText(`찬성 ${r.py}%`,80,Y+60);x.textAlign='right';x.fillStyle='#c9a45c';x.fillText(`${100-r.py}% 반대`,W-80,Y+60);x.textAlign='left';
+  Y+=90;const bw=W-160;rr(x,80,Y,bw,30,8);x.fillStyle='#24211d';x.fill();x.lineWidth=2;x.strokeStyle='#c9a45c';x.stroke();
+  if(r.py>0){x.save();rr(x,80,Y,bw,30,8);x.clip();x.fillStyle='#ece4d3';x.fillRect(80,Y,bw*r.py/100,30);x.restore()}
+  Y+=74;x.fillStyle='#bdb7ad';x.font=`600 28px ${CF}`;x.fillText(`${r.t}명 참전  ·  의견 ${r.ops}개  ·  전향 ${r.conv}명`,80,Y);
+  Y+=50;
+  for(const [st,c] of [['Y',r.bY],['N',r.bN]]){
+    const h=190;rr(x,80,Y,W-160,h,18);x.fillStyle='#111';x.fill();x.lineWidth=2;x.strokeStyle='#262524';x.stroke();
+    x.fillStyle=st==='Y'?'#ece4d3':'#c9a45c';x.fillRect(80,Y+18,5,h-36);
+    const w=badge(x,st,108,Y+24,22);x.fillStyle='#8f8a82';x.font=`700 24px ${CF}`;x.fillText('최고의 한마디'+(c?`  ·  ${c.nick}  ·  일리 ${c.cross_n}`:''),108+w+14,Y+56);
+    x.fillStyle='#f4f1ea';x.font=`700 32px ${CF}`;
+    (c?wrapLines(x,c.body,W-230,2):['아직 의견이 없어요']).forEach((l,i)=>x.fillText(l,108,Y+112+i*46));
+    Y+=h+22;
+  }
+  cardFoot(x,W,H,'다음 대결은 탈판에서. 탈 쓰고 참전!');
+  $('toast').hidden=true;
+  showCard(cv,'📜 대결 결과','',`📜 탈판 대결 결과: ${tp.title} — 찬성 ${r.py}% vs 반대 ${100-r.py}%`,`talpan-result-${id}.png`);
 }
 function renderMyScore(){const b=$('scoreBtn');if(!myScore||(!myScore.score&&!mineWritten())){b.hidden=true;return}b.hidden=false;b.textContent=`⭐ ${myScore.score}점`;b.title=`받은 일리 ${myScore.ilri}(×2) + 받은 공감 ${myScore.gong}(×1) + 내가 인정한 상대 ${myScore.given}(×1) + 설득 성공 ${myScore.persuade||0}(×10)`}
 function renderHall(){
   $('hallC').hidden=!past.length;
   $('hall').innerHTML=past.map(p=>{const r=hallRes.get(p.id);
-    return `<div class="hc"><b>${esc(p.title)}</b><div class="small">${md(p.show_date)}${p.ends_on?' ~ '+md(p.ends_on):''}</div>${r?`<div class="hres">${r}</div>`:`<button data-hall="${esc(p.id)}">결과 보기</button>`}</div>`}).join('');
+    return `<div class="hc"><b>${esc(p.title)}</b><div class="small">${md(p.show_date)}${p.ends_on?' ~ '+md(p.ends_on):''}</div><button data-res="${esc(p.id)}">📜 결과 보기</button></div>`}).join('');
 }
 async function loadHall(id){
   const [s,f]=await Promise.all([sb.from('stance_stats').select('*').eq('topic_id',id),sb.from('comment_feed').select('nick,stance,cross_n,reply_n,body,parent_id').eq('topic_id',id)]);
@@ -736,13 +869,12 @@ async function loadHall(id){
 function jump(c){const top=c.parent_id||c.id;open.add(top);renderFeed();const el=$('c'+c.id)||$('c'+top);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}}
 function renderRank(){
   const participants=S.reduce((a,x)=>a+x.n,0);
-  medal={};if(participants>=10)for(const r of RT)if(r.rnk<=3&&r.nick!=='익명')medal[r.nick]=r.rnk;
   if(!T){$('rank').hidden=true;return}
   $('rank').hidden=false;
   const L=rtab==='topic'?RT:RA,need=rtab==='topic'?participants:L.length,open_=need>=10;
   document.querySelectorAll('.rtab').forEach(b=>b.classList.toggle('on',b.dataset.rtab===rtab));
   if(!open_){$('rlist').innerHTML=`<li style="grid-template-columns:1fr"><span class="small">랭킹은 ${rtab==='topic'?'참전자':'점수를 얻은 사람이'} 10명이 되면 열려요 (지금 ${need}명)</span></li>`}
-  else $('rlist').innerHTML=L.slice().sort((a,b)=>a.rnk-b.rnk).slice(0,10).map(r=>`<li class="${r.is_me?'me':''}"><span class="no">${r.rnk<=3?['','🥇','🥈','🥉'][r.rnk]:r.rnk}</span><span class="nm">${av(r.avatar,'av',r.avatar_url)}${esc(r.nick)}${r.is_me?' (나)':''}<small>일리 ${r.ilri} · 공감 ${r.gong} · 인정 ${r.given}${r.persuade?` · 🎯 설득 ${r.persuade}`:''}</small></span><span class="pt">${r.score}점</span></li>`).join('');
+  else $('rlist').innerHTML=L.slice().sort((a,b)=>a.rnk-b.rnk).slice(0,10).map(r=>`<li class="${r.is_me?'me':''}"><span class="no${r.rnk<=3?' top':''}">${r.rnk}</span><span class="nm">${av(r.avatar,'av',r.avatar_url)}${esc(r.nick)}${r.is_me?' (나)':''}<small>일리 ${r.ilri} · 공감 ${r.gong} · 인정 ${r.given}${r.persuade?` · 🎯 설득 ${r.persuade}`:''}</small></span><span class="pt">${r.score}점</span></li>`).join('');
   const me=L.find(r=>r.is_me),sorted=L.slice().sort((a,b)=>a.rnk-b.rnk);
   if(!me)$('rme').textContent='아직 점수가 없어요. 상대편에게 일리 있음을 받으면 +2점!';
   else{const tenth=sorted[9],above=sorted.filter(r=>r.score>me.score).pop();
@@ -773,7 +905,7 @@ async function init(){
     if(v.data){stance=v.data.stance;myVote=v.data}if(nc.data)nextC=nc.data;if(nv.data)myNext=new Set(nv.data.map(x=>x.candidate_id));if(pt.data)past=pt.data;
     lastSeen=+(ls.get('seen_'+T.id)||0);
   }
-  if(!ls.get('rules_seen'))$('rules').hidden=false;
+  if(!ls.get('rules_seen'))$('welcome').hidden=false;
   renderStage();placeCard();renderCard();renderHall();await load(true);
   setInterval(()=>{if(!document.hidden)load()},POLL);
 }
@@ -812,7 +944,6 @@ document.addEventListener('click',async e=>{
   if(b.dataset.av){const k=b.dataset.av;if(k===avOk(pm.avatar)){avEdit=false;renderCard();return}
     b.disabled=true;const r=await sb.from('profiles').upsert({user_id:uid,avatar:k,avatar_url:null});b.disabled=false;
     if(r.error){toast(errText(r.error));return}
-    if(pm.avatar==='photo'&&pm.avatar_url)sb.storage.from('avatars').remove([pm.avatar_url]);
     pm={...pm,avatar:k,avatar_url:null};avEdit=false;renderCard();{const n=AVS.find(a=>a[0]===k)[1];if(!n)toast('🎭 새 탈을 썼어요!');else{const j=(n.charCodeAt(n.length-1)-0xAC00)%28;toast(`🎭 ${n}${j?'을':'를'} 썼어요!`)}};load(true);return}
   if(b.id==='phPick'){$('phFile').click();return}
   if(b.id==='nkOpen'){nickEdit=true;cardEdit=true;renderCard();const i=$('nkIn');i&&!i.disabled&&(i.focus(),i.select());return}
@@ -847,6 +978,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='scClose'){$('scoreM').hidden=true;return}
   if(b.id==='scRank'){$('scoreM').hidden=true;setTab('rank');if(isDesk()){const r=$('rlist');r&&r.scrollIntoView({behavior:'smooth',block:'center'})}return}
   if(b.id==='ruleOk'){$('rules').hidden=true;ls.set('rules_seen','1');return}
+  if(b.id==='welOk'){$('welcome').hidden=true;ls.set('rules_seen','1');return}
   if(b.id==='bell'){const n=$('notif');n.hidden=!n.hidden;if(!n.hidden&&T){lastSeen=Date.now();ls.set('seen_'+T.id,lastSeen);renderNotif()}return}
   if(b.dataset.jump){$('notif').hidden=true;const c=C.find(x=>x.id===+b.dataset.jump);c&&jump(c);return}
   if(b.dataset.share){const h=b.dataset.share;if(h==='site')share('',`🚨 ${$('alarmT').textContent.replace('🚨 ','')} 지원군 와라!`);else{const c=C.find(x=>'c'+x.id===h);share('#'+h,`⚔️ "${(c&&c.body||'').slice(0,30)}…" 이 의견 이길 수 있어? ${T?T.title:''}`)}return}
@@ -856,7 +988,12 @@ document.addEventListener('click',async e=>{
   if(b.dataset.open){const id=+b.dataset.open;open.has(id)?open.delete(id):open.add(id);renderFeed();return}
   if(b.dataset.reply){setReply(C.find(x=>x.id===+b.dataset.reply));renderFeed();return}
   if(b.dataset.hist){const id=+b.dataset.hist;if(hist.has(id))hist.delete(id);else{const q=await sb.from('comment_feed').select('body,stance,created_at,id').eq('author_key',b.dataset.key).neq('id',id).order('created_at',{ascending:false}).limit(20);hist.set(id,q.data||[])}renderFeed();return}
-  if(b.dataset.hall){b.disabled=true;await loadHall(b.dataset.hall);return}
+  if(b.dataset.res){openResult(b.dataset.res);return}
+  if(b.dataset.card){moreOpen=null;renderFeed();openCommentCard(+b.dataset.card);return}
+  if(b.id==='cardClose'){$('cardM').hidden=true;return}
+  if(b.id==='cardShare'){shareCard();return}
+  if(b.id==='cardLink'){share(cardState.hash,cardState.text);return}
+  if(b.id==='resBtn'){openResult(T.id);return}
   if(!sb)return;
   let r={};
   if(b.id==='sugSend'){

@@ -53,12 +53,6 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhe
     <div id="reps" style="margin-top:8px"></div>
   </div>
 
-  <div class="card">
-    <h2>📷 사진 프로필 관리</h2>
-    <p class="small">100점 이상인 사람만 사진을 올릴 수 있어요. 문제 있는 사진은 "내리고 막기"를 누르면 사진이 지워지고 그 사람은 다시 사진을 못 올려요.</p>
-    <div class="row"><button id="phLoad">새로고침</button></div>
-    <div id="photos" style="margin-top:8px"></div>
-  </div>
 
   <div class="card">
     <h2>✍️ 주제 제안 모음</h2>
@@ -151,7 +145,7 @@ async function init(){
   const nextStart=cur&&cur.ends_on?addDays(cur.ends_on,1):kst();
   $('tStart').value=nextStart;$('tVote').value=addDays(nextStart,3);$('tEnd').value=addDays(nextStart,4);
   $('tStart').onchange=()=>{$('tVote').value=addDays($('tStart').value,3);$('tEnd').value=addDays($('tStart').value,4)};
-  loadReps();loadSugs();loadCands();loadSrcs();loadPhotos();
+  loadReps();loadSugs();loadCands();loadSrcs();
 }
 
 // 대표 이미지: 가로 최대 1600px JPEG로 줄여서 올려요 (사진 속 위치 정보 등은 이때 지워져요)
