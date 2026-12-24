@@ -62,6 +62,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes spM{from{opacity:0;transform:scale(.93);filter:brightness(.35)}to{opacity:1;transform:none;filter:none}}
 @keyframes spS{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:none}}
 @keyframes spP{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash.q{transition:opacity .3s}#splash.q .sp-in{transition:opacity .25s}#splash.q.out .sp-in{transform:translateY(-3vh)}#splash.q .sp-p{display:none}#splash.q.in .sp-m{animation:spP .28s ease-out forwards}#splash.q.in .sp-s{animation:spP .28s .08s ease-out forwards}
 @media(prefers-reduced-motion:reduce){#splash.in .sp-in>*{animation:spP .4s forwards}}
 </style>
 </head>
@@ -69,10 +70,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div id="splash"><div class="sp-in"><img class="sp-m" src="splash-mask.webp" alt="" width="200" height="200"><img class="sp-s" src="splash-seal.webp" alt="탈판" width="190" height="119"><p class="sp-p">얼굴은 가리고, 논리는 드러내고.</p></div></div>
 <script>
 // 앱(홈 화면 아이콘)으로 열었을 때만 보이는 시작 화면: 천천히 나타났다가 천천히 사라져요
+// 나간 지 10분 안에 다시 들어오면 짧게 보여줘요
 (function(){var sp=document.getElementById('splash'),h=document.documentElement;
-if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone||location.hash==='#splash')){sp.remove();window.splashGone=true;return}
+if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone||/^#(splash|quick)$/.test(location.hash))){sp.remove();window.splashGone=true;return}
 h.classList.add('sp-on');
-var MIN=2700,MAX=6500,OUT=1300,t0=0,ready=false,done=false;   // 보여 주는 최소 시간, 최대 시간, 사라지는 시간 (1000 = 1초)
+var AGAIN=10*60*1000,left=0,mark=function(){try{localStorage.setItem('talpan_left',Date.now())}catch(e){}};
+try{left=+localStorage.getItem('talpan_left')||0}catch(e){}
+var quick=location.hash==='#quick'||(location.hash!=='#splash'&&left&&Date.now()-left>=0&&Date.now()-left<AGAIN);
+document.addEventListener('visibilitychange',function(){if(document.hidden)mark()});addEventListener('pagehide',mark);
+if(quick)sp.classList.add('q');
+var MIN=quick?500:2700,MAX=6500,OUT=quick?300:1300,t0=0,ready=false,done=false;   // 보여 주는 최소 시간, 최대 시간, 사라지는 시간 (1000 = 1초)
 function go(){if(t0)return;t0=Date.now();sp.classList.add('in');setTimeout(chk,MIN);setTimeout(out,MAX)}
 function chk(){if(t0&&ready&&Date.now()-t0>=MIN-20)out()}
 function out(){if(done)return;done=true;sp.classList.add('out');h.classList.remove('sp-on');setTimeout(function(){sp.remove();window.splashGone=true;window.onSplashGone&&window.onSplashGone()},OUT+60)}
@@ -168,6 +175,18 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
   </ol>
   <button class="ok" id="welOk">알겠어, 탈 쓰고 참전!</button>
   <p class="small" style="text-align:center;margin:10px 0 0">점수·신분·전향은 참전하면 차근차근 알려 드려요. 전체 안내는 위의 <b>?</b> 버튼.</p>
+</div></div>
+<div class="modal" id="dress" hidden><div class="rules dress" role="dialog" aria-modal="true" aria-label="꾸미기">
+  <div class="dhead"><div class="meta" id="dPrev"></div><button id="dressX" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="dtabs" role="tablist"><button data-dt="mask" role="tab">탈</button><button data-dt="nick" role="tab">닉네임</button><button data-dt="info" role="tab">공개 정보</button></div>
+  <div class="dbody" id="dBody"></div>
+</div></div>
+<div class="modal" id="exitM" hidden><div class="rules exitb" role="dialog" aria-modal="true" aria-label="종료 확인">
+  <div class="exav" id="exAv"></div>
+  <h2 class="disp">탈을 벗을까요?</h2>
+  <p id="exitT">지금 나가도 판은 계속 벌어져요.</p>
+  <button class="ok" id="exitNo">더 놀다 가기</button>
+  <button class="ghost" id="exitGo">탈 벗고 나가기</button>
 </div></div>
 <div class="modal" id="cardM" hidden><div class="rules" id="cardBox"></div></div>
 
@@ -397,7 +416,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 @media(min-width:1000px){
   .stage .wrap,.wrap.layout,header .wrap{max-width:1180px}
   .layout{grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-  .side{position:sticky;top:66px;max-height:calc(100vh - 76px);overflow:auto;padding-bottom:24px}
+  .side{position:sticky;top:66px;padding-bottom:24px}
   .tabbar{display:none}
   .dock .wrap{max-width:1180px;padding-right:382px}
   .nteaser{display:none!important}
@@ -769,6 +788,21 @@ button{border-radius:4px}
 .tierl{color:var(--mute);font-size:13px}
 .cvbig{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0 12px;font-size:26px}.cvbig i{font-style:normal;color:var(--mute);font-weight:300}.cvbig .cY{color:#ece4d3}.cvbig .cN{color:#c9a45c}
 #conv .rules{word-break:keep-all}#conv .cv{border-radius:4px}#conv .cv.on{outline:0;box-shadow:none;border:1px solid #6a5730}
+
+/* 업데이트 13: 꾸미기 창 · 종료 확인 */
+html.mo{overflow:hidden}html.mo #toast{top:auto!important;bottom:calc(28px + env(safe-area-inset-bottom))!important}.dress .nkrow input{border-radius:4px}@media(min-width:1000px){html{scrollbar-gutter:stable}}
+.pcmini{gap:12px}.pcmini .avbtn{min-height:0;border:0;padding:0}.pcmini .avbtn .av{width:46px;height:46px;display:block}.pcmini span{line-height:1.5}.pcmini span>b:first-child{font-size:15px;color:var(--ink)}
+.pctier{display:grid;gap:7px;padding:2px 4px 12px;font-size:13.5px;color:var(--mute)}.pctier .nxb{margin:0}.pcwide{width:100%;margin:2px 0 18px;min-height:46px;border-radius:4px;border:1px solid #6a5730;background:none;color:var(--acc);font-weight:600}
+.dress{display:flex;flex-direction:column;padding:0!important;overflow:hidden!important;width:100%;max-width:460px;height:min(88vh,740px);height:min(88dvh,740px);max-height:none}
+#dress{padding:12px}
+.dhead{flex:none;display:flex;align-items:center;gap:10px;padding:16px 10px 14px 18px;border-bottom:1px solid #2c2720}.dhead .meta{flex:1;min-width:0;margin:0}#dressX{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+.dtabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #2c2720}.dtabs button{min-height:48px;padding:0 6px;border:0;border-radius:0;background:none;color:var(--mute);font-size:15px;font-weight:600;border-bottom:2px solid transparent}.dtabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.dbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 20px;word-break:keep-all}
+.dress .avbox{padding:0;display:grid;gap:2px}.dress .avpick .av{width:54px;height:54px}.dress .nkedit{border:0;padding:4px 0 0;gap:10px}.dress .nkrow{gap:8px}.dress #nkSave{min-height:50px}
+.dinfo{display:grid;gap:12px}.dinfo label{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-size:15px;color:var(--ink)}.dinfo select{font:16px var(--F);min-height:48px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:#0c0a09;color:var(--ink);width:100%}
+.dinfo .dck{grid-template-columns:24px 1fr;padding:12px 0 2px;cursor:pointer}.dck input{width:20px;height:20px;accent-color:var(--acc)}.dck small{display:block;font-size:13px;color:var(--mute)}.dinfo p{margin:0}
+.exitb{max-width:340px!important;text-align:center;padding:26px 22px 14px!important;word-break:keep-all}.exitb h2{margin:14px 0 6px}.exitb p{margin:0 0 20px;color:var(--mute);font-size:15px}.exav{display:grid;place-items:center}.exav .avL{width:88px;height:88px}.exitb .ghost{width:100%;margin-top:4px;color:var(--mute)}
+@media(min-width:900px){.dress{max-width:900px;height:min(90vh,690px)}.dress .avbox{grid-template-columns:1.12fr 1fr;grid-template-areas:"base nxt" "base tier";grid-template-rows:auto 1fr;gap:6px 30px}.dress .nxt{grid-area:nxt}.dress .avg.base{grid-area:base}.dress .avtier{grid-area:tier}.dress .base .avsec{padding-top:0}.dress .base .avpick .av{width:68px;height:68px}.dbody{padding:20px 26px 24px}.dhead{padding:18px 16px 16px 26px}.dress .nkedit,.dinfo{max-width:460px;margin:0 auto}}
 </style>
 <div class="dock" id="dock"><div class="wrap">
   <div id="dlock" class="dlock"><span class="small" id="dlockT">편을 고르면 의견을 던질 수 있어요</span><div class="djoin"><button class="jb jY disp" data-st="Y">찬성으로 참전</button><button class="jb jN disp" data-st="N">반대로 참전</button></div></div>
@@ -804,7 +838,6 @@ const av=(k,cls='av')=>`<img class="${cls}" src="masks/${avOk(k)}.jpg" alt="" lo
 let UL={score:0,persuaded:false,was_first:false,photo_banned:false};
 const unlocked=need=>need===0||(typeof need==='number'?UL.score>=need:need==='persuade'?UL.persuaded:need==='first'?UL.was_first:false);
 const needTxt=need=>typeof need==='number'?need+'점':need==='persuade'?'첫 설득':need==='first'?'대결 1위':'';
-let avEdit=false;
 const RREASON=['욕설·비하','허위 사실','도배','사칭','개인 신상','기타'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -815,7 +848,7 @@ const kstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).form
 const dOf=s=>new Date(s+'T00:00:00'),md=s=>{const d=dOf(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
 let sb=null,uid=null,T=null,stance=null,pm={},myNick='',C=[],S=[],A=[],tab='hot',busy=false,reply=null,lastSig='',seen=null,shownN=20,lastSeen=0,picker=null,booted=false;
 let nextC=[],nextS=[],myNext=new Set(),myScore=null,past=[],mvp={},RT=[],RA=[],rtab='topic',medal={};
-let moreOpen=null,myVote={},CV={y2n:0,n2y:0},PS=[],nickInfo={},nickEdit=false,rpick=null,convSel=null;
+let moreOpen=null,myVote={},CV={y2n:0,n2y:0},PS=[],nickInfo={},rpick=null,convSel=null;
 const reported=new Set(),open=new Set(),hist=new Map(),notified=new Set(),hallRes=new Map();
 
 function toast(t,go){const b=$('toast');b.textContent=t;b.hidden=false;b.onclick=()=>{b.hidden=true;go&&go()};clearTimeout(toast.t);toast.t=setTimeout(()=>b.hidden=true,4500)}
@@ -873,7 +906,7 @@ function renderTicker(){opDot();
   const l=[...C].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).filter(c=>c.body).slice(0,10);
   $('tk').innerHTML=l.length?l.map(c=>`<span><b class="tk${c.stance}">${ST[c.stance]}</b><b class="tkn">${esc(c.nick)}</b>${esc(c.body.length>40?c.body.slice(0,40)+'…':c.body)}</span>`).join(''):'<span>아직 조용해요. 첫 의견을 던져 판을 열어 보세요!</span>';
 }
-let cardEdit=false,curTab='main';
+let dTab='mask',curTab='main';
 const OPTAB=document.body.classList.contains('optab'),TABS=OPTAB?['main','op','next','rank']:['main','next','rank'],FEEDTAB=OPTAB?'op':'main',scr={};
 let opSeen=+(ls.get('op_seen')||0);
 function opDot(){const l=Math.max(0,...C.map(c=>+new Date(c.created_at)));if(!OPTAB)return;if(curTab==='op'||isDesk()||!opSeen){if(l){opSeen=l;ls.set('op_seen',l)}$('opDot').hidden=true}else $('opDot').hidden=!C.some(c=>!c.is_mine&&+new Date(c.created_at)>opSeen)}
@@ -887,34 +920,45 @@ function cardStats(){
   return {sc,rk:[rt?`이번 대결 ${rt.rnk}위`:'',ra?`전체 ${ra.rnk}위`:''].filter(Boolean).join(' · ')||'아직 순위 없음',badges};
 }
 function renderCard(){
-  const st=cardStats(),mini=!isDesk()&&ls.get('card_saved')&&!cardEdit;
-  if(!cardEdit&&!mineWritten()){$('pcard').innerHTML=`<div class="pc"><div class="pcmini">${av(pm.avatar,'av')}<span><b>${esc(myNick||'익명')}</b> · 첫 의견을 던지면 점수가 쌓여요</span><button id="pcEdit">꾸미기</button></div></div>`;$('pcard').dataset.mini='1';return}
-  if(mini){const inf=infoOf(pm);$('pcard').innerHTML=`<div class="pc"><div class="pcmini">${av(pm.avatar,'av',pm.avatar_url)}<span><b>${esc(myNick)}</b> · ${inf.length?esc(inf.join('·'))+' 공개 중':'정보 비공개'}<br><b style="color:var(--acc)">${st.sc}점</b> · ${tierTxt()}</span><button id="pcEdit">수정</button></div></div>`;$('pcard').dataset.mini='1';return}
-  $('pcard').dataset.mini='';
-  const sel=(k,l,arr)=>`<select id="p_${k}" aria-label="${l}" class="${pm[k]?'set':''}"><option value="">${l} 비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select>`;
-  $('pcard').innerHTML=`<div class="pc"><div class="pchead"><button class="avbtn" id="avOpen" aria-label="내 탈 바꾸기" title="내 탈 바꾸기">${av(pm.avatar,'avL',pm.avatar_url)}<small>바꾸기</small></button><div style="min-width:0;flex:1 1 170px"><div class="lab">내 플레이어 카드</div><div class="pcnick disp"><span class="pcname">${esc(myNick||'닉네임 만드는 중…')}</span>${myNick&&!nickEdit?'<button class="nkbtn" id="nkOpen">닉네임 바꾸기</button>':''}</div><div class="pcstat" id="pcStat"></div><div class="pcbad" id="pcBad"></div></div></div>
-  ${avEdit?avBox():''}${nickEdit?nickBox():''}<div class="pcbody"><div class="pcrow">${sel('age','나이대',AGES)}${sel('job','직업',JOBS)}${sel('region','지역',REGS)}<label class="chipck"><input type="checkbox" id="p_hist" ${pm.show_history?'checked':''}> 이전 댓글 공개</label></div>
-  <div class="pcprev"><span class="small">내 댓글엔 이렇게 보여요</span><div class="meta" id="pcPrev"></div></div>
-  <div class="pcfoot"><span class="small">공개는 선택이에요</span><button class="pcsave" id="saveP">저장</button></div></div></div>`;
-  renderCardStats();cardPreview();
+  const st=cardStats(),inf=infoOf(pm),w=mineWritten(),t=nextTier(),info=inf.length?esc(inf.join(' · ')):'정보 비공개',nk=esc(myNick||'닉네임 만드는 중…');
+  if(!isDesk()){$('pcard').innerHTML=`<div class="pc"><div class="pcmini"><button class="avbtn" id="avOpen" aria-label="내 탈 바꾸기">${av(pm.avatar,'av')}</button><span><b>${nk}</b>${w?`<br><b style="color:var(--acc)">${st.sc}점</b> · ${tierTxt()}`:'<br>첫 의견을 던지면 점수가 쌓여요'}</span><button id="pcEdit">꾸미기</button></div></div>`;return}
+  $('pcard').innerHTML=`<div class="pc"><div class="pchead"><button class="avbtn" id="avOpen" aria-label="내 탈 바꾸기" title="내 탈 바꾸기">${av(pm.avatar,'avL')}</button><div style="min-width:0;flex:1"><div class="pcnick disp"><span class="pcname">${nk}</span></div><div class="pcstat">${st.sc}점<small>${esc(st.rk)}</small></div><div class="small">${info}</div></div></div>
+  <div class="pctier"><span>${tierTxt()}</span><i class="nxb"><u style="width:${t.pc}%"></u></i></div>${st.badges.length?`<div class="pcbad">${st.badges.map(b=>`<span class="cool">${esc(b)}</span>`).join('')}</div>`:''}
+  <button id="pcEdit" class="pcwide">탈 · 닉네임 꾸미기</button></div>`;
+}
+function dressPrev(){
+  const v=$('p_age')?{age:$('p_age').value,job:$('p_job').value,region:$('p_region').value,h:$('p_hist').checked}:{age:pm.age,job:pm.job,region:pm.region,h:pm.show_history};
+  const nn=$('nkIn')&&$('nkIn').value.trim()||myNick;
+  $('dPrev').innerHTML=`${av(pm.avatar,'av')}<div class="m1"><span class="sp s${stance||'Y'}">${ST[stance||'Y']}</span><span class="nk">${esc(nn)}</span></div><div class="m2"><span class="mi">${['방금',...infoOf(v)].map(x=>`<span>${esc(x)}</span>`).join('')}</span>${v.h?'<span style="text-decoration:underline">이 사람 이전 댓글</span>':''}</div>`;
+}
+function infoBox(){
+  const sel=(k,l,arr)=>`<label><span>${l}</span><select id="p_${k}"><option value="">비공개</option>${arr.map(v=>`<option ${pm[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`;
+  return `<div class="dinfo">${sel('age','나이대',AGES)}${sel('job','직업',JOBS)}${sel('region','지역',REGS)}<label class="dck"><input type="checkbox" id="p_hist" ${pm.show_history?'checked':''}><span>이전 댓글 공개<small>다른 사람이 내 지난 의견을 볼 수 있어요</small></span></label>
+  <p class="small">모두 선택이에요. 고른 것만 내 댓글 옆에 보여요.</p><button class="ok" id="saveP">저장</button></div>`;
+}
+function renderDress(){
+  document.querySelectorAll('.dtabs button').forEach(b=>{const on=b.dataset.dt===dTab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('dBody').innerHTML=dTab==='mask'?avBox():dTab==='nick'?nickBox():infoBox();dressPrev();
+}
+async function openDress(t){
+  dTab=t||'mask';renderDress();$('dBody').scrollTop=0;$('dress').hidden=false;
+  const q=await sb.from('my_unlocks').select('*').maybeSingle();if(q.data){UL=q.data;if(dTab==='mask'&&!$('dress').hidden){const y=$('dBody').scrollTop;renderDress();$('dBody').scrollTop=y}}
 }
 function avBox(){
   const cur=avOk(pm.avatar),LK='<svg class="ic lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>';
   const btn=([k,n,need])=>{const ok=unlocked(need);return `<button class="avpick ${cur===k?'on':''} ${ok?'':'lkd'}" data-av="${k}" aria-label="${n||'탈'}${ok?'':' (잠김)'}">${av(k)}${n?`<span>${n}</span>`:''}${ok?'':`<i class="lkb">${LK}</i>`}</button>`};
   const g=(t,d,f,c='')=>`<div class="avg ${c}"><div class="small avsec"><b class="rkt">${t}</b> · ${d}</div><div class="avgrid">${AVS.filter(f).map(btn).join('')}</div></div>`;
   const t=nextTier(),nx=t.nx&&AVS.filter(a=>a[2]===t.nx[0]);
-  return `<div class="avbox"><div class="small avhead"><b>내 탈 고르기</b> · 언제든 바꿀 수 있어요</div>
+  return `<div class="avbox">
   ${nx?`<div class="nxt"><span class="nxi">${nx.map(a=>av(a[0])).join('')}</span><span class="nxx"><b>${t.nx[1]}까지 ${t.left}점</b><span class="small">지금 ${t.n}점 · ${t.cur[1]}</span><i class="nxb"><u style="width:${t.pc}%"></u></i></span></div>`:`<div class="nxt"><span class="nxx"><b>임금에 올랐어요</b><span class="small">지금 ${t.n}점 · 점수로 푸는 탈을 모두 모았어요</span></span></div>`}
-  ${g('천민','처음부터 쓰는 탈',a=>a[2]===0)}
-  <div class="avduo">${RANKS.slice(1).map(([n,x])=>g(x,n+'점',a=>a[2]===n,'two')).join('')}</div>
-  <div class="avg two sp2"><div class="small avsec"><b class="rkt">특별 탈</b> · 점수로는 못 얻어요</div><div class="avgrid">${AVS.filter(a=>typeof a[2]==='string').map(btn).join('')}</div><p class="small spn"><b>어사화</b> 대결이 끝났을 때 10점 이상으로 1위<br><b>말뚝이</b> 내 의견으로 누군가를 처음 설득</p></div>
+  ${g('천민','처음부터 쓰는 탈',a=>a[2]===0,'base')}
+  <div class="avtier"><div class="avduo">${RANKS.slice(1).map(([n,x])=>g(x,n+'점',a=>a[2]===n,'two')).join('')}</div>
+  <div class="avg two sp2"><div class="small avsec"><b class="rkt">특별 탈</b> · 점수로는 못 얻어요</div><div class="avgrid">${AVS.filter(a=>typeof a[2]==='string').map(btn).join('')}</div><p class="small spn"><b>어사화</b> 대결이 끝났을 때 10점 이상으로 1위<br><b>말뚝이</b> 내 의견으로 누군가를 처음 설득</p></div></div>
   </div>`}
 function nickBox(){
   const nx=nickInfo.next_change_at&&new Date(nickInfo.next_change_at)>new Date()?new Date(nickInfo.next_change_at):null;
-  return `<div class="nkedit"><label class="small" for="nkIn" style="font-weight:700;color:var(--ink)">새 닉네임 (2~10자 · 한글·영문·숫자)</label><div class="nkrow"><input id="nkIn" maxlength="10" value="${esc(myNick)}" autocomplete="off" ${nx?'disabled':''}><button id="nkRand" aria-label="무작위 닉네임 추천" title="무작위 추천" ${nx?'disabled':''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.4"/></svg></button></div><p class="nkmsg" id="nkMsg" ${nx?'':'hidden'}>${nx?`닉네임은 10일에 한 번 바꿀 수 있어요. ${nx.getMonth()+1}월 ${nx.getDate()}일부터 다시 바꿀 수 있어요.`:''}</p><div class="nkrow" style="justify-content:flex-end"><button id="nkCancel">취소</button><button class="pcsave" id="nkSave" ${nx?'disabled':''}>이걸로 할게요</button></div><span class="small">한 번 바꾸면 10일 동안 다시 못 바꿔요. 운영자 사칭·정치인 이름·욕설은 안 돼요.</span></div>`}
-function cardPreview(){const el=$('pcPrev');if(!el)return;const v={age:$('p_age').value,job:$('p_job').value,region:$('p_region').value};['age','job','region'].forEach(k=>$('p_'+k).classList.toggle('set',!!v[k]));
-  el.innerHTML=`${av(pm.avatar,'av')}<div class="m1"><span class="sp s${stance||'Y'}">${ST[stance||'Y']}</span><span class="nk">${esc(myNick)}</span></div><div class="m2"><span class="mi">${['방금',...infoOf(v)].map(x=>`<span>${esc(x)}</span>`).join('')}</span>${$('p_hist').checked?'<span style="text-decoration:underline">이 사람 이전 댓글</span>':''}</div>`}
-function renderCardStats(){const st=cardStats();if($('pcard').dataset.mini){renderCard();return}if($('pcStat'))$('pcStat').innerHTML=`${st.sc}점<small>${esc(st.rk)}</small>`;if($('pcBad'))$('pcBad').innerHTML=`<span class="tierl">${tierTxt()}</span>`+st.badges.map(b=>`<span class="cool">${esc(b)}</span>`).join('')}
+  return `<div class="nkedit"><label class="small" for="nkIn" style="font-weight:700;color:var(--ink)">새 닉네임 (2~10자 · 한글·영문·숫자)</label><div class="nkrow"><input id="nkIn" maxlength="10" value="${esc(myNick)}" autocomplete="off" ${nx?'disabled':''}><button id="nkRand" aria-label="무작위 닉네임 추천" title="무작위 추천" ${nx?'disabled':''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.4"/></svg></button></div><p class="nkmsg" id="nkMsg" ${nx?'':'hidden'}>${nx?`닉네임은 10일에 한 번 바꿀 수 있어요. ${nx.getMonth()+1}월 ${nx.getDate()}일부터 다시 바꿀 수 있어요.`:''}</p><div class="nkrow" style="justify-content:flex-end"><button class="pcsave" id="nkSave" style="flex:1" ${nx?'disabled':''}>이걸로 할게요</button></div><span class="small">한 번 바꾸면 10일 동안 다시 못 바꿔요. 운영자 사칭·정치인 이름·욕설은 안 돼요.</span></div>`}
+function renderCardStats(){renderCard()}
 function setTab(t){
   if(isDesk()){if(t==='next'){$('nextv').scrollIntoView({behavior:'smooth',block:'start'});$('nextv').classList.add('flash');setTimeout(()=>$('nextv').classList.remove('flash'),1700)}return}
   const order=TABS,dir=order.indexOf(t)-order.indexOf(curTab);if(t===curTab){window.scrollTo({top:0,behavior:'smooth'});return}if(order.indexOf(t)<0)return;scr[curTab]=scrollY;
@@ -1222,25 +1266,25 @@ document.addEventListener('click',async e=>{
   if(!$('notif').hidden&&!e.target.closest('#notif')&&b?.id!=='bell')$('notif').hidden=true;
   if(!b)return;
   if(b.dataset.go){setTab(b.dataset.go);return}
-  if(b.id==='pcEdit'){cardEdit=true;renderCard();return}
-  if(b.id==='avOpen'){avEdit=!avEdit;cardEdit=true;if(avEdit){const q=await sb.from('my_unlocks').select('*').maybeSingle();if(q.data)UL=q.data}renderCard();return}
-  if(b.dataset.av){const k=b.dataset.av,nd=AVS.find(a=>a[0]===k)[2];if(!unlocked(nd)){toast(nd==='first'?'대결이 끝났을 때 10점 이상으로 1위를 하면 풀려요':nd==='persuade'?'내 의견으로 누군가를 처음 설득하면 풀려요':`${RANKS.find(x=>x[0]===nd)[1]}(${nd}점)이 되면 풀려요. ${nd-myTot()}점 남았어요`);return}if(k===avOk(pm.avatar)){avEdit=false;renderCard();return}
+  if(b.id==='pcEdit'||b.id==='avOpen'){openDress('mask');return}
+  if(b.dataset.dt){dTab=b.dataset.dt;renderDress();$('dBody').scrollTop=0;return}
+  if(b.id==='dressX'){$('dress').hidden=true;return}
+  if(b.id==='exitNo'){$('exitM').hidden=true;return}
+  if(b.id==='exitGo'){try{window.close()}catch(e){}setTimeout(()=>{$('exitT').innerHTML='휴대폰의 <b>뒤로 가기</b>를 한 번 더 누르면 나가요.'},250);return}
+  if(b.dataset.av){const k=b.dataset.av,nd=AVS.find(a=>a[0]===k)[2];if(!unlocked(nd)){toast(nd==='first'?'대결이 끝났을 때 10점 이상으로 1위를 하면 풀려요':nd==='persuade'?'내 의견으로 누군가를 처음 설득하면 풀려요':`${RANKS.find(x=>x[0]===nd)[1]}(${nd}점)이 되면 풀려요. ${nd-myTot()}점 남았어요`);return}if(k===avOk(pm.avatar))return;
     b.disabled=true;const r=await sb.from('profiles').upsert({user_id:uid,avatar:k,avatar_url:null});b.disabled=false;
     if(r.error){toast(errText(r.error));return}
-    pm={...pm,avatar:k,avatar_url:null};avEdit=false;renderCard();{const n=AVS.find(a=>a[0]===k)[1];if(!n)toast('새 탈을 썼어요!');else{const j=(n.charCodeAt(n.length-1)-0xAC00)%28;toast(`${n}${j?'을':'를'} 썼어요!`)}};load(true);return}
-  if(b.id==='phPick'){$('phFile').click();return}
-  if(b.id==='nkOpen'){nickEdit=true;cardEdit=true;renderCard();const i=$('nkIn');i&&!i.disabled&&(i.focus(),i.select());return}
-  if(b.id==='nkCancel'){nickEdit=false;renderCard();return}
-  if(b.id==='nkRand'){$('nkIn').value=randNick();$('nkMsg').hidden=true;return}
+    pm={...pm,avatar:k,avatar_url:null};renderCard();{const y=$('dBody').scrollTop;renderDress();$('dBody').scrollTop=y}{const n=AVS.find(a=>a[0]===k)[1];if(!n)toast('새 탈을 썼어요!');else{const j=(n.charCodeAt(n.length-1)-0xAC00)%28;toast(`${n}${j?'을':'를'} 썼어요!`)}};load(true);return}
+  if(b.id==='nkRand'){$('nkIn').value=randNick();$('nkMsg').hidden=true;dressPrev();return}
   if(b.id==='nkSave'){
     const v=$('nkIn').value.trim(),m=$('nkMsg');m.hidden=true;
-    if(v===myNick){nickEdit=false;renderCard();return}
+    if(v===myNick){$('dress').hidden=true;return}
     if(!/^[가-힣A-Za-z0-9]{2,10}$/.test(v)){m.textContent='2~10자, 한글·영문·숫자만 쓸 수 있어요 (띄어쓰기·기호 불가)';m.hidden=false;return}
     if(BAD.some(x=>v.includes(x))){m.textContent='쓸 수 없는 표현이 들어 있어요';m.hidden=false;return}
     b.disabled=true;const r=await sb.rpc('set_nick',{new_nick:v});b.disabled=false;
     if(r.error){m.textContent=errText(r.error);m.hidden=false;return}
-    myNick=r.data;nickEdit=false;const q=await sb.from('my_nick').select('*').maybeSingle();if(q.data)nickInfo=q.data;
-    renderCard();toast(`이제부터 '${myNick}'${ro(myNick).slice(myNick.length)} 싸워요!`);load(true);return}
+    myNick=r.data;const q=await sb.from('my_nick').select('*').maybeSingle();if(q.data)nickInfo=q.data;
+    $('dress').hidden=true;renderCard();toast(`이제부터 '${myNick}'${ro(myNick).slice(myNick.length)} 싸워요!`);load(true);return}
   if(b.dataset.cvgo){moreOpen=null;renderFeed();
     if(!stance){toast('먼저 찬성이나 반대로 참전해 주세요!');return}
     if(converted()){toast('이번 대결에서는 이미 편을 바꿨어요');return}
@@ -1295,7 +1339,7 @@ document.addEventListener('click',async e=>{
     if(!r.error){stance=b.dataset.st;myVote={stance};clearReply();renderScore();renderFeed();toast(`${ST[stance]} 편으로 참전! 아래에서 의견을 던져 보세요`);if(OPTAB&&!mineWritten())feedTab();tip('stance','첫 의견을 던지면 편이 고정돼요. 그 전엔 자유롭게 바꿀 수 있어요');$('txt').focus({preventScroll:true})}
   }else if(b.id==='saveP'){
     const v={age:$('p_age').value||null,job:$('p_job').value||null,region:$('p_region').value||null,show_history:$('p_hist').checked};
-    r=await sb.from('profiles').upsert({user_id:uid,...v});if(!r.error){pm={...pm,...v};ls.set('card_saved','1');cardEdit=false;renderCard();toast('플레이어 카드 저장!');load(true)}
+    r=await sb.from('profiles').upsert({user_id:uid,...v});if(!r.error){pm={...pm,...v};$('dress').hidden=true;renderCard();toast('공개 정보를 저장했어요');load(true)}
   }else if(b.dataset.re){
     if(!stance){toast('먼저 찬성이나 반대로 참전해 주세요!');return}
     const id=+b.dataset.re,c=C.find(x=>x.id===id);
@@ -1310,26 +1354,34 @@ document.addEventListener('click',async e=>{
   if(r.error)toast(errText(r.error));
 });
 
-document.addEventListener('change',e=>{if(e.target.id==='phFile'){uploadPhoto(e.target.files[0]);return}if(e.target.closest('#pcard'))cardPreview()});
-// 📷 사진 올리기: 256px 정사각형으로 잘라 다시 그려서(위치 정보 등 숨은 정보 제거) 올려요
-async function uploadPhoto(f){
-  if(!f)return;if(!/^image\//.test(f.type)){toast('사진 파일만 올릴 수 있어요');return}
-  if(!confirm('이 사진을 프로필로 쓸까요?\n\n다른 사람·정치인·연예인 사진, 음란물, 혐오 이미지는 금지예요. 어기면 사진 기능이 영구히 막혀요.'))return;
-  try{
-    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
-    const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(img.naturalWidth,img.naturalHeight);
-    x.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(img.src);
-    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));
-    const path=`${uid}/${Date.now()}.jpg`,old=pm.avatar==='photo'?pm.avatar_url:null;
-    toast('올리는 중…');
-    const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:false});
-    if(up.error){toast(errText(up.error));return}
-    const r=await sb.from('profiles').upsert({user_id:uid,avatar:'photo',avatar_url:path});
-    if(r.error){sb.storage.from('avatars').remove([path]);toast(errText(r.error));return}
-    if(old&&old!==path)sb.storage.from('avatars').remove([old]);
-    pm={...pm,avatar:'photo',avatar_url:path};avEdit=false;renderCard();toast('내 사진으로 바꿨어요!');load(true);
-  }catch(e){toast('사진을 읽지 못했어요. 다른 사진으로 해 주세요')}
+document.addEventListener('change',e=>{if(e.target.closest('#dress'))dressPrev()});
+document.addEventListener('input',e=>{if(e.target.id==='nkIn')dressPrev()});
+document.addEventListener('click',e=>{if(e.target.id==='dress'||e.target.id==='exitM')e.target.hidden=true});
+// ===== 창 닫기(뒤로 가기·Esc)와 앱 종료 확인 =====
+{const APP=matchMedia('(display-mode: standalone)').matches||/^android-app:/.test(document.referrer)||/#(app|exit)$/.test(location.hash);
+ const X={dress:'dressX',exitM:'exitNo',conv:'convNo',rules:'ruleOk',scoreM:'scClose',cardM:'cardClose',welcome:'welOk'};
+ const top=()=>[...document.querySelectorAll('.modal')].filter(m=>!m.hidden).pop();
+ try{history.scrollRestoration='manual'}catch(e){}  // 창을 닫을 때 보던 자리가 튀지 않게
+ let guard=!!(history.state&&history.state.g),skip=false;
+ const used=()=>!navigator.userActivation||navigator.userActivation.hasBeenActive;
+ const arm=()=>{if(guard||!used())return;try{history.pushState({g:1},'');guard=true}catch(e){}};
+ const showExit=()=>{$('toast').hidden=true;$('exitT').textContent='지금 나가도 판은 계속 벌어져요.';$('exAv').innerHTML=av(pm.avatar,'avL');$('exitM').hidden=false};
+ // 앱: 화면을 한 번이라도 누르면 뒤로 가기를 받을 준비를 해요
+ if(APP)document.addEventListener('click',e=>{if(!e.target.closest('#exitGo'))arm()},true);
+ new MutationObserver(()=>{const o=!!top();document.documentElement.classList.toggle('mo',o);
+   if(APP)return;if(o)arm();else if(guard){guard=false;skip=true;history.back()}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ addEventListener('popstate',()=>{if(skip){skip=false;return}if(!guard)return;guard=false;
+   const m=top();if(m){$(X[m.id]).click();if(APP)arm();return}
+   if(!APP)return;
+   if(!$('notif').hidden){$('notif').hidden=true;arm();return}
+   if(curTab!=='main'&&!isDesk()){setTab('main');arm();return}
+   showExit()});
+ document.addEventListener('keydown',e=>{const m=e.key==='Escape'&&top();if(m)$(X[m.id]).click()});
+ if(location.hash==='#exit')setTimeout(showExit,900);
 }
+// PC 오른쪽 칸: 따로 스크롤하지 않고 페이지와 함께 움직여요
+{const el=$('colS'),fit=()=>{el.style.top=isDesk()?Math.min(66,innerHeight-74-el.offsetHeight)+'px':''};
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(el);addEventListener('resize',fit);fit()}
 matchMedia('(min-width:1000px)').addEventListener('change',()=>{placeCard();renderCard();if(isDesk())document.body.dataset.tab='main'});
 {let sx=0,sy=0,ok=false;const order=TABS;
 document.addEventListener('touchstart',e=>{const t=e.target;ok=!isDesk()&&!t.closest('textarea,input,select,.ticker,.pick,#notif,.modal');if(ok){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
