@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.talpan.app",
+    "sha256_cert_fingerprints": [
+      "EE:0F:02:47:A6:07:6F:54:41:9C:0E:5B:8E:38:4A:EC:EB:4D:98:95:1B:AB:7F:44:97:22:7A:11:9E:B0:BF:3A"
+    ]
+  }
+}]
