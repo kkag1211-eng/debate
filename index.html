@@ -308,7 +308,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 .avphoto{display:flex;gap:12px;align-items:flex-start;padding:8px 16px 12px;border-bottom:1.5px solid var(--line)}
 .avpick{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;font-size:12px;font-weight:700;min-height:auto}
 .avpick .av{width:48px;height:48px}
-.avpick.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.avpick.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .avpick[disabled]{opacity:.45}
 .avpick[disabled] .av{filter:grayscale(1)}
 .repbtn{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;min-height:38px;padding:0 12px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--line);font-size:13px;font-weight:700;color:var(--ink);text-align:left}
@@ -766,6 +766,8 @@ const AGES=['20대 미만','20대','30대','40대','50대','60대 이상'],JOBS=
 const NA=['성난','불타는','냉철한','고집센','과몰입','팩트폭격','눈치없는','소심한','투덜이','논리왕','버럭','침착한','삐딱한','열받은','팔짱낀','능청','음흉한','속없는'],NN=['감자','두부','고등어','너구리','호떡','펭귄','멸치','붕어빵','도토리','오징어','만두','고구마','참새','수달','곰탱이','하회탈','각시탈','말뚝이'];
 // 탈 목록: [키, 이름, 잠금 조건]  조건: 0=기본 · 숫자=필요 점수 · 'persuade'=첫 전향 성공 · 'first'=대결 1위 · 'photo'=100점 사진
 const AVS=[['r-gaksi','',0],['r-janggun','',0],['r-sulkkun','',0],['r-seonbi','',0],
+  ['r-neung','',0],['r-ureum','',0],['r-seulpeum','',0],['r-geop','',0],['r-noseong','',0],['r-heukgwi','',0],['r-hwiparam','',0],['r-dalgwan','',0],
+  ['r-meong','',0],['r-ppyoro','',0],['r-omjung','',0],['r-uisim','',0],['r-biut','',0],['r-eogul','',0],['r-banban','',0],['r-merong','',0],['r-eoi','',0],['r-danghwang','',0],['r-bangsang','',0],
   ['chwibari','취발이',10],['saja','사자탈',10],['gold','금빛 양반탈',30],['silver','은빛 선비탈',50],['crown','왕관 양반탈',100],['redmal','붉은 말뚝이','persuade'],['goldsaja','황금 사자탈','first']];
 const RANKS=[[0,'상민','常民','처음 쓰는 탈'],[10,'중인','中人','누적 10점'],[30,'양반','兩班','누적 30점'],[50,'당상관','堂上官','누적 50점'],[100,'왕족','王族','누적 100점']];
 const avOk=k=>AVS.some(a=>a[0]===k)?k:'r-gaksi';
