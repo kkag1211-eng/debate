@@ -11,7 +11,7 @@
 <meta property="og:title" content="탈판 · 당신은 찬성? 반대?">
 <meta property="og:description" content="얼굴은 가리고, 논리는 드러내고. 지금 대결 주제를 보고 참전하세요!">
 <meta property="og:url" content="https://spreadthespeech.vercel.app/">
-<meta property="og:image" content="https://spreadthespeech.vercel.app/og.png?v=20261224b">
+<meta property="og:image" content="https://spreadthespeech.vercel.app/og.png?v=20261225a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,20 +54,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #splash.out .sp-in{transform:translateY(-3vh) scale(1.05);opacity:0}
 .sp-in>*{opacity:0}
 .sp-m{width:200px;height:200px;-webkit-mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
-.sp-s{width:190px;height:auto;margin-top:22px}
-.sp-p{margin:26px 0 0;font:500 15px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:.04em}
+.sp-s{width:206px;height:auto;margin-top:18px}
+.sp-p{margin:22px 0 0;font:500 15px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:.04em}
 #splash.in .sp-m{animation:spM 1.3s cubic-bezier(.2,.6,.2,1) forwards}
-#splash.in .sp-s{animation:spS .9s .75s cubic-bezier(.2,.7,.2,1) forwards}
-#splash.in .sp-p{animation:spP .9s 1.25s ease-out forwards}
+#splash.in:not(.q) .sp-s{-webkit-mask:linear-gradient(100deg,#000 42%,transparent 58%) 100% 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 42%,transparent 58%) 100% 0/260% 100% no-repeat;animation:spS 1.15s .65s cubic-bezier(.45,.1,.35,1) forwards}
+#splash.in .sp-p{animation:spP .9s 1.45s ease-out forwards}
 @keyframes spM{from{opacity:0;transform:scale(.93);filter:brightness(.35)}to{opacity:1;transform:none;filter:none}}
-@keyframes spS{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:none}}
+@keyframes spS{from{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes spP{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #splash.q{transition:opacity .3s}#splash.q .sp-in{transition:opacity .25s}#splash.q.out .sp-in{transform:translateY(-3vh)}#splash.q .sp-p{display:none}#splash.q.in .sp-m{animation:spP .28s ease-out forwards}#splash.q.in .sp-s{animation:spP .28s .08s ease-out forwards}
-@media(prefers-reduced-motion:reduce){#splash.in .sp-in>*{animation:spP .4s forwards}}
+@media(prefers-reduced-motion:reduce){#splash.in .sp-in>*{animation:spP .4s forwards!important;-webkit-mask-position:0 0!important;mask-position:0 0!important}}
 </style>
 </head>
 <body class="optab" data-tab="main">
-<div id="splash"><div class="sp-in"><img class="sp-m" src="splash-mask.webp" alt="" width="200" height="200"><img class="sp-s" src="splash-seal.webp" alt="탈판" width="190" height="119"><p class="sp-p">얼굴은 가리고, 논리는 드러내고.</p></div></div>
+<div id="splash"><div class="sp-in"><img class="sp-m" src="splash-mask.webp" alt="" width="200" height="200"><img class="sp-s" src="splash-logo.webp" alt="탈판" width="206" height="130"><p class="sp-p">얼굴은 가리고, 논리는 드러내고.</p></div></div>
 <script>
 // 앱(홈 화면 아이콘)으로 열었을 때만 보이는 시작 화면: 천천히 나타났다가 천천히 사라져요
 // 나간 지 10분 안에 다시 들어오면 짧게 보여줘요
@@ -95,7 +95,7 @@ header{background:var(--stage);color:#f2efe9;position:sticky;top:0;z-index:30;bo
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px;position:relative}
 .logo{font-size:23px;white-space:nowrap;display:flex;align-items:center;gap:7px;line-height:1}
 .logo img{width:30px;height:30px;display:block;border-radius:8px}
-.logo img.seal-img{width:auto;height:38px;border-radius:0}
+.logo img.seal-img{width:auto;height:42px;border-radius:0}
 .hr{display:flex;gap:6px;align-items:center}
 #bell{position:relative;background:none;border:0;color:inherit;font-size:20px;padding:0 6px}
 #bell b{position:absolute;top:4px;right:-2px;background:#e5342a;color:#fff;font:700 11px var(--F);border-radius:99px;padding:1px 6px}
@@ -126,7 +126,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 #toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:10px 18px;border-radius:16px;box-shadow:0 10px 30px -8px #0008;border:0;min-height:auto;width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:center;line-height:1.45;word-break:keep-all}
 </style>
 <header><div class="wrap">
-  <div class="logo"><img src="icon-192.png" alt=""><img class="seal-img" src="seal.png" alt="탈판" width="61" height="38"></div>
+  <div class="logo"><img src="icon-192.png" alt=""><img class="seal-img" src="logo.png" alt="탈판" width="66" height="42"></div>
   <div class="hr"><span id="mySide"></span><button id="scoreBtn" class="scorep" hidden></button><button id="ruleBtn" class="rbtn" aria-label="규칙 보기">?</button><button id="bell" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 3v2"/></svg><b id="badge" hidden></b></button></div>
   <div id="notif" hidden></div>
 </div></header>
@@ -559,8 +559,6 @@ textarea,input,select{background:#0c0c0c!important;color:var(--ink)!important;bo
 #cardBox{max-width:460px}
 .resbtn{display:block;width:100%;margin:10px 0 0;min-height:48px;font-weight:800;border-color:var(--acc)!important;color:var(--acc)}
 .wsteps{margin:0 0 18px;padding-left:22px;display:grid;gap:12px;font-size:16px;line-height:1.55}.wsteps li b{color:var(--acc)}
-.seal-wm{display:inline-flex;align-items:center;justify-content:center;box-sizing:content-box;font-family:"Nanum Brush Script",var(--F);font-weight:400;font-size:31px;line-height:1.3;height:1.3em;color:#fbeee8;background:#a8231b;padding:2px 12px 2px 11px;overflow:visible;white-space:nowrap;border-radius:4px;box-shadow:inset 0 0 0 2px #a8231b,inset 0 0 0 3.5px #fbeee899,0 1px 0 #0006;transform:rotate(-2.5deg);letter-spacing:1px;text-shadow:0 0 1px #fff3}
-.seal-wm.big{font-size:80px;padding:8px 28px;border-radius:8px;box-shadow:inset 0 0 0 4px #a8231b,inset 0 0 0 7px #fbeee899}
 
 /* ===== 앱 화면 줄·열 정리 ===== */
 .meta{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;margin:0 0 10px}
@@ -1103,7 +1101,7 @@ async function cardBase(W,H){
   x.strokeStyle='#3a342a';x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
   const ic=await loadImg('icon-192.png').catch(()=>null);
   if(ic){x.save();rr(x,80,80,72,72,16);x.clip();x.drawImage(ic,80,80,72,72);x.restore()}
-  const se=await loadImg('seal-lg.png').catch(()=>null);if(se)x.drawImage(se,166,78,123,77);
+  const se=await loadImg('logo-lg.png').catch(()=>null);if(se)x.drawImage(se,166,72,139,88);
   return {c,x};
 }
 function cardFoot(x,W,H,line){
