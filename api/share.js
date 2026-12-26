@@ -6,21 +6,23 @@ const SITE = 'https://talpan.kr/';
 const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-async function topic() {
+async function topic(id) {
   try {
     const d = kst();
-    const r = await fetch(`${DB}/rest/v1/topics?select=title,ends_on&show_date=lte.${d}&order=show_date.desc&limit=1`,
+    const r = await fetch(`${DB}/rest/v1/topics?select=title,ends_on&show_date=lte.${d}${id ? '&id=eq.' + id : '&order=show_date.desc'}&limit=1`,
       { headers: { apikey: KEY }, signal: AbortSignal.timeout(2500) });
     const t = r.ok && (await r.json())[0];
-    return t && t.title && (!t.ends_on || t.ends_on >= d) ? t.title.replace(/\s+/g, ' ').trim() : '';
+    return t && t.title && (id || !t.ends_on || t.ends_on >= d) ? t.title.replace(/\s+/g, ' ').trim() : '';
   } catch (e) { return ''; }
 }
 
 module.exports = async (req, res) => {
-  const t = await topic();
+  // 주소에 이상한 것이 섞여 있으면 지금 판으로 보여요
+  const id = (/[?&]r=(\d{4}-\d\d-\d\d-[\w-]{1,40})(?:&|$)/.exec((req && req.url) || '') || [])[1] || '';
+  const old = id ? await topic(id) : '', t = old || await topic();
   // 주제를 못 가져왔거나 판이 끝났으면 늘 쓰던 문구로 보여요
   const title = t || '탈판 · 당신은 찬성? 반대?';
-  const desc = t ? '당신은 어느 편? 얼굴은 가리고, 논리는 드러내고. 지금 탈판에서 붙는 중이에요.' : '얼굴은 가리고, 논리는 드러내고. 지금 판이 벌어지는 중이에요.';
+  const desc = old ? '탈판에서 끝난 판이에요. 어떤 말이 오갔는지 읽어 보세요.' : t ? '당신은 어느 편? 얼굴은 가리고, 논리는 드러내고. 지금 탈판에서 붙는 중이에요.' : '얼굴은 가리고, 논리는 드러내고. 지금 판이 벌어지는 중이에요.';
   const m = (k, v) => `<meta property="${k}" content="${esc(v)}">`;
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
