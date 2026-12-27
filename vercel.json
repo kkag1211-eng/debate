@@ -11,6 +11,10 @@
         }
       ],
       "dest": "/api/share"
+    },
+    {
+      "src": "/card/(\\d{1,12})\\.png",
+      "dest": "/api/card?c=$1"
     }
   ]
 }
