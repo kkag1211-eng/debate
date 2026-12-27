@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
   res.end(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${m('og:type', 'website')}${m('og:site_name', '탈판')}${m('og:title', title)}${m('og:description', desc)}
-${m('og:image', SITE + 'og.png?v=20261226')}${m('og:image:width', '1200')}${m('og:image:height', '630')}
+${m('og:image', SITE + 'og.png?v=20261227')}${m('og:image:width', '1200')}${m('og:image:height', '630')}
 <meta name="twitter:card" content="summary_large_image"></head>
 <body><h1>${esc(title)}</h1><p>${esc(desc)}</p><p><a href="${SITE}">탈판에서 보기</a></p></body></html>`);
 };
