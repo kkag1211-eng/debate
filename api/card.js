@@ -2,7 +2,7 @@
 // 가려진 말, 지운 말, 확인 중인 말은 그리지 않고 늘 쓰던 그림(og.png)으로 보내요.
 // 여기가 고장 나도 사이트는 그대로 열려요.
 const S = require('./_say.js'), zlib = require('zlib');
-const { initWasm, Resvg } = require('./_resvg.js'), A = require('./_card-assets.js');
+const { initWasm, Resvg } = require('./_resvg.js'), A = require('./_card-assets.js'), COIN = require('./_coin.js');
 
 const un = s => zlib.brotliDecompressSync(Buffer.from(s, 'base64'));
 let ready = null;
@@ -38,8 +38,9 @@ function wrap(s, fs, w, max) {
 }
 
 const W = 1200, H = 630, L = 72, IN = W - L * 2, SIDE = { Y: ['찬성', '#53ae95'], N: ['반대', '#a894d6'] };
-// 모자나 엽전을 더한 탈은 수가 많아 사이트의 그림을 받아 와요. 못 받으면 맨얼굴로 그려요
+// 모자를 쓴 탈은 수가 많아 사이트의 그림을 받아 와요. 못 받으면 맨얼굴로 그려요
 async function mask(k) {
+  k = (k || '').replace('c-', '-'); // 엽전은 따로 얹어요
   const m = /^[a-z]c?-([a-z]+)$/.exec(k || ''), base = A.masks['r-' + (m && m[1])] || A.masks['r-gaksi'];
   if (!m || !A.masks['r-' + m[1]] || A.masks[k]) return A.masks[k] || base;
   try { const r = await fetch(S.SITE + 'masks/' + k + '.jpg', { signal: AbortSignal.timeout(2500) }); if (r.ok) return Buffer.from(await r.arrayBuffer()).toString('base64') } catch (e) {}
@@ -58,7 +59,7 @@ function draw(c, title, ended, m) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs><clipPath id="a"><circle cx="${L + 46}" cy="146" r="43"/></clipPath></defs>
 <rect width="${W}" height="${H}" fill="#0a0807"/><rect x="22" y="22" width="${W - 44}" height="${H - 44}" fill="none" stroke="#2c2720" stroke-width="2"/>
-<image x="${L}" y="100" width="92" height="92" clip-path="url(#a)" xlink:href="data:image/jpeg;base64,${m}"/><circle cx="${L + 46}" cy="146" r="45" fill="none" stroke="${col}" stroke-width="3"/>
+<image x="${L}" y="100" width="92" height="92" clip-path="url(#a)" xlink:href="data:image/jpeg;base64,${m}"/><circle cx="${L + 46}" cy="146" r="45" fill="none" stroke="${col}" stroke-width="3"/>${/^[a-z]c-/.test(c.avatar || '') ? `<image x="${L + 61}" y="161" width="39" height="39" xlink:href="data:image/png;base64,${COIN}"/>` : ''}
 ${t(26, L + 112, 134, col, side)}${t(38, L + 112, 178, col, nick)}
 <image x="${W - L - logoW}" y="112" width="${logoW}" height="${logoH}" xlink:href="data:image/png;base64,${A.logo}"/>
 ${t(25, L, 72, '#a59c8e', top, 500)}
