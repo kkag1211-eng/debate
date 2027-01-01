@@ -38,7 +38,14 @@ function wrap(s, fs, w, max) {
 }
 
 const W = 1200, H = 630, L = 72, IN = W - L * 2, SIDE = { Y: ['찬성', '#53ae95'], N: ['반대', '#a894d6'] };
-function draw(c, title, ended) {
+// 모자나 엽전을 더한 탈은 수가 많아 사이트의 그림을 받아 와요. 못 받으면 맨얼굴로 그려요
+async function mask(k) {
+  const m = /^[a-z]c?-([a-z]+)$/.exec(k || ''), base = A.masks['r-' + (m && m[1])] || A.masks['r-gaksi'];
+  if (!m || !A.masks['r-' + m[1]] || A.masks[k]) return A.masks[k] || base;
+  try { const r = await fetch(S.SITE + 'masks/' + k + '.jpg', { signal: AbortSignal.timeout(2500) }); if (r.ok) return Buffer.from(await r.arrayBuffer()).toString('base64') } catch (e) {}
+  return base;
+}
+function draw(c, title, ended, m) {
   const [side, col] = SIDE[c.stance] || SIDE.Y, body = clean([...c.body].slice(0, 400).join('')); // 그림에는 앞부분만 들어가요
   if (!body) return '';
   // 짧은 말은 크게, 긴 말은 작게. 그래도 넘치면 끝을 줄여요
@@ -46,7 +53,7 @@ function draw(c, title, ended) {
   for (; ; size -= 4) { const n = Math.floor(ROOM / (size * 1.4)); lines = wrap(body, size, IN, n + 1); if (lines.length <= n) break; if (size <= 40) { lines = wrap(body, size, IN, n); break } }
   const lh = size * 1.4, y0 = 212 + (ROOM - lines.length * lh) / 2 + size * 1.06;
   const t = (px, X, Y, fill, s, w = 700, more = '') => `<text x="${X}" y="${Y}" font-family="Pretendard, Noto Sans KR" font-weight="${w}" font-size="${px}" fill="${fill}" ${more}>${x(s)}</text>`;
-  const [lw, lh0] = A.logoSize, logoH = 58, logoW = lw / lh0 * logoH, m = A.masks[c.avatar] || A.masks['r-gaksi'];
+  const [lw, lh0] = A.logoSize, logoH = 58, logoW = lw / lh0 * logoH;
   const nick = cutTo(clean(c.nick || ''), 38, 420), top = cutTo(clean(title || ''), 25, 640), go = ended ? '읽어 보기' : '받아치기';
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs><clipPath id="a"><circle cx="${L + 46}" cy="146" r="43"/></clipPath></defs>
@@ -63,7 +70,7 @@ ${t(36, L, 575, '#f3eee4', ended ? '이 말, 어떻게 생각해?' : '이 말, �
 }
 
 async function png(c, title, ended) {
-  const svg = draw(c, title, ended);
+  const svg = draw(c, title, ended, await mask(c.avatar));
   if (!svg) return null;
   const fontBuffers = await load(), r = new Resvg(svg, { font: { fontBuffers, loadSystemFonts: false, defaultFontFamily: 'Pretendard' } }), i = r.render(), b = Buffer.from(i.asPng());
   i.free(); r.free(); return b;
