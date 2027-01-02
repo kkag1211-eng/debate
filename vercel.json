@@ -15,6 +15,18 @@
     {
       "src": "/card/(\\d{1,12})\\.png",
       "dest": "/api/card?c=$1"
+    },
+    {
+      "src": "/pan/?",
+      "dest": "/api/pan"
+    },
+    {
+      "src": "/pan/([\\w-]{1,60})/?",
+      "dest": "/api/pan?id=$1"
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "dest": "/api/pan?map=1"
     }
   ]
 }
