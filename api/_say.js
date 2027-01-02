@@ -9,7 +9,7 @@ async function get(path, ms = 2500) {
 async function say(id) {
   const c = await get(`comment_feed?select=id,topic_id,stance,body,hidden,held,nick,avatar&id=eq.${id}&limit=1`);
   if (!c || !c.body || c.hidden || c.held) return null;
-  const t = await get(`topics?select=title,ends_on&id=eq.${encodeURIComponent(c.topic_id)}&limit=1`);
-  return { c, title: t && t.title ? t.title.replace(/\s+/g, ' ').trim() : '', ended: !!(t && t.ends_on && t.ends_on < kst()) };
+  const t = await get(`topics?select=title,ends_on,closed_at&id=eq.${encodeURIComponent(c.topic_id)}&limit=1`);
+  return { c, title: t && t.title ? t.title.replace(/\s+/g, ' ').trim() : '', past: !!(t && t.ends_on && t.ends_on < kst()), ended: !!(t && t.ends_on && t.ends_on < kst() && t.closed_at) };   // ended = 완전히 닫혀서 읽기만 할 수 있는 판
 }
 module.exports = { SITE, OG, kst, get, say };
