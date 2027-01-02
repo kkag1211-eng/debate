@@ -7,8 +7,8 @@ const { SITE, OG, kst, get, say } = require('./_say.js');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 async function topic(id) {
-  const d = kst(), t = await get(`topics?select=title,ends_on&show_date=lte.${d}${id ? '&id=eq.' + id : '&order=show_date.desc'}&limit=1`);
-  return t && t.title && (id || !t.ends_on || t.ends_on >= d) ? t.title.replace(/\s+/g, ' ').trim() : '';
+  const d = kst(), t = await get(`topics?select=title,ends_on,closed_at&show_date=lte.${d}${id ? '&id=eq.' + id : '&order=show_date.desc'}&limit=1`);
+  return t && t.title && (id || !t.ends_on || t.ends_on >= d) ? { t: t.title.replace(/\s+/g, ' ').trim(), open: !t.closed_at } : null;
 }
 
 module.exports = async (req, res) => {
@@ -18,16 +18,16 @@ module.exports = async (req, res) => {
   let title, desc, image = SITE + OG;
   if (s) {
     title = s.ended ? '이 말, 어떻게 생각해?' : '이 말, 받아칠 수 있어?';
-    desc = `${s.title || '탈판'} · ${s.ended ? '끝난 판이에요. 읽어 보세요.' : '누르면 바로 받아칠 수 있어요.'}`;
+    desc = `${s.title || '탈판'} · ${s.ended ? '끝난 판이에요. 읽어 보세요.' : s.past ? '마감된 판이지만 아직 받아칠 수 있어요.' : '누르면 바로 받아칠 수 있어요.'}`;
     image = `${SITE}card/${cid}.png`;
   } else if (!id && /[?&]n=\d{4}(?:&|$)/.test(url)) {
     title = '탈판 · 익명 찬반 토론';
     desc = '당신은 찬성? 반대? 얼굴은 가리고, 논리는 드러내고.';
   } else {
-    const old = id ? await topic(id) : '', t = old || await topic();
+    const old = id ? await topic(id) : null, now = old || await topic(), t = now && now.t;
     // 주제를 못 가져왔거나 판이 끝났으면 늘 쓰던 문구로 보여요
     title = t || '탈판 · 당신은 찬성? 반대?';
-    desc = old ? '탈판에서 끝난 판이에요. 어떤 말이 오갔는지 읽어 보세요.' : t ? '당신은 어느 편? 얼굴은 가리고, 논리는 드러내고. 지금 탈판에서 붙는 중이에요.' : '얼굴은 가리고, 논리는 드러내고. 지금 판이 벌어지는 중이에요.';
+    desc = old ? old.open ? '마감된 판이지만 아직 말싸움 중이에요. 한마디 보태 보세요.' : '탈판에서 끝난 판이에요. 어떤 말이 오갔는지 읽어 보세요.' : t ? '당신은 어느 편? 얼굴은 가리고, 논리는 드러내고. 지금 탈판에서 붙는 중이에요.' : '얼굴은 가리고, 논리는 드러내고. 지금 판이 벌어지는 중이에요.';
   }
   const m = (k, v) => `<meta property="${k}" content="${esc(v)}">`;
   res.statusCode = 200;
